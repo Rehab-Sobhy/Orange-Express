@@ -17,7 +17,7 @@ class ChartSectionWidget extends StatelessWidget {
     required this.week,
   });
   final pilateColor = ColorManager.mainGreen;
-  final cyclingColor = ColorManager.subTitleColor;
+  final cyclingColor = ColorManager.darkGrey;
   final quickWorkoutColor = Colors.red;
   final betweenSpace = 0.2;
 

@@ -22,11 +22,13 @@ class MainClass {
 
   static var currMonth = DateTime.now().month;
 
-  static var currWeek = 'الأول';
+  static String currWeek = 'الأول';
 
   static var traderPageIndex = 0;
 
   static var driverPageIndex = 0;
+
+  static String currency = 'درهم';
 
   //static String defaultImageLink = 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png';
 

@@ -1,9 +1,7 @@
-import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/feature/traders/widgets/trader_footer_widget.dart';
 import 'package:Orange_Express/feature/traders/widgets/trader_search_widget.dart';
 import 'package:Orange_Express/feature/traders/widgets/traders_table_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TradersPage extends StatefulWidget {
   const TradersPage({super.key});

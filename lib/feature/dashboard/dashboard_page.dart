@@ -76,7 +76,7 @@ class DashboardPage extends StatelessWidget {
                                                 width: 25.w,
                                                 height: 25.h,
                                                 colorFilter: ColorFilter.mode(
-                                                    ColorManager.subTitleColor,
+                                                    ColorManager.darkGrey,
                                                     BlendMode.srcIn),
                                               ),
                                             ),
@@ -157,7 +157,7 @@ class DashboardPage extends StatelessWidget {
                 style: TextStyles.headlineLargeDark(context).copyWith(
                     fontWeight: FontWeight.normal,
                     fontSize: 6.sp,
-                    color: ColorManager.subTitleColor)),
+                    color: ColorManager.darkGrey)),
           ),
           (isDown)
               ? SvgPicture.asset(

@@ -135,7 +135,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           context)
                                                       .copyWith(
                                                           color: ColorManager
-                                                              .subTitleColor),
+                                                              .darkGrey),
                                             ),
                                           ],
                                         ),
@@ -185,35 +185,35 @@ Widget _getPageIcon(int index, bool isSelected, int size) {
           width: size.w,
           height: size.h,
           colorFilter: ColorFilter.mode(
-              !isSelected ? ColorManager.subTitleColor : ColorManager.mainWhite,
+              !isSelected ? ColorManager.darkGrey : ColorManager.mainWhite,
               BlendMode.srcIn));
     case 1:
       return SvgPicture.asset('assets/svgs/trader_icon.svg',
           width: size.w,
           height: size.h,
           colorFilter: ColorFilter.mode(
-              !isSelected ? ColorManager.subTitleColor : ColorManager.mainWhite,
+              !isSelected ? ColorManager.darkGrey : ColorManager.mainWhite,
               BlendMode.srcIn));
     case 2:
       return SvgPicture.asset('assets/svgs/driver_icon.svg',
           width: size.w,
           height: size.h,
           colorFilter: ColorFilter.mode(
-              !isSelected ? ColorManager.subTitleColor : ColorManager.mainWhite,
+              !isSelected ? ColorManager.darkGrey : ColorManager.mainWhite,
               BlendMode.srcIn));
     case 4:
       return SvgPicture.asset('assets/svgs/billnet_icon.svg',
           width: size.w,
           height: size.h,
           colorFilter: ColorFilter.mode(
-              !isSelected ? ColorManager.subTitleColor : ColorManager.mainWhite,
+              !isSelected ? ColorManager.darkGrey : ColorManager.mainWhite,
               BlendMode.srcIn));
     default:
       return SvgPicture.asset('assets/svgs/billpay_icon.svg',
           width: size.w,
           height: size.h,
           colorFilter: ColorFilter.mode(
-              !isSelected ? ColorManager.subTitleColor : ColorManager.mainWhite,
+              !isSelected ? ColorManager.darkGrey : ColorManager.mainWhite,
               BlendMode.srcIn));
   }
 }

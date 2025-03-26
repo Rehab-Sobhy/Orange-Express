@@ -214,7 +214,7 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
                     child: Row(
                       children: [
                         CircleAvatar(
-                          backgroundColor: ColorManager.subTitleColor,
+                          backgroundColor: ColorManager.darkGrey,
                           radius: 20.r,
                           child: Text('ه',
                               style: TextStyles.titleMediumLight(context)),
@@ -237,7 +237,7 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
                     child: Row(
                       children: [
                         CircleAvatar(
-                          backgroundColor: ColorManager.subTitleColor,
+                          backgroundColor: ColorManager.darkGrey,
                           radius: 20.r,
                           child: Text('ه',
                               style: TextStyles.titleMediumLight(context)),

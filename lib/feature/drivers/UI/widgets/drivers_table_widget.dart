@@ -207,7 +207,7 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
                     child: Row(
                       children: [
                         CircleAvatar(
-                          backgroundColor: ColorManager.subTitleColor,
+                          backgroundColor: ColorManager.darkGrey,
                           radius: 20.r,
                           child: Text('ه',
                               style: TextStyles.titleMediumLight(context)),
