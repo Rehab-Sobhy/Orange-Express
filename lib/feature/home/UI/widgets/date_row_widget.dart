@@ -1,10 +1,5 @@
 import 'package:Orange_Express/core/Theming/colors.dart';
-import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/Theming/styles.dart';
-import 'package:Orange_Express/core/Theming/styles.dart';
-import 'package:Orange_Express/feature/dashboard/dashboard_page.dart';
-import 'package:Orange_Express/feature/dashboard/dashboard_page.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

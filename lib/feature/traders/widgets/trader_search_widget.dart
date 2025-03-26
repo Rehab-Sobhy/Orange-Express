@@ -55,7 +55,7 @@ class TraderSearchWidget extends StatelessWidget {
                 child: AppTextButton(
                     borderRadius: 8,
                     borderWidth: 2.0,
-                    buttHeight: 60.h,
+                    buttHeight: 55.h,
                     backgroundColor: ColorManager.mainWhite,
                     buttonText: 'إضافة تاجر',
                     textStyle: TextStyles.titleLargeDark(context).copyWith(

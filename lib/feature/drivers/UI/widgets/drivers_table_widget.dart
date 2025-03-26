@@ -1,0 +1,299 @@
+import 'package:Orange_Express/core/Theming/colors.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../../core/Theming/styles.dart';
+
+class DriversTableWidget extends StatefulWidget {
+  const DriversTableWidget({
+    super.key,
+  });
+
+  @override
+  State<DriversTableWidget> createState() => _DriversTableWidgetState();
+}
+
+class _DriversTableWidgetState extends State<DriversTableWidget> {
+  bool _isAllChecked = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Table(
+          defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+          columnWidths: const <int, TableColumnWidth>{
+            0: IntrinsicColumnWidth(),
+            1: IntrinsicColumnWidth(),
+            2: FlexColumnWidth(),
+            3: IntrinsicColumnWidth(),
+            4: IntrinsicColumnWidth(),
+            5: IntrinsicColumnWidth(),
+          },
+          border: TableBorder.all(
+              borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(10.r),
+                  topRight: Radius.circular(10.r)),
+              color: ColorManager.mainOffWhite,
+              width: 1,
+              style: BorderStyle.solid),
+          children: [
+            TableRow(children: [
+              TableCell(
+                  child: Padding(
+                padding: EdgeInsets.all(16.0),
+                child: Checkbox(
+                  activeColor: ColorManager.mainOffWhite,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5.r),
+                  ),
+                  side: const BorderSide(
+                      color: ColorManager.mainOffWhite, width: 1.5),
+                  value: _isAllChecked,
+                  onChanged: (value) {
+                    setState(() {
+                      _isAllChecked = value!;
+                    });
+                  },
+                ),
+              )),
+              TableCell(
+                  child: Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: SizedBox(
+                  width: 45.w,
+                  child: Text('الرقم التعريفي',
+                      style: TextStyles.tableHeader(context)),
+                ),
+              )),
+              TableCell(
+                  child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      backgroundColor: ColorManager.mainWhite,
+                      radius: 20.r,
+                      child: Text('ه',
+                          style: TextStyles.titleMediumLight(context)),
+                    ),
+                    Expanded(
+                        child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                      child: Text(
+                        'إسم المندوب',
+                        style: TextStyles.tableHeader(context),
+                      ),
+                    )),
+                  ],
+                ),
+              )),
+              TableCell(
+                  child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                  child: Text(
+                    'إستخراج كشف حساب',
+                    style: TextStyles.titleMediumDark(context).copyWith(
+                        color: ColorManager.mainWhite,
+                        decoration: TextDecoration.underline,
+                        decorationColor: ColorManager.mainWhite,
+                        decorationStyle: TextDecorationStyle.solid),
+                  ),
+                ),
+              )),
+              TableCell(
+                  child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(
+                          'assets/svgs/delete.svg',
+                          colorFilter: ColorFilter.mode(
+                              ColorManager.mainWhite, BlendMode.srcIn),
+                        ),
+                        Expanded(
+                            child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                          child: Text('تعديل',
+                              style: TextStyles.titleMediumDark(context)
+                                  .copyWith(color: ColorManager.mainWhite)),
+                        ))
+                      ],
+                    )),
+              )),
+              TableCell(
+                  child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(
+                          'assets/svgs/delete.svg',
+                          colorFilter: ColorFilter.mode(
+                              ColorManager.mainWhite, BlendMode.srcIn),
+                        ),
+                        Expanded(
+                            child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                          child: Text('حذف',
+                              style: TextStyles.titleMediumDark(context)
+                                  .copyWith(color: ColorManager.mainWhite)),
+                        ))
+                      ],
+                    )),
+              )),
+            ])
+          ],
+        ),
+        Table(
+            defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+            columnWidths: const <int, TableColumnWidth>{
+              0: IntrinsicColumnWidth(),
+              1: IntrinsicColumnWidth(),
+              2: FlexColumnWidth(),
+              3: IntrinsicColumnWidth(),
+              4: IntrinsicColumnWidth(),
+              5: IntrinsicColumnWidth(),
+            },
+            border: TableBorder.all(
+                borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(10.r),
+                    bottomRight: Radius.circular(10.r)),
+                color: ColorManager.mainOffWhite,
+                width: 1,
+                style: BorderStyle.solid),
+            children: List.generate(
+              9,
+              (index) => TableRow(
+                children: [
+                  TableCell(
+                      child: Padding(
+                    padding: EdgeInsets.all(16.0),
+                    child: Checkbox(
+                      activeColor: ColorManager.mainOffWhite,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5.r),
+                      ),
+                      side: const BorderSide(
+                          color: ColorManager.mainOffWhite, width: 1.5),
+                      value: _isAllChecked,
+                      onChanged: (value) {
+                        setState(() {
+                          _isAllChecked = value!;
+                        });
+                      },
+                    ),
+                  )), //
+                  TableCell(
+                      child: Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: SizedBox(
+                        width: 45.w,
+                        child: Text('125465578',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyles.titleLargeDark(context).copyWith(
+                                color: ColorManager.subTitleColor,
+                                fontWeight: FontWeight.bold))),
+                  )),
+                  TableCell(
+                      child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          backgroundColor: ColorManager.subTitleColor,
+                          radius: 20.r,
+                          child: Text('ه',
+                              style: TextStyles.titleMediumLight(context)),
+                        ),
+                        Expanded(
+                            child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                          child: Text(
+                            'هبة عبد الله محمد محمد محمد',
+                            style: TextStyles.titleMediumDark(context)
+                                .copyWith(color: ColorManager.subTitleColor),
+                          ),
+                        )),
+                      ],
+                    ),
+                  )),
+                  TableCell(
+                      child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                      child: InkWell(
+                        onTap: () {},
+                        child: Text(
+                          'إستخراج كشف حساب',
+                          style: TextStyles.titleMediumDark(context).copyWith(
+                              color: ColorManager.mainGreen,
+                              decoration: TextDecoration.underline,
+                              decorationColor: ColorManager.mainGreen,
+                              decorationStyle: TextDecorationStyle.solid),
+                        ),
+                      ),
+                    ),
+                  )),
+                  TableCell(
+                      child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                          child: InkWell(
+                            onTap: () {},
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Row(
+                                children: [
+                                  SvgPicture.asset('assets/svgs/edit.svg'),
+                                  Expanded(
+                                      child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 8.0),
+                                    child: Text(
+                                      'تعديل',
+                                      style: TextStyles.titleMediumDark(context)
+                                          .copyWith(
+                                              color:
+                                                  ColorManager.subTitleColor),
+                                    ),
+                                  ))
+                                ],
+                              ),
+                            ),
+                          ))),
+                  TableCell(
+                      child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: InkWell(
+                      onTap: () {},
+                      child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Row(
+                            children: [
+                              SvgPicture.asset('assets/svgs/delete.svg'),
+                              Expanded(
+                                  child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 8.0),
+                                child: Text('حذف',
+                                    style: TextStyles.titleMediumDark(context)
+                                        .copyWith(color: Colors.red)),
+                              ))
+                            ],
+                          )),
+                    ),
+                  )),
+                ],
+              ),
+            )),
+      ],
+    );
+  }
+}

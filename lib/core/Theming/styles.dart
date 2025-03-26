@@ -1,6 +1,7 @@
 import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TextStyles {
   static TextStyle displayLargeDark(BuildContext context) =>
@@ -110,4 +111,11 @@ class TextStyles {
   static TextStyle labelSmallDark(BuildContext context) =>
       Theme.of(context).textTheme.labelSmall!.copyWith(
           color: ColorManager.mainGreen, fontFamily: MainClass.fontFamily);
+
+  static TextStyle tableHeader(BuildContext context) =>
+      titleLargeDark(context).copyWith(
+        fontWeight: FontWeight.w500,
+        color: ColorManager.mainBlack,
+        fontSize: 6.sp,
+      );
 }

@@ -24,86 +24,93 @@ class DashboardPage extends StatelessWidget {
           SizedBox(
               height: 176.h,
               width: double.infinity,
-              child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(
-                      3,
-                      (index) => Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8.0,
-                            ),
-                            child: Card(
-                              shape: RoundedRectangleBorder(
-                                side: const BorderSide(
-                                  color: ColorManager.lightGrey,
-                                ),
-                                borderRadius: BorderRadius.circular(10.r),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: List.generate(
+                        3,
+                        (index) => Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8.0,
                               ),
-                              elevation: 4.5,
-                              child: Container(
-                                width: 310,
-                                height: 167.h,
-                                decoration: BoxDecoration(
+                              child: Card(
+                                shape: RoundedRectangleBorder(
+                                  side: const BorderSide(
+                                    color: ColorManager.lightGrey,
+                                  ),
                                   borderRadius: BorderRadius.circular(10.r),
-                                  color: ColorManager.mainWhite,
                                 ),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: Container(
-                                          width: 64,
-                                          height: 64,
-                                          decoration: BoxDecoration(
-                                            color: ColorManager.lightOrange,
-                                            borderRadius:
-                                                BorderRadius.circular(10.r),
-                                          ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.all(6.0),
-                                            child: SvgPicture.asset(
-                                              _getCardImage(index),
-                                              width: 25.w,
-                                              height: 25.h,
-                                              colorFilter: ColorFilter.mode(
-                                                  ColorManager.subTitleColor,
-                                                  BlendMode.srcIn),
+                                elevation: 4.5,
+                                child: Container(
+                                  width: 310,
+                                  height: 167.h,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10.r),
+                                    color: ColorManager.mainWhite,
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Container(
+                                            width: 64,
+                                            height: 64,
+                                            decoration: BoxDecoration(
+                                              color: ColorManager.lightOrange,
+                                              borderRadius:
+                                                  BorderRadius.circular(10.r),
+                                            ),
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.all(6.0),
+                                              child: SvgPicture.asset(
+                                                _getCardImage(index),
+                                                width: 25.w,
+                                                height: 25.h,
+                                                colorFilter: ColorFilter.mode(
+                                                    ColorManager.subTitleColor,
+                                                    BlendMode.srcIn),
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                      Expanded(
-                                          child: Column(
-                                              mainAxisSize: MainAxisSize.min,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.spaceEvenly,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                            Text(
-                                              _getCardTitle(index),
-                                              style:
-                                                  TextStyles.headlineSmallDark(
-                                                          context)
-                                                      .copyWith(
-                                                color: ColorManager.mainBlack,
-                                                fontWeight: FontWeight.w700,
+                                        Expanded(
+                                            child: Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceEvenly,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                              Text(
+                                                _getCardTitle(index),
+                                                style: TextStyles
+                                                        .headlineSmallDark(
+                                                            context)
+                                                    .copyWith(
+                                                  color: ColorManager.mainBlack,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
                                               ),
-                                            ),
-                                            _getCardSubTitle(index, context,
-                                                index > 1 ? true : false),
-                                          ]))
-                                    ],
+                                              _getCardSubTitle(index, context,
+                                                  index > 1 ? true : false),
+                                            ]))
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                          )))),
+                            ))),
+              )),
           DateRowWidget(minYear: minYear),
           Expanded(
             child: SizedBox(

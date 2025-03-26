@@ -10,10 +10,8 @@ class BillNetPage extends StatefulWidget {
 class _BillNetPageState extends State<BillNetPage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text('BillNet Page'),
-      ),
+    return Center(
+      child: Text('BillNet Page'),
     );
   }
 }

@@ -24,6 +24,10 @@ class MainClass {
 
   static var currWeek = 'الأول';
 
+  static var traderPageIndex = 0;
+
+  static var driverPageIndex = 0;
+
   //static String defaultImageLink = 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png';
 
   static void showMessage(BuildContext context, String s, Color color) {
