@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class BillFooterColumn extends StatelessWidget {
-  const BillFooterColumn({Key? key}) : super(key: key);
+  const BillFooterColumn({super.key});
 
   @override
   Widget build(BuildContext context) {

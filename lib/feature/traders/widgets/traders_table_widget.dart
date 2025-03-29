@@ -4,6 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/Theming/styles.dart';
+import '../../../core/helpers/main_class.dart';
+import '../../../core/wedgits/person_add_dialog.dart';
 
 class TradersTableWidget extends StatefulWidget {
   const TradersTableWidget({
@@ -24,12 +26,12 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
         Table(
           defaultVerticalAlignment: TableCellVerticalAlignment.middle,
           columnWidths: const <int, TableColumnWidth>{
-            0: IntrinsicColumnWidth(),
-            1: IntrinsicColumnWidth(),
+            0: FixedColumnWidth(50),
+            1: FixedColumnWidth(180),
             2: FlexColumnWidth(),
             3: FlexColumnWidth(),
-            4: IntrinsicColumnWidth(),
-            5: IntrinsicColumnWidth(),
+            4: FixedColumnWidth(120),
+            5: FixedColumnWidth(120),
           },
           border: TableBorder.all(
               borderRadius: BorderRadius.only(
@@ -116,21 +118,11 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
                 padding: const EdgeInsets.symmetric(horizontal: 8.0),
                 child: Padding(
                     padding: const EdgeInsets.all(8.0),
-                    child: Row(
-                      children: [
-                        SvgPicture.asset(
-                          'assets/svgs/delete.svg',
-                          colorFilter: ColorFilter.mode(
-                              ColorManager.mainWhite, BlendMode.srcIn),
-                        ),
-                        Expanded(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                          child: Text('تعديل',
-                              style: TextStyles.titleMediumDark(context)
-                                  .copyWith(color: ColorManager.mainWhite)),
-                        ))
-                      ],
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: Text('تعديل',
+                          style: TextStyles.titleLargeDark(context)
+                              .copyWith(color: ColorManager.mainWhite)),
                     )),
               )),
               TableCell(
@@ -161,12 +153,12 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
         Table(
             defaultVerticalAlignment: TableCellVerticalAlignment.middle,
             columnWidths: const <int, TableColumnWidth>{
-              0: IntrinsicColumnWidth(),
-              1: IntrinsicColumnWidth(),
+              0: FixedColumnWidth(50),
+              1: FixedColumnWidth(180),
               2: FlexColumnWidth(),
               3: FlexColumnWidth(),
-              4: IntrinsicColumnWidth(),
-              5: IntrinsicColumnWidth(),
+              4: FixedColumnWidth(120),
+              5: FixedColumnWidth(120),
             },
             border: TableBorder.all(
                 borderRadius: BorderRadius.only(
@@ -258,7 +250,22 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
                       child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 8.0),
                           child: InkWell(
-                            onTap: () {},
+                            onTap: () {
+                              showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AlertDialog(
+                                        backgroundColor: ColorManager.mainWhite,
+                                        content: IntrinsicHeight(
+                                            child: IntrinsicWidth(
+                                                child: PersonAddDialog(
+                                          isTrader: false,
+                                          isEditing: true,
+                                          id: -1,
+                                          name: 'محمد محمد محمد',
+                                        ))));
+                                  });
+                            },
                             child: Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: Row(
@@ -284,7 +291,22 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
                       child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: InkWell(
-                      onTap: () {},
+                      onTap: () {
+                        MainClass.showDeleteMessageDialog(
+                                context,
+                                true,
+                                'هل متأكد أنك تريد حذف هبه عبدالله؟',
+                                'سيتم فقدان جميع بياناته المتعلقة بالطلبات والتقارير، ولا يمكن التراجع عن هذه العملية')
+                            .then((value) {
+                          if (value == true) {
+                            MainClass.showMessageSnack(
+                                context,
+                                'تم الحذف بنجاح',
+                                Colors.green,
+                                ColorManager.mainWhite);
+                          }
+                        });
+                      },
                       child: Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Row(

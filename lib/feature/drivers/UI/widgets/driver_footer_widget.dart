@@ -30,7 +30,8 @@ class DriverFooterWidget extends StatelessWidget {
                       padding: const EdgeInsets.only(right: 8.0),
                       child: InkWell(
                         onTap: () {
-                          MainClass.showMessage(context, 'لا يوجد', Colors.red);
+                          MainClass.showMessageSnack(context, 'لا يوجد',
+                              Colors.red, ColorManager.mainWhite);
                         },
                         child: Icon(
                           Icons.arrow_back_ios,
@@ -68,7 +69,12 @@ class DriverFooterWidget extends StatelessWidget {
                   radius: 16.r,
                   child: InkWell(
                     onTap: () {
-                      MainClass.showMessage(context, 'لا يوجد', Colors.red);
+                      MainClass.showMessageSnack(
+                        context,
+                        'لا يوجد',
+                        Colors.red,
+                        ColorManager.mainWhite,
+                      );
                     },
                     child: Icon(
                       Icons.arrow_forward_ios,

@@ -1,5 +1,6 @@
 import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/Theming/styles.dart';
+import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -19,8 +20,8 @@ class HomeHeaderWidget extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: 100,
-              height: 100,
+              width: 17.w,
+              height: 50.h,
               decoration: BoxDecoration(
                 image: DecorationImage(
                   image: NetworkImage(
@@ -40,7 +41,7 @@ class HomeHeaderWidget extends StatelessWidget {
                 children: [
                   Text(
                     'John Doe',
-                    style: TextStyles.headlineLargeDark(context),
+                    style: TextStyles.tableHeader(context),
                   ),
                   Text(
                     '8:32 صباحا -12 مارس 2023',
@@ -54,7 +55,12 @@ class HomeHeaderWidget extends StatelessWidget {
             Stack(
               children: [
                 InkWell(
-                    onTap: () {},
+                    onTap: () {
+                      MainClass.currPageIndex = 5;
+                      MainClass.pageController.jumpToPage(
+                        MainClass.currPageIndex,
+                      );
+                    },
                     child: SizedBox(
                       width: 15.w,
                       height: 42.h,

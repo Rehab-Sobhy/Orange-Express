@@ -2,6 +2,7 @@ import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/Theming/styles.dart';
 import 'package:Orange_Express/core/wedgits/app_form_text_field.dart';
 import 'package:Orange_Express/core/wedgits/app_text_button.dart';
+import 'package:Orange_Express/core/wedgits/person_add_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -70,7 +71,22 @@ class TraderSearchWidget extends StatelessWidget {
                         color: ColorManager.mainWhite,
                       ),
                     ),
-                    onPressed: () {}),
+                    onPressed: () {
+                      showDialog(
+                          context: context,
+                          builder: (context) {
+                            return AlertDialog(
+                                backgroundColor: ColorManager.mainWhite,
+                                content: IntrinsicHeight(
+                                    child: IntrinsicWidth(
+                                        child: PersonAddDialog(
+                                  isTrader: true,
+                                  isEditing: false,
+                                  id: -1,
+                                  name: '',
+                                ))));
+                          });
+                    }),
               ))
         ],
       ),

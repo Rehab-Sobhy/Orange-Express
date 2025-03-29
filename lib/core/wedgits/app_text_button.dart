@@ -32,6 +32,8 @@ class AppTextButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
+      width: buttWidth ?? 25.w,
+      height: buttHeight ?? 25.h,
       child: TextButton.icon(
         icon: icon ?? const SizedBox(),
         label: Padding(

@@ -12,7 +12,7 @@ import '../../../../core/helpers/sizes_and_spaces.dart';
 import 'bill_header_column.dart';
 
 class BillNetTableWidget extends StatefulWidget {
-  const BillNetTableWidget({Key? key}) : super(key: key);
+  const BillNetTableWidget({super.key});
 
   @override
   State<BillNetTableWidget> createState() => _BillNetTableWidgetState();

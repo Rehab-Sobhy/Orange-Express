@@ -56,7 +56,7 @@ class AppFormTextField extends StatelessWidget {
           hintText: hintText,
           isDense: true,
           contentPadding: contentPadding ??
-              EdgeInsets.symmetric(horizontal: 20.w, vertical: 18.h),
+              EdgeInsets.symmetric(horizontal: 4.w, vertical: 16.h),
           focusedBorder: focusedBorder ??
               OutlineInputBorder(
                   borderSide: const BorderSide(

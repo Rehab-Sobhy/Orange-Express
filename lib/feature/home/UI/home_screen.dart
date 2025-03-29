@@ -2,6 +2,7 @@ import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
 import 'package:Orange_Express/feature/dashboard/dashboard_page.dart';
 import 'package:Orange_Express/feature/home/UI/widgets/home_header_widget.dart';
+import 'package:Orange_Express/feature/notifications/UI/notifications_page.dart';
 import 'package:Orange_Express/feature/traders/traders_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,8 +11,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../core/Theming/colors.dart';
 import '../../../core/Theming/styles.dart';
 import '../../../core/wedgits/app_line_widget.dart';
+import '../../billadd/UI/bill_add_Page.dart';
 import '../../billnets/UI/bill_net_page.dart';
-import '../../billpays/UI/bill_pay_page.dart';
+import '../../billpays/UI/billpays_page.dart';
 import '../../drivers/UI/drivers_page.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -26,8 +28,10 @@ class _HomeScreenState extends State<HomeScreen> {
     DashboardPage(),
     TradersPage(),
     DriversPage(),
-    BillPayPage(),
+    BillPaysPage(),
     BillNetPage(),
+    NotificationsPage(),
+    BillAddPage(),
   ];
 
   @override

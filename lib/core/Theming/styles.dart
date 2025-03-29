@@ -112,10 +112,21 @@ class TextStyles {
       Theme.of(context).textTheme.labelSmall!.copyWith(
           color: ColorManager.mainGreen, fontFamily: MainClass.fontFamily);
 
+/*************  ✨ Codeium Command ⭐  *************/
+  /// A style for table headers.
+  ///
+  /// It is based on [titleLargeDark] with the following modifications:
+  ///
+  /// - [fontWeight] is set to [FontWeight.w500].
+  /// - [color] is set to [ColorManager.mainBlack].
+  /// - [fontSize] is set to 5.sp.
+  ///
+  /// This style is used for table headers in the application.
+  /// ****  3108ff83-91b7-40eb-ab2b-37430cb0121c  ******
   static TextStyle tableHeader(BuildContext context) =>
       titleLargeDark(context).copyWith(
         fontWeight: FontWeight.w500,
         color: ColorManager.mainBlack,
-        fontSize: 6.sp,
+        fontSize: 5.sp,
       );
 }
