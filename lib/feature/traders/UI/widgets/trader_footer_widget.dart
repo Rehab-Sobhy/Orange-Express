@@ -2,8 +2,8 @@ import 'package:Orange_Express/core/Theming/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../core/Theming/colors.dart';
-import '../../../core/helpers/main_class.dart';
+import '../../../../core/Theming/colors.dart';
+import '../../../../core/helpers/main_class.dart';
 
 class TraderFooterWidget extends StatelessWidget {
   const TraderFooterWidget({

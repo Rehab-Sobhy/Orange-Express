@@ -28,20 +28,8 @@ class _OrangeExpressAppState extends State<OrangeExpressApp> {
       designSize: const Size(375, 812),
       minTextAdapt: true,
       child: Directionality(
-        textDirection: ApiConstants.langStr == 'ar'
-            ? TextDirection.rtl
-            : TextDirection.ltr,
+        textDirection: TextDirection.rtl,
         child: GetMaterialApp(
-          localizationsDelegates: const [
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          supportedLocales: const [
-            Locale('ar', 'EG'),
-          ],
-          locale: ApiConstants.lang(ApiConstants.langStr),
-          fallbackLocale: ApiConstants.lang(ApiConstants.langStr),
           theme: ThemeData(
             primaryColor: ColorManager.mainGreen,
             scaffoldBackgroundColor: ColorManager.mainWhite,

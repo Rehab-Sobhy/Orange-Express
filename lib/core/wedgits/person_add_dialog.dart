@@ -128,8 +128,10 @@ class _TraderAddDialogState extends State<PersonAddDialog> {
                           child: AppTextButton(
                               buttHeight: 52.h,
                               borderRadius: 8,
-                              buttonText: 'حفظ',
-                              textStyle: TextStyles.titleLargeLight(context),
+                              buttonText: Text(
+                                'حفظ',
+                                style: TextStyles.titleLargeLight(context),
+                              ),
                               onPressed: () {
                                 Navigator.pop(context);
                                 MainClass.showMessageSnack(
@@ -146,8 +148,10 @@ class _TraderAddDialogState extends State<PersonAddDialog> {
                           child: AppTextButton(
                               buttHeight: 52.h,
                               borderRadius: 8,
-                              buttonText: 'إلغاء',
-                              textStyle: TextStyles.titleLargeLight(context),
+                              buttonText: Text(
+                                'إلغاء',
+                                style: TextStyles.titleLargeLight(context),
+                              ),
                               onPressed: () {}),
                         )),
                   ]),

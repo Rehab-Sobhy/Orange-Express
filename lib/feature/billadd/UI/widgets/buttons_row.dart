@@ -23,8 +23,7 @@ class ButtonsRow extends StatelessWidget {
                 child: AppTextButton(
                     buttHeight: 52.h,
                     borderRadius: 8,
-                    buttonText: 'إرسال الطلبيه',
-                    textStyle: TextStyles.titleLargeLight(context),
+                    buttonText: Text('إرسال الطلبيه'),
                     onPressed: () {
                       MainClass.showSuccessMessageDialog(context);
                     }),
@@ -38,8 +37,7 @@ class ButtonsRow extends StatelessWidget {
                     backgroundColor: ColorManager.mainWhite,
                     borderColor: ColorManager.mainGreen,
                     borderRadius: 8,
-                    buttonText: 'رجـــوع',
-                    textStyle: TextStyles.titleLargeDark(context),
+                    buttonText: Text('رجـــوع'),
                     onPressed: () {}),
               )),
         ],

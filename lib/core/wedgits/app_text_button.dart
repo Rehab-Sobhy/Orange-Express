@@ -9,8 +9,7 @@ class AppTextButton extends StatelessWidget {
   final Color? backgroundColor;
   final double? buttWidth;
   final double? buttHeight;
-  final String buttonText;
-  final TextStyle? textStyle;
+  final Widget? buttonText;
   final Color? borderColor;
   final double? borderWidth;
   final VoidCallback? onPressed;
@@ -26,20 +25,18 @@ class AppTextButton extends StatelessWidget {
       this.borderWidth,
       this.icon,
       required this.buttonText,
-      required this.textStyle,
       required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: buttWidth ?? 25.w,
-      height: buttHeight ?? 25.h,
+      width: buttWidth ?? MediaQuery.of(context).size.width * 0.08.w,
+      height: buttHeight ?? MediaQuery.of(context).size.height * 0.05.h,
       child: TextButton.icon(
         icon: icon ?? const SizedBox(),
         label: Padding(
           padding: const EdgeInsets.all(8.0),
-          child: Text(buttonText,
-              style: textStyle ?? TextStyles.headlineLargeLight(context)),
+          child: buttonText ?? SizedBox(),
         ),
         style: ButtonStyle(
           elevation: WidgetStateProperty.all(5.0),
@@ -48,8 +45,6 @@ class AppTextButton extends StatelessWidget {
               width: borderWidth ?? 1.0)),
           minimumSize: WidgetStateProperty.all(
               Size(buttWidth ?? double.infinity.w, buttHeight ?? 25.h)),
-          textStyle: WidgetStateProperty.all(
-              textStyle ?? TextStyles.headlineLargeLight(context)),
           shape: WidgetStateProperty.all<RoundedRectangleBorder>(
             RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(borderRadius ?? 16.0),

@@ -55,8 +55,8 @@ class NoConnectivityScreen extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 16.0),
                       child: AppTextButton(
                           borderRadius: 10.0,
-                          buttonText: 'اعادة المحاولة',
-                          textStyle: TextStyles.headlineLargeLight(context),
+                          buttonText: Text('اعادة المحاولة',
+                              style: TextStyles.headlineLargeLight(context)),
                           onPressed: () {
                             NetworkController.checkNetwork().then((value) {
                               if (value) {

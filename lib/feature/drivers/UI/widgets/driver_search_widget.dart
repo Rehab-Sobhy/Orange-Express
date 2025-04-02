@@ -58,10 +58,7 @@ class DriversearchWidget extends StatelessWidget {
                     borderWidth: 2.0,
                     buttHeight: 55.h,
                     backgroundColor: ColorManager.mainWhite,
-                    buttonText: 'إضافة مندوب',
-                    textStyle: TextStyles.titleLargeDark(context).copyWith(
-                        color: ColorManager.mainGreen,
-                        fontWeight: FontWeight.w500),
+                    buttonText: Text('إضافة مندوب'),
                     icon: CircleAvatar(
                       radius: 14.r,
                       backgroundColor: ColorManager.mainGreen,

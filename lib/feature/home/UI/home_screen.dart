@@ -1,9 +1,9 @@
 import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
-import 'package:Orange_Express/feature/dashboard/dashboard_page.dart';
+import 'package:Orange_Express/feature/dashboard/UI/dashboard_page.dart';
 import 'package:Orange_Express/feature/home/UI/widgets/home_header_widget.dart';
 import 'package:Orange_Express/feature/notifications/UI/notifications_page.dart';
-import 'package:Orange_Express/feature/traders/traders_page.dart';
+import 'package:Orange_Express/feature/traders/UI/traders_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';

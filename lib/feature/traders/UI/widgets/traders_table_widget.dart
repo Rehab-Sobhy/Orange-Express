@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../core/Theming/styles.dart';
-import '../../../core/helpers/main_class.dart';
-import '../../../core/wedgits/person_add_dialog.dart';
+import '../../../../core/Theming/styles.dart';
+import '../../../../core/helpers/main_class.dart';
+import '../../../../core/wedgits/person_add_dialog.dart';
 
 class TradersTableWidget extends StatefulWidget {
   const TradersTableWidget({
@@ -106,7 +106,7 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
                         child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 4.0),
                       child: Text(
-                        'إسم المندوب',
+                        'رقم الهاتف',
                         style: TextStyles.tableHeader(context),
                       ),
                     )),

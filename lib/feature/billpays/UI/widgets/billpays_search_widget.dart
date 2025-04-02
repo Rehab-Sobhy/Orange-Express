@@ -96,10 +96,7 @@ class BillPayssearchWidget extends StatelessWidget {
                     borderWidth: 2.0,
                     buttHeight: 55.h,
                     backgroundColor: ColorManager.mainWhite,
-                    buttonText: 'إضافة فاتورة',
-                    textStyle: TextStyles.titleLargeDark(context).copyWith(
-                        color: ColorManager.mainGreen,
-                        fontWeight: FontWeight.w500),
+                    buttonText: Text('إضافة فاتورة'),
                     icon: CircleAvatar(
                       radius: 14.r,
                       backgroundColor: ColorManager.mainGreen,

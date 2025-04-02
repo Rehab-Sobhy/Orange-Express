@@ -10,7 +10,7 @@ class MainClass {
   static int currProductId = 0;
   static String? troubleshootHeader = '';
   static String? currUserToken =
-      '8|Pa8W6amDhbTQcaQUW8nDlSZOj4He5wVi0medFO2Z8874279b';
+      '73|mGnL20BNlbmPRH8Jxsna9tOiCyI4P0FuRxMF4MLO14363e2d';
   static String currCategory = '';
   static bool fromCategories = false;
 
@@ -110,24 +110,19 @@ class MainClass {
                                   buttWidth: 80.w,
                                   buttHeight: 40.h,
                                   backgroundColor: ColorManager.mainWhite,
-                                  textStyle:
-                                      TextStyles.headlineSmallDark(context)
-                                          .copyWith(color: Colors.red),
                                   onPressed: () {
                                     Navigator.pop(context, true);
                                   },
-                                  buttonText: 'حذف'),
+                                  buttonText: Text('حذف')),
                               AppTextButton(
                                   borderRadius: 8,
                                   buttWidth: 80.w,
                                   buttHeight: 40.h,
-                                  textStyle:
-                                      TextStyles.headlineSmallLight(context),
                                   backgroundColor: ColorManager.mainGreen,
                                   onPressed: () {
                                     Navigator.pop(context, false);
                                   },
-                                  buttonText: 'إلغاء')
+                                  buttonText: Text('إلغاء'))
                             ],
                           ),
                         ]

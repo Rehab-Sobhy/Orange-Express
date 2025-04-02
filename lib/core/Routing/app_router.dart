@@ -2,7 +2,7 @@ import 'package:Orange_Express/core/Routing/routes.dart';
 import 'package:flutter/material.dart';
 
 import '../../feature/home/UI/home_screen.dart';
-import '../../feature/login/UI/widgets/login_screen.dart';
+import '../../feature/login/UI/login_screen.dart';
 import '../wedgits/splash_screen.dart';
 import '../wedgits/no_connectivity_screen.dart';
 

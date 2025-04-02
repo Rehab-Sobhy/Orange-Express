@@ -1,8 +1,13 @@
+import 'package:Orange_Express/feature/dashboard/data/repos/dashboard_repo.dart';
+import 'package:Orange_Express/feature/dashboard/logic/dashboard_cubit.dart';
+import 'package:Orange_Express/feature/login/data/logIn_repo.dart';
 import 'package:Orange_Express/orange_express_app.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:window_manager/window_manager.dart';
 import 'core/Debendncy injection/debendncy_injection.dart';
 import 'core/Routing/app_router.dart';
+import 'feature/login/logic/cubit/logIn_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,8 +30,20 @@ void main() async {
   });
 
   runApp(
-    OrangeExpressApp(
-      appRouter: AppRouter(),
+    MultiBlocProvider(
+      providers: [
+        BlocProvider<LoginCubit>(
+            create: (context) => LoginCubit(
+                  getIt.get<LogInRepo>(),
+                )),
+        BlocProvider<DashboardCubit>(
+            create: (context) => DashboardCubit(
+                  getIt.get<DashboardRepo>(),
+                )),
+      ],
+      child: OrangeExpressApp(
+        appRouter: AppRouter(),
+      ),
     ),
   );
 }

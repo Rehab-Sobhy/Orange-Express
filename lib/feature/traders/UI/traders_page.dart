@@ -1,6 +1,6 @@
-import 'package:Orange_Express/feature/traders/widgets/trader_footer_widget.dart';
-import 'package:Orange_Express/feature/traders/widgets/trader_search_widget.dart';
-import 'package:Orange_Express/feature/traders/widgets/traders_table_widget.dart';
+import 'package:Orange_Express/feature/traders/UI/widgets/trader_footer_widget.dart';
+import 'package:Orange_Express/feature/traders/UI/widgets/trader_search_widget.dart';
+import 'package:Orange_Express/feature/traders/UI/widgets/traders_table_widget.dart';
 import 'package:flutter/material.dart';
 
 class TradersPage extends StatefulWidget {
@@ -20,8 +20,11 @@ class _TradersPageState extends State<TradersPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             TraderSearchWidget(),
-            Expanded(child: TradersTableWidget()),
-            TraderFooterWidget()
+            Expanded(
+                child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [TradersTableWidget(), TraderFooterWidget()],
+            )),
           ]),
     );
   }

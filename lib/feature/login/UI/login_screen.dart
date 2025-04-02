@@ -6,9 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../core/Routing/routes.dart';
-import '../../../../core/Theming/styles.dart';
-import '../../../../core/wedgits/app_text_button.dart';
+import '../../../core/Routing/routes.dart';
+import '../../../core/Theming/styles.dart';
+import '../../../core/wedgits/app_text_button.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -94,8 +94,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         spacingVertical(16.0.w),
                         AppTextButton(
                           borderRadius: 8.0.r,
-                          textStyle: TextStyles.headlineLargeLight(context),
-                          buttonText: 'تسجيل الدخول',
+                          buttonText: Text('تسجيل الدخول',
+                              style: TextStyles.titleLargeLight(context)),
                           onPressed: () {
                             context.pushReplacementNamed(Routes.homeScreen);
                           },
