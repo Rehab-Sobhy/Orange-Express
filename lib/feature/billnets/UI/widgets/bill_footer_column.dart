@@ -1,12 +1,17 @@
 import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/Theming/styles.dart';
+import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
 import 'package:Orange_Express/core/wedgits/app_form_text_field.dart';
+import 'package:Orange_Express/feature/bill_add/logic/cubit/bill_add_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class BillFooterColumn extends StatelessWidget {
-  const BillFooterColumn({super.key});
+  final int? index;
+  final String? notes;
+  const BillFooterColumn({super.key, required this.index, this.notes});
 
   @override
   Widget build(BuildContext context) {
@@ -21,8 +26,11 @@ class BillFooterColumn extends StatelessWidget {
                 'الملاحظات',
                 style: TextStyles.tableHeader(context),
               ),
+              spacingVertical(8.0.h),
               Expanded(
                 child: AppFormTextField(
+                  enabled: false,
+                  controller: context.read<BillAddCubit>().notesController,
                   focusedBorder: OutlineInputBorder(
                     borderSide: const BorderSide(
                         color: ColorManager.lightGrey, width: 1.0),
@@ -34,13 +42,18 @@ class BillFooterColumn extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   contentPadding: EdgeInsets.all(3.w),
-                  hintText: 'ملاحظات',
+                  hintText: notes,
+                  hintStyle: TextStyles.headlineMediumDark(context).copyWith(
+                    color: ColorManager.mainBlack,
+                  ),
                   maxLines: 5,
                   validator: (value) {},
                   onChanged: (value) {},
                 ),
               ),
+              spacingVertical(8.0.h),
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 4.0),
@@ -74,6 +87,13 @@ class BillFooterColumn extends StatelessWidget {
                                   width: 25.w, height: 25.h),
                             ],
                           )),
+                    ),
+                  ),
+                  Text(
+                    '${index! + 1}',
+                    style: TextStyles.headlineLargeDark(context).copyWith(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 7.sp,
                     ),
                   ),
                 ],

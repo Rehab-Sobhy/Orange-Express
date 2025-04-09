@@ -2,13 +2,17 @@ import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/Theming/styles.dart';
 import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/helpers/main_class.dart';
+import '../../../bill_pays/logic/cubit/bill_pays_cubit.dart';
 
 class BillHeaderColumn extends StatelessWidget {
+  final int? index;
   const BillHeaderColumn({
     super.key,
+    required this.index,
   });
 
   @override
@@ -35,7 +39,13 @@ class BillHeaderColumn extends StatelessWidget {
                     Text('رقم الكوبون', style: TextStyles.tableHeader(context)),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16.0),
-                      child: Text('0123456789',
+                      child: Text(
+                          context
+                                  .read<BillPaysCubit>()
+                                  .billpaysResponse!
+                                  .data![index!]
+                                  .cobon_number ??
+                              '',
                           overflow: TextOverflow.ellipsis,
                           style: TextStyles.titleLargeDark(context)
                               .copyWith(color: ColorManager.subTitleColor)),
@@ -49,7 +59,8 @@ class BillHeaderColumn extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('التوصيل', style: TextStyles.tableHeader(context)),
+                    Text('رسوم الطلبية',
+                        style: TextStyles.tableHeader(context)),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16.0),
                       child: Row(
@@ -66,7 +77,8 @@ class BillHeaderColumn extends StatelessWidget {
                             child: Padding(
                               padding:
                                   const EdgeInsets.symmetric(vertical: 8.0),
-                              child: Text('50.00 ${MainClass.currency}',
+                              child: Text(
+                                  '${context.read<BillPaysCubit>().billpaysResponse!.data![index!].order_fees} ${MainClass.currency}',
                                   style: TextStyles.titleLargeDark(context)
                                       .copyWith(
                                           color: ColorManager.subTitleColor)),
@@ -84,7 +96,8 @@ class BillHeaderColumn extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('الإجمالي', style: TextStyles.tableHeader(context)),
+                    Text('رسوم التوصيل',
+                        style: TextStyles.tableHeader(context)),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16.0),
                       child: Row(
@@ -101,7 +114,8 @@ class BillHeaderColumn extends StatelessWidget {
                             child: Padding(
                               padding:
                                   const EdgeInsets.symmetric(vertical: 8.0),
-                              child: Text('65.00 ${MainClass.currency}',
+                              child: Text(
+                                  '${context.read<BillPaysCubit>().billpaysResponse!.data![index!].delivery_fees} ${MainClass.currency}',
                                   style: TextStyles.titleLargeDark(context)
                                       .copyWith(
                                           color: ColorManager.subTitleColor)),
@@ -119,7 +133,7 @@ class BillHeaderColumn extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('الباقي', style: TextStyles.tableHeader(context)),
+                    Text('الاجمالي', style: TextStyles.tableHeader(context)),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16.0),
                       child: Row(
@@ -136,7 +150,8 @@ class BillHeaderColumn extends StatelessWidget {
                             child: Padding(
                               padding:
                                   const EdgeInsets.symmetric(vertical: 8.0),
-                              child: Text('955.00 ${MainClass.currency}',
+                              child: Text(
+                                  '${context.read<BillPaysCubit>().billpaysResponse!.data![index!].total} ${MainClass.currency}',
                                   style: TextStyles.titleLargeDark(context)
                                       .copyWith(
                                           color: ColorManager.subTitleColor)),
@@ -176,16 +191,37 @@ class BillHeaderColumn extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  CircleAvatar(
-                                    backgroundColor: ColorManager.lightGreen,
-                                    radius: 4.r,
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 4.0),
+                                    child: CircleAvatar(
+                                      backgroundColor: _getStatusColor(
+                                          context,
+                                          context
+                                              .read<BillPaysCubit>()
+                                              .billpaysResponse!
+                                              .data![index!]
+                                              .status!),
+                                      radius: 6.r,
+                                    ),
                                   ),
                                   Expanded(
-                                    child: Text('مستلمة',
+                                    child: Text(
+                                        context
+                                            .read<BillPaysCubit>()
+                                            .billpaysResponse!
+                                            .data![index!]
+                                            .status!,
                                         style: TextStyles.tableHeader(context)
                                             .copyWith(
-                                                color:
-                                                    ColorManager.lightGreen)),
+                                                color: _getStatusColor(
+                                          context,
+                                          context
+                                              .read<BillPaysCubit>()
+                                              .billpaysResponse!
+                                              .data![index!]
+                                              .status!,
+                                        ))),
                                   ),
                                 ],
                               ),
@@ -208,5 +244,18 @@ class BillHeaderColumn extends StatelessWidget {
         spacingVertical(5.0.h),
       ],
     );
+  }
+}
+
+Color _getStatusColor(BuildContext context, String s) {
+  switch (s) {
+    case 'pending':
+      return ColorManager.mainGreen;
+    case 'accepted':
+      return ColorManager.statusGreen;
+    case 'rejected':
+      return ColorManager.statusRed;
+    default:
+      return ColorManager.mainGreen;
   }
 }

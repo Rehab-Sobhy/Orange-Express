@@ -1,4 +1,8 @@
+import 'package:Orange_Express/core/networking/api_result.dart';
+import 'package:Orange_Express/feature/login/data/login_response.dart';
+
 import '../../../../core/networking/api_services/api_service_user.dart';
+import '../../../core/networking/api_error_handler.dart';
 
 class LogInRepo {
   final ApiServiceUser _apiService;
@@ -15,12 +19,15 @@ class LogInRepo {
   //   }
   // }
 
-  Future<String> getUserLogIn(String mail, String pass) async {
+  Future<ApiResult<LogInResponse>> getUserLogIn(
+      String phone, String pass) async {
     try {
-      return await _apiService.getUserLogIn(mail, pass);
+      final response = await _apiService.getUserLogIn(phone, pass);
+
+      return ApiResult.success(response);
     } catch (e) {
       print(e);
-      return "";
+      return ApiResult.failure(ErrorHandler.handle(e));
     }
   }
 }

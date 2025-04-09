@@ -2,15 +2,21 @@ import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/Theming/styles.dart';
 import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../bill_pays/logic/cubit/bill_pays_cubit.dart';
+
 class CustDetailsColumn extends StatelessWidget {
+  final int? index;
   const CustDetailsColumn({
     super.key,
+    required this.index,
   });
 
   @override
   Widget build(BuildContext context) {
+    var data = context.read<BillPaysCubit>().billpaysResponse!.data!;
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,13 +48,16 @@ class CustDetailsColumn extends StatelessWidget {
                               backgroundColor: ColorManager.accountBackColor,
                               radius: 20.r,
                               child: FittedBox(
-                                child: Text('ه م',
+                                child: Text(
+                                    data[0].receiver == null
+                                        ? ''
+                                        : data[0].receiver!.substring(0, 1),
                                     style: TextStyles.titleSmallLight(context)),
                               ),
                             ),
                           ),
                           Expanded(
-                            child: Text('هانى محمد عبد الله محمد',
+                            child: Text(data[index!].receiver ?? '',
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyles.titleLargeDark(context)
                                     .copyWith(
@@ -83,7 +92,7 @@ class CustDetailsColumn extends StatelessWidget {
                             child: Padding(
                               padding:
                                   const EdgeInsets.symmetric(vertical: 8.0),
-                              child: Text('+201 000 0000',
+                              child: Text(data[index!].receiver_phone ?? '',
                                   style: TextStyles.titleLargeDark(context)
                                       .copyWith(
                                           color: ColorManager.subTitleColor)),
@@ -118,7 +127,13 @@ class CustDetailsColumn extends StatelessWidget {
                             child: Padding(
                               padding:
                                   const EdgeInsets.symmetric(vertical: 8.0),
-                              child: Text('بريدة',
+                              child: Text(
+                                  context
+                                          .read<BillPaysCubit>()
+                                          .billpaysResponse!
+                                          .data![index!]
+                                          .emira ??
+                                      '',
                                   style: TextStyles.titleLargeDark(context)
                                       .copyWith(
                                           color: ColorManager.subTitleColor)),
@@ -153,7 +168,13 @@ class CustDetailsColumn extends StatelessWidget {
                             child: Padding(
                               padding:
                                   const EdgeInsets.symmetric(vertical: 8.0),
-                              child: Text('الساحل',
+                              child: Text(
+                                  context
+                                          .read<BillPaysCubit>()
+                                          .billpaysResponse!
+                                          .data![index!]
+                                          .area ??
+                                      '',
                                   style: TextStyles.titleLargeDark(context)
                                       .copyWith(
                                           color: ColorManager.subTitleColor)),

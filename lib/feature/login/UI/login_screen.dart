@@ -1,14 +1,18 @@
 import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/helpers/extensions.dart';
+import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
 import 'package:Orange_Express/core/wedgits/app_form_text_field.dart';
+import 'package:Orange_Express/feature/login/logic/state/login_states.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/Routing/routes.dart';
 import '../../../core/Theming/styles.dart';
 import '../../../core/wedgits/app_text_button.dart';
+import '../logic/cubit/logIn_cubit.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -20,6 +24,7 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
+    var cubit = context.read<LoginCubit>();
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -32,72 +37,108 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Text('مرحبا بك مع',
-                                style: TextStyles.headlineLargeDark(context)
-                                    .copyWith(
-                                        color: ColorManager.subTitleColor)),
-                            spacingVertical(8.0.w),
-                            Padding(
-                              padding: const EdgeInsets.only(right: 16.0),
-                              child: Container(
-                                width: 50.w,
-                                height: 40.h,
-                                decoration: const BoxDecoration(
-                                    color: ColorManager.mainGreen,
-                                    image: DecorationImage(
-                                        image: AssetImage(
-                                          'assets/images/login_logo.png',
-                                        ),
-                                        fit: BoxFit.fill)),
+                        Form(
+                          key: cubit.formKey,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Text('مرحبا بك مع',
+                                  style: TextStyles.headlineLargeDark(context)
+                                      .copyWith(
+                                          color: ColorManager.subTitleColor)),
+                              spacingVertical(8.0.w),
+                              Padding(
+                                padding: const EdgeInsets.only(right: 16.0),
+                                child: Container(
+                                  width: 50.w,
+                                  height: 40.h,
+                                  decoration: const BoxDecoration(
+                                      color: ColorManager.mainGreen,
+                                      image: DecorationImage(
+                                          image: AssetImage(
+                                            'assets/images/login_logo.png',
+                                          ),
+                                          fit: BoxFit.fill)),
+                                ),
                               ),
-                            ),
-                            spacingVertical(8.0.w),
-                            Text('تسجيل الدخول كشركه',
-                                style: TextStyles.headlineLargeDark(context)
-                                    .copyWith(color: ColorManager.mainBlack)),
-                            spacingVertical(8.0.w),
-                            Text('رقم الهاتف',
-                                style: TextStyles.titleLargeDark(context)
-                                    .copyWith(color: ColorManager.mainBlack)),
-                            AppFormTextField(
-                                hintStyle: TextStyles.titleLargeDark(context)
-                                    .copyWith(
-                                        color: ColorManager.subTitleColor),
-                                hintText: 'ادخل رقم الهاتف',
-                                validator: (Value) {
-                                  return (Value!.isEmpty)
-                                      ? 'ادخل رقم الهاتف'
-                                      : null;
-                                },
-                                onChanged: (_) {}),
-                            Text('كلمة المرور',
-                                style: TextStyles.titleLargeDark(context)
-                                    .copyWith(color: ColorManager.mainBlack)),
-                            AppFormTextField(
-                                hintStyle: TextStyles.titleLargeDark(context)
-                                    .copyWith(
-                                        color: ColorManager.subTitleColor),
-                                isObscureText: true,
-                                hintText: 'أدخل كلمة المرور',
-                                validator: (Value) {
-                                  return (Value!.isEmpty)
-                                      ? 'ادخل كلمة المرور'
-                                      : null;
-                                },
-                                onChanged: (_) {})
-                          ],
+                              spacingVertical(8.0.w),
+                              Text('تسجيل الدخول كشركه',
+                                  style: TextStyles.headlineLargeDark(context)
+                                      .copyWith(color: ColorManager.mainBlack)),
+                              spacingVertical(8.0.w),
+                              Text('رقم الهاتف',
+                                  style: TextStyles.titleLargeDark(context)
+                                      .copyWith(color: ColorManager.mainBlack)),
+                              spacingVertical(2.0.w),
+                              AppFormTextField(
+                                  inputStyle: TextStyles.titleLargeDark(context)
+                                      .copyWith(
+                                    color: ColorManager.mainBlack,
+                                  ),
+                                  controller: cubit.phoneTextController,
+                                  hintStyle: TextStyles.titleLargeDark(context)
+                                      .copyWith(
+                                          color: ColorManager.subTitleColor),
+                                  hintText: 'ادخل رقم الهاتف',
+                                  validator: (Value) {
+                                    return (Value!.isEmpty)
+                                        ? 'ادخل رقم الهاتف'
+                                        : null;
+                                  },
+                                  onChanged: (_) {}),
+                              spacingVertical(4.0.w),
+                              Text('كلمة المرور',
+                                  style: TextStyles.titleLargeDark(context)
+                                      .copyWith(color: ColorManager.mainBlack)),
+                              spacingVertical(2.0.w),
+                              AppFormTextField(
+                                  inputStyle: TextStyles.titleLargeDark(context)
+                                      .copyWith(color: ColorManager.mainBlack),
+                                  controller: context
+                                      .read<LoginCubit>()
+                                      .passwordTextController,
+                                  hintStyle: TextStyles.titleLargeDark(context)
+                                      .copyWith(
+                                          color: ColorManager.subTitleColor),
+                                  isObscureText: true,
+                                  hintText: 'أدخل كلمة المرور',
+                                  validator: (Value) {
+                                    return (Value!.isEmpty)
+                                        ? 'ادخل كلمة المرور'
+                                        : null;
+                                  },
+                                  onChanged: (_) {})
+                            ],
+                          ),
                         ),
                         spacingVertical(16.0.w),
                         AppTextButton(
                           borderRadius: 8.0.r,
-                          buttonText: Text('تسجيل الدخول',
-                              style: TextStyles.titleLargeLight(context)),
+                          buttonText: BlocBuilder<LoginCubit, LogInStates>(
+                            builder: (context, state) => state
+                                    is LogInStatesLoading
+                                ? const CircularProgressIndicator()
+                                : Text('تسجيل الدخول',
+                                    style: TextStyles.titleLargeLight(context)),
+                          ),
                           onPressed: () {
-                            context.pushReplacementNamed(Routes.homeScreen);
+                            if (cubit.formKey.currentState!.validate()) {
+                              MainClass.currDateStr = cubit.getCurrDateStr();
+                              cubit
+                                  .logInUser(
+                                context,
+                                cubit.phoneTextController.text,
+                                cubit.passwordTextController.text,
+                              )
+                                  .then((value) {
+                                MainClass.currUserToken = value.token;
+                                MainClass.currUserName =
+                                    value.user!.name ?? 'User Name';
+
+                                context.pushReplacementNamed(Routes.homeScreen);
+                              });
+                            }
                           },
                           buttWidth: double.infinity.w,
                           buttHeight: 50.h,

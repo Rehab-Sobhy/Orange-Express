@@ -1,7 +1,9 @@
 import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/Theming/styles.dart';
 import 'package:Orange_Express/core/helpers/main_class.dart';
+import 'package:Orange_Express/feature/login/logic/cubit/logIn_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeHeaderWidget extends StatelessWidget {
@@ -11,8 +13,9 @@ class HomeHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var cubit = context.read<LoginCubit>();
     return SizedBox(
-      height: 120.h,
+      height: 80.h,
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: 24.0,
@@ -40,11 +43,11 @@ class HomeHeaderWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'John Doe',
+                    'مرحبا بك, ${MainClass.currUserName}',
                     style: TextStyles.tableHeader(context),
                   ),
                   Text(
-                    '8:32 صباحا -12 مارس 2023',
+                    cubit.getCurrDateStr(),
                     style: TextStyles.titleMediumDark(context)
                         .copyWith(color: ColorManager.subTitleColor),
                   ),

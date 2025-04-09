@@ -1,4 +1,5 @@
 import 'package:Orange_Express/core/networking/api_constants.dart';
+import 'package:Orange_Express/feature/login/data/login_response.dart';
 import 'package:dio/dio.dart';
 
 class ApiServiceUser {
@@ -14,29 +15,31 @@ class ApiServiceUser {
   String? baseUrl;
   static String selectedCategoryName = '';
 
-  Future<String> getUserLogIn(String mail, String pass) async {
-    final data = FormData.fromMap({'phone': mail, 'password': pass});
+  Future<LogInResponse> getUserLogIn(String phone, String pass) async {
     final extra = <String, dynamic>{};
     final headers = <String, dynamic>{};
     return await _dio
         .fetch<dynamic>(Options(
-          method: 'GET',
+          method: 'POST',
           headers: headers,
           extra: extra,
           sendTimeout: const Duration(seconds: 30),
           receiveTimeout: const Duration(seconds: 30),
-        )
-            .compose(
-              _dio.options,
-              ApiConstants.apiUserLogin,
-              data: data,
-            )
-            .copyWith(
-                baseUrl: _combineBaseUrls(
-              _dio.options.baseUrl,
-              baseUrl,
-            )))
-        .then((result) => result.data!["token"]);
+        ).compose(
+          _dio.options,
+          ApiConstants.apiUserLogin,
+          queryParameters: {
+            "phone": phone,
+            "password": pass,
+            "fcm_token":
+                "dyDL1z_PQV-AyDF6VnPXXq:APA91bFFfTzLVWMBTP-AFnM6PLwImJL7pkzuiYQMT746qB8duwmuO21Kh5nJEEbJ9W2YZIeWIoKE0i7XdCzOu42ITjXtmLOBW9NXbYa2qeUK7uMs5T6EBmQ"
+          },
+        ).copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )))
+        .then((result) => LogInResponse.fromJson(result.data!));
   }
 
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {

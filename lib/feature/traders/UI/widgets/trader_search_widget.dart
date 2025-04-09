@@ -1,9 +1,12 @@
 import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/Theming/styles.dart';
+import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:Orange_Express/core/wedgits/app_form_text_field.dart';
 import 'package:Orange_Express/core/wedgits/app_text_button.dart';
-import 'package:Orange_Express/core/wedgits/person_add_dialog.dart';
+import 'package:Orange_Express/core/wedgits/person_edit_dialog.dart';
+import 'package:Orange_Express/feature/traders/logic/cubit/traders_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TraderSearchWidget extends StatelessWidget {
@@ -46,7 +49,10 @@ class TraderSearchWidget extends StatelessWidget {
                       .copyWith(color: ColorManager.subTitleColor),
                   hintText: 'ابحث بالاسم/رقم الهاتف',
                   validator: (value) => null,
-                  onChanged: (value) => null),
+                  onChanged: (value) {
+                    MainClass.isDataLoaded = true;
+                    context.read<TradersCubit>().getTraders(context, 0, value!);
+                  }),
             ),
           ),
           Expanded(
@@ -56,7 +62,7 @@ class TraderSearchWidget extends StatelessWidget {
                 child: AppTextButton(
                     borderRadius: 8,
                     borderWidth: 2.0,
-                    buttHeight: 55.h,
+                    buttHeight: 50.h,
                     backgroundColor: ColorManager.mainWhite,
                     buttonText: Text('إضافة تاجر',
                         style: TextStyles.titleLargeDark(context)),
@@ -77,11 +83,13 @@ class TraderSearchWidget extends StatelessWidget {
                                 backgroundColor: ColorManager.mainWhite,
                                 content: IntrinsicHeight(
                                     child: IntrinsicWidth(
-                                        child: PersonAddDialog(
+                                        child: PersonEditDialog(
                                   isTrader: true,
                                   isEditing: false,
                                   id: -1,
                                   name: '',
+                                  phone: '',
+                                  pass: '',
                                 ))));
                           });
                     }),

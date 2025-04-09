@@ -4,11 +4,13 @@ part 'trader_data.g.dart';
 
 @JsonSerializable()
 class TraderData {
-  final int? current_page;
-  final List<TraderData>? data;
+  final int? id;
+  final String? name;
+  final String? phone;
   TraderData({
-    this.current_page,
-    this.data,
+    this.id,
+    this.name,
+    this.phone,
   });
 
   factory TraderData.fromJson(Map<String, dynamic> json) =>

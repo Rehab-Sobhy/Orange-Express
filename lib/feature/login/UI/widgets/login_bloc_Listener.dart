@@ -10,18 +10,7 @@ class LoginBlocListener extends StatelessWidget {
   const LoginBlocListener({super.key});
 
   @override
-
-/*************  ✨ Codeium Command ⭐  *************/
-  ///
-  /// Listens for [Loading], [Error] and [Success] states and
-  /// shows a [CircularProgressIndicator] while loading.
-  ///
-  /// If there is an error, it shows a [SnackBar] with the error message.
-  ///
-  /// If the login is successful, it navigates to the home screen.
-  ///
-/******  a55f4163-ade5-4b2f-a360-298359803c07  *******/ Widget build(
-      BuildContext context) {
+  Widget build(BuildContext context) {
     return BlocListener<LoginCubit, LogInStates>(
       listenWhen: (previous, current) =>
           current is LogInStatesLoading ||

@@ -27,11 +27,17 @@ fdf4f3,f8d6dd,f7d3e4,f1b3cd,f0c2a8
 
   static const Color secondaryColor = Color(0xFFE6E6E6);
 
-  static const Color subTitleColor = Color(0xFF434D59);
+  static const Color subTitleColor = Color(0xFF708195);
 
   static const Color lightOrange = Color(0xFFFEF5E9);
 
   static const Color darkOrange = Color(0xFFB67218);
 
   static const Color accountBackColor = Color(0xFF7839CD);
+
+  static const Color statusGreen = Color(0xFF578B18);
+
+  static const Color statusRed = Color(0xFFB71C1C);
+
+  static const Color statusOrange = Color(0xFFB68F60);
 }

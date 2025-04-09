@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 
 import 'core/Routing/app_router.dart';
 import 'core/Routing/routes.dart';
 import 'core/Theming/colors.dart';
-import 'core/networking/api_constants.dart';
 
 class OrangeExpressApp extends StatefulWidget {
   final AppRouter appRouter;

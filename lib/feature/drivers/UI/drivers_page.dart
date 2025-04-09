@@ -2,6 +2,10 @@ import 'package:Orange_Express/feature/drivers/UI/widgets/driver_footer_widget.d
 import 'package:Orange_Express/feature/drivers/UI/widgets/driver_search_widget.dart';
 import 'package:Orange_Express/feature/drivers/UI/widgets/drivers_table_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../logic/cubit/drivers_cubit.dart';
+import '../logic/states/drivers_states.dart';
 
 class DriversPage extends StatefulWidget {
   const DriversPage({super.key});
@@ -12,6 +16,14 @@ class DriversPage extends StatefulWidget {
 
 class _DriversPageState extends State<DriversPage> {
   @override
+  void initState() {
+    setState(() {
+      context.read<DriversCubit>().getDrivers(context, 0, '');
+    });
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
@@ -20,8 +32,24 @@ class _DriversPageState extends State<DriversPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             DriversearchWidget(),
-            Expanded(child: DriversTableWidget()),
-            DriverFooterWidget()
+            Expanded(
+                child: BlocBuilder<DriversCubit, DriversStates>(
+              builder: (context, state) => state is DriversStatesLoading
+                  ? const Center(child: CircularProgressIndicator())
+                  : Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        DriversTableWidget(
+                          driversResponse:
+                              context.read<DriversCubit>().driversResponse,
+                        ),
+                        DriverFooterWidget(
+                          driversResponse:
+                              context.read<DriversCubit>().driversResponse,
+                        )
+                      ],
+                    ),
+            )),
           ]),
     );
   }

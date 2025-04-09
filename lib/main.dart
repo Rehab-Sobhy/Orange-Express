@@ -1,12 +1,21 @@
+import 'package:Orange_Express/feature/bill_add/data/repos/bill_add_repo.dart';
+import 'package:Orange_Express/feature/bill_add/logic/cubit/bill_add_cubit.dart';
+import 'package:Orange_Express/feature/bill_pays/data/repos/bill_pays_repo.dart';
+import 'package:Orange_Express/feature/bill_pays/logic/cubit/bill_pays_cubit.dart';
 import 'package:Orange_Express/feature/dashboard/data/repos/dashboard_repo.dart';
 import 'package:Orange_Express/feature/dashboard/logic/dashboard_cubit.dart';
+import 'package:Orange_Express/feature/drivers/data/repos/drivers_repo.dart';
+import 'package:Orange_Express/feature/drivers/logic/cubit/drivers_cubit.dart';
 import 'package:Orange_Express/feature/login/data/logIn_repo.dart';
+import 'package:Orange_Express/feature/traders/data/repos/traders_repo.dart';
+import 'package:Orange_Express/feature/traders/logic/cubit/traders_cubit.dart';
 import 'package:Orange_Express/orange_express_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:window_manager/window_manager.dart';
 import 'core/Debendncy injection/debendncy_injection.dart';
 import 'core/Routing/app_router.dart';
+import 'core/helpers/main_class.dart';
 import 'feature/login/logic/cubit/logIn_cubit.dart';
 
 void main() async {
@@ -16,13 +25,14 @@ void main() async {
   //await EasyLocalization.ensureInitialized();
   await windowManager.ensureInitialized();
 
-  WindowOptions windowOptions = const WindowOptions(
-    size: Size(1366, 1024),
+  WindowOptions windowOptions = WindowOptions(
+    size: const Size(1366, 1024),
     center: true,
     backgroundColor: Colors.transparent,
-    skipTaskbar: false,
-    titleBarStyle: TitleBarStyle.normal,
-    windowButtonVisibility: false,
+    skipTaskbar: MainClass.isNoneBorder,
+    titleBarStyle:
+        (MainClass.isNoneBorder) ? TitleBarStyle.hidden : TitleBarStyle.normal,
+    windowButtonVisibility: !MainClass.isNoneBorder,
   );
   windowManager.waitUntilReadyToShow(windowOptions, () async {
     await windowManager.show();
@@ -40,6 +50,14 @@ void main() async {
             create: (context) => DashboardCubit(
                   getIt.get<DashboardRepo>(),
                 )),
+        BlocProvider(
+            create: (context) => TradersCubit(getIt.get<TradersRepo>())),
+        BlocProvider(
+            create: (context) => DriversCubit(getIt.get<DriversRepo>())),
+        BlocProvider(
+            create: (context) => BillPaysCubit(getIt.get<BillPaysRepo>())),
+        BlocProvider(
+            create: (context) => BillAddCubit(getIt.get<BillAddRepo>())),
       ],
       child: OrangeExpressApp(
         appRouter: AppRouter(),

@@ -1,8 +1,13 @@
 import 'package:Orange_Express/core/wedgits/app_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-
+import '../../feature/bill_add/UI/bill_add_Page.dart';
+import '../../feature/bill_pays/UI/billpays_page.dart';
+import '../../feature/billnets/UI/bill_net_page.dart';
+import '../../feature/dashboard/UI/dashboard_page.dart';
+import '../../feature/drivers/UI/drivers_page.dart';
+import '../../feature/notifications/UI/notifications_page.dart';
+import '../../feature/traders/UI/traders_page.dart';
 import '../Theming/colors.dart';
 import '../Theming/styles.dart';
 
@@ -13,7 +18,15 @@ class MainClass {
       '73|mGnL20BNlbmPRH8Jxsna9tOiCyI4P0FuRxMF4MLO14363e2d';
   static String currCategory = '';
   static bool fromCategories = false;
-
+  static final List<Widget> pages = [
+    DashboardPage(),
+    TradersPage(),
+    DriversPage(),
+    BillPaysPage(),
+    BillNetPage(),
+    NotificationsPage(),
+    BillAddPage(),
+  ];
   static List<dynamic> currItemImages = [];
 
   static int currPageIndex = 0;
@@ -28,25 +41,43 @@ class MainClass {
 
   static String currWeek = 'الأول';
 
-  static int traderPageIndex = 0;
+  static int traderPageIndex = -1;
 
-  static int driverPageIndex = 0;
+  static int driverPageIndex = -1;
 
   static String currency = 'درهم';
 
-  static int billpaysPageIndex = 0;
+  static int billpaysPageIndex = -1;
+
+  static bool isDataLoaded = false;
+
+  static var scaffoldKey = GlobalKey<ScaffoldState>();
+
+  static String currUserName = '';
+  static String currDateStr = '';
+
+  static int perPage = 10;
+
+  static int? currBillId;
+
+  static bool xNewBill = true;
+
+  static bool isNoneBorder = true;
 
   //static String defaultImageLink = 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png';
 
   static void showMessageSnack(
       BuildContext context, String s, Color backgroundColor, Color textColor) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      padding: const EdgeInsets.all(8.0),
+      behavior: SnackBarBehavior.floating,
+      dismissDirection: DismissDirection.horizontal,
       backgroundColor: backgroundColor,
       content: Text(
         s,
         style: TextStyles.headlineLargeDark(context).copyWith(color: textColor),
       ),
-      duration: Duration(seconds: 1),
+      duration: Duration(seconds: 2),
     ));
   }
 
@@ -113,7 +144,11 @@ class MainClass {
                                   onPressed: () {
                                     Navigator.pop(context, true);
                                   },
-                                  buttonText: Text('حذف')),
+                                  buttonText: Text('نعم',
+                                      style: TextStyles.titleLargeLight(context)
+                                          .copyWith(
+                                        color: Colors.red,
+                                      ))),
                               AppTextButton(
                                   borderRadius: 8,
                                   buttWidth: 80.w,
@@ -122,7 +157,11 @@ class MainClass {
                                   onPressed: () {
                                     Navigator.pop(context, false);
                                   },
-                                  buttonText: Text('إلغاء'))
+                                  buttonText: Text('لا',
+                                      style: TextStyles.titleLargeLight(context)
+                                          .copyWith(
+                                        color: ColorManager.mainWhite,
+                                      )))
                             ],
                           ),
                         ]
@@ -181,5 +220,69 @@ class MainClass {
                     ),
                   )
                 ])))));
+  }
+
+  static void showErrorMessageDialog(BuildContext buildContext, String title,
+      String message, Color statusRed, Color mainWhite) {
+    showDialog(
+        context: buildContext,
+        builder: (context) => Directionality(
+            textDirection: TextDirection.rtl,
+            child: AlertDialog(
+                title: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(
+                          title,
+                          style: TextStyles.headlineMediumDark(context)
+                              .copyWith(
+                                  color: statusRed,
+                                  fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: CircleAvatar(
+                          backgroundColor: ColorManager.lightGrey,
+                          child: InkWell(
+                            onTap: () {
+                              Navigator.pop(context, false);
+                            },
+                            child: Icon(
+                              Icons.close,
+                              color: ColorManager.mainBlack,
+                            ),
+                          )),
+                    ),
+                  ],
+                ),
+                backgroundColor: ColorManager.mainWhite,
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Text(
+                        message,
+                        style: TextStyles.headlineSmallDark(context).copyWith(
+                            color: ColorManager.mainBlack,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
+                ),
+                actions: [
+                  TextButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      child: Text('موافق'))
+                ])));
   }
 }

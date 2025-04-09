@@ -1,7 +1,9 @@
 import 'package:Orange_Express/core/networking/api_constants.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 
 import '../../../feature/traders/data/models/traders_response.dart';
+import '../../Theming/colors.dart';
 import '../../helpers/main_class.dart';
 
 class ApiServiceTraders {
@@ -29,29 +31,215 @@ class ApiServiceTraders {
       'Authorization': 'Bearer ${MainClass.currUserToken}'
     };
     final params = <String, dynamic>{
-      'per_page': perPage,
+      'perPage': perPage,
       'page': page,
       'search': search
     };
     return await _dio
-        .fetch<dynamic>(Options(
-          method: 'GET',
-          headers: headers,
-          extra: extra,
-          sendTimeout: const Duration(seconds: 30),
-          receiveTimeout: const Duration(seconds: 30),
+        .get(
+          ApiConstants.apiGetTradres,
+          queryParameters: params,
+          options: Options(
+            method: 'GET',
+            headers: headers,
+            extra: extra,
+            sendTimeout: const Duration(seconds: 30),
+            receiveTimeout: const Duration(seconds: 30),
+          ),
         )
-            .compose(
-              _dio.options,
-              ApiConstants.apiGetTradres,
-              queryParameters: params,
-            )
-            .copyWith(
-                baseUrl: _combineBaseUrls(
-              _dio.options.baseUrl,
-              baseUrl,
-            )))
-        .then((result) => TradersResponse.fromJson(result.data!));
+        .then((result) =>
+            TradersResponse.fromJson(result.data! as Map<String, dynamic>));
+  }
+
+  Future<bool> addTrader(BuildContext context,
+      {required String name,
+      required String phone,
+      required String pass}) async {
+    try {
+      return await _dio
+          .fetch<dynamic>(Options(
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ${MainClass.currUserToken}'
+        },
+        extra: {},
+        sendTimeout: const Duration(seconds: 30),
+        receiveTimeout: const Duration(seconds: 30),
+      ).compose(
+        _dio.options,
+        ApiConstants.apiSaveTrader,
+        queryParameters: {"name": name, "phone": phone, "password": pass},
+      ).copyWith(
+              baseUrl: _combineBaseUrls(
+        _dio.options.baseUrl,
+        baseUrl,
+      )))
+          .then((result) {
+        bool isSuccess = result.statusCode == 200 || result.statusCode == 201;
+
+        return isSuccess;
+      });
+    } catch (e) {
+      if (e is DioException) {
+        switch (e.response!.statusCode) {
+          case 422:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطاء فى البيانات المدخلة',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+          case 500:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطاء داخلي على مستوى الخادم',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+
+          default:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطا غير معروف',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+        }
+      }
+      return false;
+    }
+  }
+
+  Future<bool> updateTrader(BuildContext context,
+      {required int id,
+      required String name,
+      required String phone,
+      required String pass}) async {
+    try {
+      return await _dio
+          .fetch<dynamic>(Options(
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ${MainClass.currUserToken}'
+        },
+        extra: {},
+        sendTimeout: const Duration(seconds: 30),
+        receiveTimeout: const Duration(seconds: 30),
+      ).compose(
+        _dio.options,
+        '${ApiConstants.apiSaveTrader}/$id',
+        data: {"name": name, "phone": phone, "pass": pass},
+      ).copyWith(
+              baseUrl: _combineBaseUrls(
+        _dio.options.baseUrl,
+        baseUrl,
+      )))
+          .then((result) {
+        bool isSuccess = result.statusCode == 200 || result.statusCode == 201;
+
+        return isSuccess;
+      });
+    } catch (e) {
+      if (e is DioException) {
+        switch (e.response!.statusCode) {
+          case 422:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطاء فى البيانات المدخلة',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+          case 500:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطاء داخلي على مستوى الخادم',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+
+          default:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطا غير معروف',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+        }
+      }
+      return false;
+    }
+  }
+
+  Future<bool> deleteTrader(BuildContext context, {required int id}) async {
+    try {
+      return await _dio
+          .fetch<dynamic>(Options(
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ${MainClass.currUserToken}'
+        },
+        extra: {},
+        sendTimeout: const Duration(seconds: 30),
+        receiveTimeout: const Duration(seconds: 30),
+      )
+              .compose(
+                _dio.options,
+                '${ApiConstants.apiSaveTrader}/$id',
+              )
+              .copyWith(
+                  baseUrl: _combineBaseUrls(
+                _dio.options.baseUrl,
+                baseUrl,
+              )))
+          .then((result) {
+        bool isSuccess = result.statusCode == 200 || result.statusCode == 201;
+
+        return isSuccess;
+      });
+    } catch (e) {
+      if (e is DioException) {
+        switch (e.response!.statusCode) {
+          case 422:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطاء فى البيانات المدخلة',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+          case 500:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطاء داخلي على مستوى الخادم',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+
+          default:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطا غير معروف',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+        }
+      }
+      return false;
+    }
   }
 
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {

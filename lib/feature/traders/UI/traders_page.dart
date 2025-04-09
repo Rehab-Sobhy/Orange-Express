@@ -1,7 +1,11 @@
 import 'package:Orange_Express/feature/traders/UI/widgets/trader_footer_widget.dart';
 import 'package:Orange_Express/feature/traders/UI/widgets/trader_search_widget.dart';
 import 'package:Orange_Express/feature/traders/UI/widgets/traders_table_widget.dart';
+import 'package:Orange_Express/feature/traders/logic/states/traders_states.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../logic/cubit/traders_cubit.dart';
 
 class TradersPage extends StatefulWidget {
   const TradersPage({super.key});
@@ -12,19 +16,42 @@ class TradersPage extends StatefulWidget {
 
 class _TradersPageState extends State<TradersPage> {
   @override
+  void initState() {
+    super.initState();
+    setState(() {
+      context.read<TradersCubit>().getTraders(context, 0, '');
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    var cubit = context.read<TradersCubit>();
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
+      padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 20.0),
       child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             TraderSearchWidget(),
-            Expanded(
-                child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [TradersTableWidget(), TraderFooterWidget()],
-            )),
+            BlocBuilder<TradersCubit, TradersStates>(
+              builder: (context, state) {
+                return state is TradersStatesLoading
+                    ? const Center(child: CircularProgressIndicator())
+                    : Expanded(
+                        child: cubit.tradersResponse!.data!.data != null
+                            ? Column(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  TradersTableWidget(
+                                      tradersResponse: cubit.tradersResponse),
+                                  TraderFooterWidget(
+                                      tradersResponse: cubit.tradersResponse)
+                                ],
+                              )
+                            : const Center(child: Text('لا يوجد بيانات')));
+              },
+            ),
           ]),
     );
   }

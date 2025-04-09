@@ -1,15 +1,20 @@
 import 'package:Orange_Express/core/Theming/colors.dart';
+import 'package:Orange_Express/feature/traders/data/models/traders_response.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/Theming/styles.dart';
 import '../../../../core/helpers/main_class.dart';
-import '../../../../core/wedgits/person_add_dialog.dart';
+import '../../../../core/wedgits/person_edit_dialog.dart';
+import '../../logic/cubit/traders_cubit.dart';
 
 class TradersTableWidget extends StatefulWidget {
+  final TradersResponse? tradersResponse;
   const TradersTableWidget({
     super.key,
+    required this.tradersResponse,
   });
 
   @override
@@ -44,7 +49,7 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
             TableRow(children: [
               TableCell(
                   child: Padding(
-                padding: EdgeInsets.all(16.0),
+                padding: EdgeInsets.all(8.0),
                 child: Checkbox(
                   activeColor: ColorManager.mainOffWhite,
                   shape: RoundedRectangleBorder(
@@ -61,92 +66,23 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
                 ),
               )),
               TableCell(
-                  child: Padding(
-                padding: const EdgeInsets.all(10.0),
-                child: SizedBox(
-                  width: 45.w,
                   child: Text('الرقم التعريفي',
-                      style: TextStyles.tableHeader(context)),
-                ),
+                      textAlign: TextAlign.center,
+                      style: TextStyles.tableHeader(context))),
+              TableCell(
+                  child: Text(
+                'إسم التاجر',
+                textAlign: TextAlign.center,
+                style: TextStyles.tableHeader(context),
               )),
               TableCell(
-                  child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                child: Row(
-                  children: [
-                    CircleAvatar(
-                      backgroundColor: ColorManager.mainWhite,
-                      radius: 20.r,
-                      child: Text('ه',
-                          style: TextStyles.titleMediumLight(context)),
-                    ),
-                    Expanded(
-                        child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                      child: Text(
-                        'إسم التاجر',
-                        style: TextStyles.tableHeader(context),
-                      ),
-                    )),
-                  ],
-                ),
+                  child: Text(
+                'رقم الهاتف',
+                textAlign: TextAlign.center,
+                style: TextStyles.tableHeader(context),
               )),
-              TableCell(
-                  child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                child: Row(
-                  children: [
-                    CircleAvatar(
-                      backgroundColor: ColorManager.mainWhite,
-                      radius: 20.r,
-                      child: Text('ه',
-                          style: TextStyles.titleMediumLight(context)),
-                    ),
-                    Expanded(
-                        child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                      child: Text(
-                        'رقم الهاتف',
-                        style: TextStyles.tableHeader(context),
-                      ),
-                    )),
-                  ],
-                ),
-              )),
-              TableCell(
-                  child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                      child: Text('تعديل',
-                          style: TextStyles.titleLargeDark(context)
-                              .copyWith(color: ColorManager.mainWhite)),
-                    )),
-              )),
-              TableCell(
-                  child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Row(
-                      children: [
-                        SvgPicture.asset(
-                          'assets/svgs/delete.svg',
-                          colorFilter: ColorFilter.mode(
-                              ColorManager.mainWhite, BlendMode.srcIn),
-                        ),
-                        Expanded(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                          child: Text('حذف',
-                              style: TextStyles.titleMediumDark(context)
-                                  .copyWith(color: ColorManager.mainWhite)),
-                        ))
-                      ],
-                    )),
-              )),
+              TableCell(child: SizedBox.shrink()),
+              TableCell(child: SizedBox.shrink()),
             ])
           ],
         ),
@@ -168,7 +104,9 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
                 width: 1,
                 style: BorderStyle.solid),
             children: List.generate(
-              9,
+              widget.tradersResponse == null
+                  ? 0
+                  : widget.tradersResponse!.data!.data!.length,
               (index) => TableRow(
                 children: [
                   TableCell(
@@ -194,7 +132,8 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
                     padding: const EdgeInsets.all(10.0),
                     child: SizedBox(
                         width: 45.w,
-                        child: Text('125465578',
+                        child: Text(
+                            '${widget.tradersResponse!.data!.data![index].id!}',
                             overflow: TextOverflow.ellipsis,
                             style: TextStyles.titleLargeDark(context).copyWith(
                                 color: ColorManager.subTitleColor,
@@ -208,15 +147,17 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
                         CircleAvatar(
                           backgroundColor: ColorManager.darkGrey,
                           radius: 20.r,
-                          child: Text('ه',
+                          child: Text(
+                              widget.tradersResponse!.data!.data![index].name!
+                                  .substring(0, 1),
                               style: TextStyles.titleMediumLight(context)),
                         ),
                         Expanded(
                             child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 4.0),
                           child: Text(
-                            'هبة عبد الله محمد محمد محمد',
-                            style: TextStyles.titleMediumDark(context)
+                            widget.tradersResponse!.data!.data![index].name!,
+                            style: TextStyles.titleLargeDark(context)
                                 .copyWith(color: ColorManager.subTitleColor),
                           ),
                         )),
@@ -228,21 +169,14 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: Row(
                       children: [
-                        CircleAvatar(
-                          backgroundColor: ColorManager.darkGrey,
-                          radius: 20.r,
-                          child: Text('ه',
-                              style: TextStyles.titleMediumLight(context)),
-                        ),
-                        Expanded(
-                            child: Padding(
+                        Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 4.0),
                           child: Text(
-                            'هبة عبد الله محمد محمد محمد',
-                            style: TextStyles.titleMediumDark(context)
+                            widget.tradersResponse!.data!.data![index].phone!,
+                            style: TextStyles.titleLargeDark(context)
                                 .copyWith(color: ColorManager.subTitleColor),
                           ),
-                        )),
+                        ),
                       ],
                     ),
                   )),
@@ -258,11 +192,16 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
                                         backgroundColor: ColorManager.mainWhite,
                                         content: IntrinsicHeight(
                                             child: IntrinsicWidth(
-                                                child: PersonAddDialog(
-                                          isTrader: false,
+                                                child: PersonEditDialog(
+                                          isTrader: true,
                                           isEditing: true,
-                                          id: -1,
-                                          name: 'محمد محمد محمد',
+                                          id: widget.tradersResponse!.data!
+                                              .data![index].id!,
+                                          name: widget.tradersResponse!.data!
+                                              .data![index].name!,
+                                          phone: widget.tradersResponse!.data!
+                                              .data![index].phone!,
+                                          pass: '',
                                         ))));
                                   });
                             },
@@ -292,18 +231,28 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: InkWell(
                       onTap: () {
+                        var cubit = context.read<TradersCubit>();
                         MainClass.showDeleteMessageDialog(
                                 context,
                                 true,
-                                'هل متأكد أنك تريد حذف هبه عبدالله؟',
+                                'هل متأكد أنك تريد حذف ${widget.tradersResponse!.data!.data![index].name}؟',
                                 'سيتم فقدان جميع بياناته المتعلقة بالطلبات والتقارير، ولا يمكن التراجع عن هذه العملية')
                             .then((value) {
                           if (value == true) {
-                            MainClass.showMessageSnack(
-                                context,
-                                'تم الحذف بنجاح',
-                                Colors.green,
-                                ColorManager.mainWhite);
+                            cubit
+                                .deleteTrader(context,
+                                    id: widget.tradersResponse!.data!
+                                        .data![index].id!)
+                                .then((value) {
+                              if (value == true) {
+                                cubit.getTraders(context, 0, '');
+                                MainClass.showMessageSnack(
+                                    context,
+                                    'تم الحذف بنجاح',
+                                    Colors.green,
+                                    ColorManager.mainWhite);
+                              }
+                            });
                           }
                         });
                       },

@@ -1,9 +1,6 @@
 import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
-import 'package:Orange_Express/feature/dashboard/UI/dashboard_page.dart';
 import 'package:Orange_Express/feature/home/UI/widgets/home_header_widget.dart';
-import 'package:Orange_Express/feature/notifications/UI/notifications_page.dart';
-import 'package:Orange_Express/feature/traders/UI/traders_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -11,10 +8,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../core/Theming/colors.dart';
 import '../../../core/Theming/styles.dart';
 import '../../../core/wedgits/app_line_widget.dart';
-import '../../billadd/UI/bill_add_Page.dart';
-import '../../billnets/UI/bill_net_page.dart';
-import '../../billpays/UI/billpays_page.dart';
-import '../../drivers/UI/drivers_page.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -24,16 +17,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final List<Widget> _pages = [
-    DashboardPage(),
-    TradersPage(),
-    DriversPage(),
-    BillPaysPage(),
-    BillNetPage(),
-    NotificationsPage(),
-    BillAddPage(),
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Directionality(
@@ -82,11 +65,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                   const EdgeInsets.symmetric(vertical: 4.0),
                               child: InkWell(
                                 onTap: () {
-                                  MainClass.pageController.jumpToPage(
-                                    index,
-                                  );
-                                  MainClass.currPageIndex = index;
-                                  setState(() {});
+                                  if (MainClass.currPageIndex != index) {
+                                    setState(() {
+                                      MainClass.currPageIndex = index;
+                                      MainClass.traderPageIndex = -1;
+                                      MainClass.pageController.jumpToPage(
+                                        index,
+                                      );
+                                      MainClass.isDataLoaded = false;
+                                    });
+                                  }
                                   print(index);
                                 },
                                 child: Row(
@@ -165,9 +153,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     Expanded(
                       child: PageView.builder(
-                        itemCount: _pages.length,
+                        itemCount: MainClass.pages.length,
                         itemBuilder: (context, index) =>
-                            _pages[MainClass.currPageIndex],
+                            MainClass.pages[MainClass.currPageIndex],
                         physics: const NeverScrollableScrollPhysics(),
                         controller: MainClass.pageController,
                         scrollDirection: Axis.horizontal,

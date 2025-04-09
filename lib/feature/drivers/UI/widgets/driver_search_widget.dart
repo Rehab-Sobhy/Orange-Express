@@ -2,9 +2,12 @@ import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/Theming/styles.dart';
 import 'package:Orange_Express/core/wedgits/app_form_text_field.dart';
 import 'package:Orange_Express/core/wedgits/app_text_button.dart';
-import 'package:Orange_Express/core/wedgits/person_add_dialog.dart';
+import 'package:Orange_Express/core/wedgits/person_edit_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../logic/cubit/drivers_cubit.dart';
 
 class DriversearchWidget extends StatelessWidget {
   const DriversearchWidget({
@@ -46,7 +49,11 @@ class DriversearchWidget extends StatelessWidget {
                       .copyWith(color: ColorManager.subTitleColor),
                   hintText: 'ابحث بالاسم/رقم الهاتف',
                   validator: (value) => null,
-                  onChanged: (value) => null),
+                  onChanged: (value) => {
+                        context
+                            .read<DriversCubit>()
+                            .getDrivers(context, 0, value!)
+                      }),
             ),
           ),
           Expanded(
@@ -58,7 +65,8 @@ class DriversearchWidget extends StatelessWidget {
                     borderWidth: 2.0,
                     buttHeight: 55.h,
                     backgroundColor: ColorManager.mainWhite,
-                    buttonText: Text('إضافة مندوب'),
+                    buttonText: Text('إضافة مندوب',
+                        style: TextStyles.titleLargeDark(context)),
                     icon: CircleAvatar(
                       radius: 14.r,
                       backgroundColor: ColorManager.mainGreen,
@@ -76,11 +84,13 @@ class DriversearchWidget extends StatelessWidget {
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(16.r),
                                 ),
-                                content: PersonAddDialog(
+                                content: PersonEditDialog(
                                   isTrader: false,
                                   isEditing: false,
                                   id: -1,
                                   name: '',
+                                  phone: '',
+                                  pass: '',
                                 ),
                               ));
                     }),

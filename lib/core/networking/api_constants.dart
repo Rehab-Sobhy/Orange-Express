@@ -1,10 +1,17 @@
 class ApiConstants {
-  static String apiBaseUrl = "https://orangeexpress.site/";
   //static const String apiBaseUrlApi = "http://127.0.0.1:8000/";
-  static String apiUserLogin = "api/login";
-  static String apiHomeDate = "api/home?date";
 
-  static String apiGetTradres = "api/vendors?perPage=&page=&search=";
+  static const String apiBaseUrl = "https://orangeexpress.site/";
+  static const String apiUserLogin = "api/login";
+  static const String apiHomeDate = "api/home?date";
+  static const String apiGetTradres = "api/vendors";
+  static const String apiGetDrivers = "api/drivers";
+  static const String apiGetBillPays = "api/invoices";
+  static const String apiSaveTrader = "api/vendors";
+
+  static const String apiDrivers = "api/drivers";
+
+  static String apiAddBillPay = "api/invoices";
 }
 
 class ApiErrors {

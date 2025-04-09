@@ -1,15 +1,20 @@
 import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/helpers/main_class.dart';
+import 'package:Orange_Express/feature/drivers/data/models/driver_response.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/Theming/styles.dart';
-import '../../../../core/wedgits/person_add_dialog.dart';
+import '../../../../core/wedgits/person_edit_dialog.dart';
+import '../../logic/cubit/drivers_cubit.dart';
 
 class DriversTableWidget extends StatefulWidget {
+  final DriverResponse? driversResponse;
   const DriversTableWidget({
     super.key,
+    required this.driversResponse,
   });
 
   @override
@@ -29,7 +34,7 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
             0: FixedColumnWidth(50),
             1: FixedColumnWidth(180),
             2: FlexColumnWidth(),
-            3: FixedColumnWidth(150),
+            3: FlexColumnWidth(),
             4: FixedColumnWidth(120),
             5: FixedColumnWidth(120),
           },
@@ -61,95 +66,26 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
                 ),
               )),
               TableCell(
-                  child: Padding(
-                padding: const EdgeInsets.all(10.0),
-                child: SizedBox(
-                  width: 45.w,
                   child: Text('الرقم التعريفي',
-                      style: TextStyles.tableHeader(context)),
-                ),
-              )),
+                      textAlign: TextAlign.center,
+                      style: TextStyles.tableHeader(context))),
               TableCell(
                   child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                child: Row(
-                  children: [
-                    CircleAvatar(
-                      backgroundColor: ColorManager.mainWhite,
-                      radius: 20.r,
-                      child: Text('ه',
-                          style: TextStyles.titleMediumLight(context)),
-                    ),
-                    Expanded(
-                        child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                      child: Text(
-                        'إسم المندوب',
-                        style: TextStyles.tableHeader(context),
-                      ),
-                    )),
-                  ],
+                child: Text(
+                  'إسم المندوب',
+                  textAlign: TextAlign.center,
+                  style: TextStyles.tableHeader(context),
                 ),
               )),
               TableCell(
-                  child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4.0),
                   child: Text(
-                    'إستخراج كشف حساب',
-                    style: TextStyles.titleMediumDark(context).copyWith(
-                        color: ColorManager.mainWhite,
-                        decoration: TextDecoration.underline,
-                        decorationColor: ColorManager.mainWhite,
-                        decorationStyle: TextDecorationStyle.solid),
-                  ),
-                ),
+                'رقم الهاتف',
+                textAlign: TextAlign.center,
+                style: TextStyles.tableHeader(context),
               )),
-              TableCell(
-                  child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Row(
-                      children: [
-                        SvgPicture.asset(
-                          'assets/svgs/delete.svg',
-                          colorFilter: ColorFilter.mode(
-                              ColorManager.mainWhite, BlendMode.srcIn),
-                        ),
-                        Expanded(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                          child: Text('تعديل',
-                              style: TextStyles.titleMediumDark(context)
-                                  .copyWith(color: ColorManager.mainWhite)),
-                        ))
-                      ],
-                    )),
-              )),
-              TableCell(
-                  child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Row(
-                      children: [
-                        SvgPicture.asset(
-                          'assets/svgs/delete.svg',
-                          colorFilter: ColorFilter.mode(
-                              ColorManager.mainWhite, BlendMode.srcIn),
-                        ),
-                        Expanded(
-                            child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                          child: Text('حذف',
-                              style: TextStyles.titleMediumDark(context)
-                                  .copyWith(color: ColorManager.mainWhite)),
-                        ))
-                      ],
-                    )),
-              )),
+              TableCell(child: SizedBox()),
+              TableCell(child: SizedBox()),
             ])
           ],
         ),
@@ -159,7 +95,7 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
               0: FixedColumnWidth(50),
               1: FixedColumnWidth(180),
               2: FlexColumnWidth(),
-              3: FixedColumnWidth(150),
+              3: FlexColumnWidth(),
               4: FixedColumnWidth(120),
               5: FixedColumnWidth(120),
             },
@@ -171,7 +107,14 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
                 width: 1,
                 style: BorderStyle.solid),
             children: List.generate(
-              9,
+              widget.driversResponse == null
+                  ? 0
+                  : context
+                      .read<DriversCubit>()
+                      .driversResponse!
+                      .data!
+                      .data!
+                      .length,
               (index) => TableRow(
                 children: [
                   TableCell(
@@ -197,7 +140,9 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
                     padding: const EdgeInsets.all(10.0),
                     child: SizedBox(
                         width: 45.w,
-                        child: Text('125465578',
+                        child: Text(
+                            widget.driversResponse!.data!.data![index].id
+                                .toString(),
                             overflow: TextOverflow.ellipsis,
                             style: TextStyles.titleLargeDark(context).copyWith(
                                 color: ColorManager.subTitleColor,
@@ -211,15 +156,18 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
                         CircleAvatar(
                           backgroundColor: ColorManager.darkGrey,
                           radius: 20.r,
-                          child: Text('ه',
+                          child: Text(
+                              widget
+                                  .driversResponse!.data!.data![index].name![0]
+                                  .substring(0, 1),
                               style: TextStyles.titleMediumLight(context)),
                         ),
                         Expanded(
                             child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 4.0),
                           child: Text(
-                            'هبة عبد الله محمد محمد محمد',
-                            style: TextStyles.titleMediumDark(context)
+                            widget.driversResponse!.data!.data![index].name!,
+                            style: TextStyles.titleLargeDark(context)
                                 .copyWith(color: ColorManager.subTitleColor),
                           ),
                         )),
@@ -232,16 +180,17 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 4.0),
                       child: InkWell(
-                        onTap: () {},
+                        //onTap: () {},
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Text(
-                            'إستخراج كشف',
-                            style: TextStyles.titleMediumDark(context).copyWith(
-                                color: ColorManager.mainGreen,
-                                decoration: TextDecoration.underline,
-                                decorationColor: ColorManager.mainGreen,
-                                decorationStyle: TextDecorationStyle.solid),
+                            widget.driversResponse!.data!.data![index].phone!,
+                            style: TextStyles.titleLargeDark(context).copyWith(
+                              color: ColorManager.subTitleColor,
+                              //decoration: TextDecoration.underline,
+                              //decorationColor: ColorManager.mainGreen,
+                              //decorationStyle: TextDecorationStyle.solid
+                            ),
                           ),
                         ),
                       ),
@@ -259,11 +208,16 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
                                         backgroundColor: ColorManager.mainWhite,
                                         content: IntrinsicHeight(
                                             child: IntrinsicWidth(
-                                                child: PersonAddDialog(
+                                                child: PersonEditDialog(
                                           isTrader: false,
                                           isEditing: true,
-                                          id: -1,
-                                          name: 'هبة عبد الله محمد محمد محمد',
+                                          id: widget.driversResponse!.data!
+                                              .data![index].id!,
+                                          name: widget.driversResponse!.data!
+                                              .data![index].name!,
+                                          phone: widget.driversResponse!.data!
+                                              .data![index].phone!,
+                                          pass: '',
                                         ))));
                                   });
                             },
@@ -296,16 +250,26 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
                         MainClass.showDeleteMessageDialog(
                                 context,
                                 true,
-                                'هل متأكد أنك تريد حذف هبه عبدالله؟',
+                                'هل متأكد أنك تريد حذف ${widget.driversResponse!.data!.data![index].name}؟',
                                 'سيتم فقدان جميع بياناته المتعلقة بالطلبات والتقارير، ولا يمكن التراجع عن هذه العملية')
                             .then(
                           (value) {
                             if (value == true) {
-                              MainClass.showMessageSnack(
-                                  context,
-                                  'تم الحذف بنجاح',
-                                  Colors.green,
-                                  ColorManager.mainWhite);
+                              var cubit = context.read<DriversCubit>();
+                              cubit
+                                  .deleteDriver(context,
+                                      id: widget.driversResponse!.data!
+                                          .data![index].id!)
+                                  .then((value) {
+                                if (value == true) {
+                                  cubit.getDrivers(context, 1, '');
+                                  MainClass.showMessageSnack(
+                                      context,
+                                      'تم الحذف بنجاح',
+                                      Colors.green,
+                                      ColorManager.mainWhite);
+                                }
+                              });
                             }
                           },
                         );
