@@ -5,8 +5,8 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   connectivity_plus
   flutter_localization
-  geolocator_windows
   permission_handler_windows
+  printing
   screen_retriever_windows
   window_manager
 )

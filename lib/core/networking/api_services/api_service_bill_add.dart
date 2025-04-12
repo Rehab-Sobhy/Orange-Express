@@ -48,7 +48,7 @@ class ApiServiceBillAdd {
   }
 
   updateBill(BuildContext context,
-      {required int id, required Map<String, dynamic> data}) async {
+      {required int id, required BillAddData data}) async {
     final extra = <String, dynamic>{};
     final headers = <String, dynamic>{
       'Content-Type': 'application/json',
@@ -57,7 +57,7 @@ class ApiServiceBillAdd {
     };
     return await _dio
         .fetch<dynamic>(Options(
-          method: 'POST',
+          method: 'PUT',
           headers: headers,
           extra: extra,
           sendTimeout: const Duration(seconds: 30),
@@ -66,7 +66,7 @@ class ApiServiceBillAdd {
             .compose(
               _dio.options,
               '${ApiConstants.apiAddBillPay}/$id',
-              queryParameters: data,
+              queryParameters: data.toJson(),
             )
             .copyWith(
                 baseUrl: _combineBaseUrls(

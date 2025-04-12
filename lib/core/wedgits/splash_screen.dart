@@ -18,7 +18,7 @@ class _SplashScreenState extends State<SplashScreen> {
     if (mounted) {
       Future.delayed(const Duration(seconds: 3), () {
         NetworkController.checkNetwork().then((value) {
-          if (!value) {
+          if (value) {
             context.pushReplacementNamed(Routes.loginScreen);
           } else {
             context.pushReplacementNamed(Routes.noConnectivityScreen);

@@ -1,7 +1,9 @@
 import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/helpers/main_class.dart';
+import 'package:Orange_Express/feature/bill_add/logic/cubit/bill_add_cubit.dart';
 import 'package:Orange_Express/feature/bill_pays/data/models/bill_pays_response.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/Theming/styles.dart';
@@ -22,269 +24,353 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 5.0),
-          child: Table(
-            defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-            columnWidths: const <int, TableColumnWidth>{
-              0: FixedColumnWidth(50),
-              1: FixedColumnWidth(150),
-              2: FixedColumnWidth(250),
-              3: FixedColumnWidth(150),
-              4: FixedColumnWidth(140),
-              5: FixedColumnWidth(140),
-              6: FixedColumnWidth(120),
-            },
-            border: TableBorder.all(
-                borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(10.r),
-                    topRight: Radius.circular(10.r)),
-                color: ColorManager.mainOffWhite,
-                width: 1,
-                style: BorderStyle.solid),
-            children: [
-              TableRow(children: [
-                TableCell(
-                    child: Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Checkbox(
-                    activeColor: ColorManager.mainOffWhite,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(5.r),
-                    ),
-                    side: const BorderSide(
-                        color: ColorManager.mainOffWhite, width: 1.5),
-                    value: _isAllChecked,
-                    onChanged: (value) {
-                      setState(() {
-                        _isAllChecked = value!;
-                      });
-                    },
-                  ),
-                )),
-                TableCell(
-                    child: Text('الرقم التعريفي',
-                        textAlign: TextAlign.center,
-                        style: TextStyles.tableHeader(context))),
-                TableCell(
-                    child: Text(
-                  'إسم التاجر',
-                  textAlign: TextAlign.center,
-                  style: TextStyles.tableHeader(context),
-                )),
-                TableCell(
-                    child: Text(
-                  'رقم الكوبون',
-                  textAlign: TextAlign.center,
-                  style: TextStyles.tableHeader(context),
-                )),
-                TableCell(
-                    child: Text('التاريخ',
-                        textAlign: TextAlign.center,
-                        style: TextStyles.tableHeader(context))),
-                TableCell(
-                    child: Text('حالة الطلبية',
-                        textAlign: TextAlign.center,
-                        style: TextStyles.tableHeader(context))),
-                TableCell(
-                    child: Text('حذف',
-                        textAlign: TextAlign.center,
-                        style: TextStyles.titleMediumDark(context)
-                            .copyWith(color: ColorManager.mainWhite))),
-              ])
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 5.0),
-          child: Table(
+    return SizedBox(
+      width: double.infinity.w,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 5.0),
+            child: Table(
               defaultVerticalAlignment: TableCellVerticalAlignment.middle,
               columnWidths: const <int, TableColumnWidth>{
                 0: FixedColumnWidth(50),
                 1: FixedColumnWidth(150),
-                2: FixedColumnWidth(250),
-                3: FixedColumnWidth(150),
-                4: FixedColumnWidth(140),
+                2: FlexColumnWidth(),
+                3: FlexColumnWidth(),
+                4: FlexColumnWidth(),
                 5: FixedColumnWidth(140),
                 6: FixedColumnWidth(120),
               },
               border: TableBorder.all(
                   borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(10.r),
-                      bottomRight: Radius.circular(10.r)),
+                      topLeft: Radius.circular(10.r),
+                      topRight: Radius.circular(10.r)),
                   color: ColorManager.mainOffWhite,
                   width: 1,
                   style: BorderStyle.solid),
-              children: widget.billPaysResponse.data != null
-                  ? List.generate(
-                      widget.billPaysResponse.data!.length,
-                      (index) => TableRow(
-                        children: [
-                          TableCell(
-                              child: Padding(
-                            padding: EdgeInsets.all(16.0),
-                            child: Checkbox(
-                              activeColor: ColorManager.mainOffWhite,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5.r),
-                              ),
-                              side: const BorderSide(
-                                  color: ColorManager.mainOffWhite, width: 1.5),
-                              value: _isAllChecked,
-                              onChanged: (value) {
-                                setState(() {
-                                  _isAllChecked = value!;
-                                });
-                              },
-                            ),
-                          )), //
-                          TableCell(
-                              child: Padding(
-                            padding: const EdgeInsets.all(10.0),
-                            child: SizedBox(
-                                width: 45.w,
-                                child: Text(
-                                    widget.billPaysResponse.data![index].id
-                                        .toString(),
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyles.tableHeader(context))),
-                          )),
-                          TableCell(
-                              child: Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 8.0),
-                            child: Row(
-                              children: [
-                                CircleAvatar(
-                                  backgroundColor: ColorManager.darkGrey,
-                                  radius: 20.r,
-                                  child: Text(
-                                      widget.billPaysResponse.data![index]
-                                          .vendor_name!
-                                          .substring(0, 1),
-                                      style:
-                                          TextStyles.titleMediumLight(context)),
+              children: [
+                TableRow(children: [
+                  TableCell(
+                      child: Padding(
+                    padding: EdgeInsets.all(8.0),
+                    child: Checkbox(
+                      activeColor: ColorManager.mainOffWhite,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5.r),
+                      ),
+                      side: const BorderSide(
+                          color: ColorManager.mainOffWhite, width: 1.5),
+                      value: _isAllChecked,
+                      onChanged: (value) {
+                        setState(() {
+                          _isAllChecked = value!;
+                        });
+                      },
+                    ),
+                  )),
+                  TableCell(
+                      child: Text('الرقم التعريفي',
+                          textAlign: TextAlign.center,
+                          style: TextStyles.tableHeader(context))),
+                  TableCell(
+                      child: Text(
+                    'إسم التاجر',
+                    textAlign: TextAlign.center,
+                    style: TextStyles.tableHeader(context),
+                  )),
+                  TableCell(
+                      child: Text(
+                    'رقم الكوبون',
+                    textAlign: TextAlign.center,
+                    style: TextStyles.tableHeader(context),
+                  )),
+                  TableCell(
+                      child: Text('التاريخ',
+                          textAlign: TextAlign.center,
+                          style: TextStyles.tableHeader(context))),
+                  TableCell(
+                      child: Text('حالة الطلبية',
+                          textAlign: TextAlign.center,
+                          style: TextStyles.tableHeader(context))),
+                  TableCell(
+                      child: Text('حذف',
+                          textAlign: TextAlign.center,
+                          style: TextStyles.titleMediumDark(context)
+                              .copyWith(color: ColorManager.mainWhite))),
+                ])
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 5.0),
+            child: Table(
+                defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+                columnWidths: const <int, TableColumnWidth>{
+                  0: FixedColumnWidth(50),
+                  1: FixedColumnWidth(150),
+                  2: FlexColumnWidth(),
+                  3: FlexColumnWidth(),
+                  4: FlexColumnWidth(),
+                  5: FixedColumnWidth(140),
+                  6: FixedColumnWidth(120),
+                },
+                border: TableBorder.all(
+                    borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(10.r),
+                        bottomRight: Radius.circular(10.r)),
+                    color: ColorManager.mainOffWhite,
+                    width: 1,
+                    style: BorderStyle.solid),
+                children: widget.billPaysResponse.data != null
+                    ? List.generate(
+                        widget.billPaysResponse.data!.length,
+                        (index) => TableRow(
+                          children: [
+                            TableCell(
+                                child: Padding(
+                              padding: EdgeInsets.all(16.0),
+                              child: Checkbox(
+                                activeColor: ColorManager.mainOffWhite,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(5.r),
                                 ),
-                                Expanded(
-                                    child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 4.0),
-                                  child: Text(
-                                    widget.billPaysResponse.data![index]
-                                        .vendor_name!,
-                                    style: TextStyles.titleMediumDark(context)
-                                        .copyWith(
-                                            color: ColorManager.subTitleColor),
+                                side: const BorderSide(
+                                    color: ColorManager.mainOffWhite,
+                                    width: 1.5),
+                                value: _isAllChecked,
+                                onChanged: (value) {
+                                  setState(() {
+                                    _isAllChecked = value!;
+                                  });
+                                },
+                              ),
+                            )), //
+                            TableCell(
+                                child: Padding(
+                              padding: const EdgeInsets.all(10.0),
+                              child: SizedBox(
+                                  width: 45.w,
+                                  child: Text((index + 1).toString(),
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyles.tableHeader(context))),
+                            )),
+                            TableCell(
+                                child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8.0),
+                              child: Row(
+                                children: [
+                                  CircleAvatar(
+                                    backgroundColor: ColorManager.darkGrey,
+                                    radius: 20.r,
+                                    child: Text(
+                                        widget.billPaysResponse.data![index]
+                                            .vendor_name!
+                                            .substring(0, 1),
+                                        style: TextStyles.titleMediumLight(
+                                            context)),
                                   ),
-                                )),
-                              ],
-                            ),
-                          )),
-                          TableCell(
-                              child: Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 8.0),
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 4.0),
-                              child: Text(
-                                widget.billPaysResponse.data![index]
-                                        .cobon_number ??
-                                    '',
-                                style: TextStyles.tableHeader(context),
+                                  Expanded(
+                                      child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 4.0),
+                                    child: Text(
+                                      widget.billPaysResponse.data![index]
+                                          .vendor_name!,
+                                      style: TextStyles.titleMediumDark(context)
+                                          .copyWith(
+                                              color:
+                                                  ColorManager.subTitleColor),
+                                    ),
+                                  )),
+                                ],
                               ),
-                            ),
-                          )),
-                          TableCell(
-                              child: Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 8.0),
-                            child: Padding(
+                            )),
+                            TableCell(
+                                child: Padding(
                               padding:
-                                  const EdgeInsets.symmetric(horizontal: 4.0),
-                              child: Text(
-                                widget.billPaysResponse.data![index].date!,
-                                style: TextStyles.tableHeader(context),
-                              ),
-                            ),
-                          )),
-                          TableCell(
+                                  const EdgeInsets.symmetric(horizontal: 8.0),
                               child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 8.0),
-                                  child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 4.0),
+                                child: Text(
+                                  widget.billPaysResponse.data![index]
+                                          .cobon_number ??
+                                      '',
+                                  style: TextStyles.tableHeader(context),
+                                ),
+                              ),
+                            )),
+                            TableCell(
+                                child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8.0),
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 4.0),
+                                child: Text(
+                                  widget.billPaysResponse.data![index].date!,
+                                  style: TextStyles.tableHeader(context),
+                                ),
+                              ),
+                            )),
+                            TableCell(
+                                child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 8.0),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Row(
+                                        children: [
+                                          CircleAvatar(
+                                            backgroundColor: _statusColor(widget
+                                                .billPaysResponse
+                                                .data![index]
+                                                .status!),
+                                            radius: 6.r,
+                                          ),
+                                          Expanded(
+                                              child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 8.0),
+                                            child: Text(
+                                              widget.billPaysResponse
+                                                  .data![index].status!,
+                                              style: TextStyles.titleMediumDark(
+                                                      context)
+                                                  .copyWith(
+                                                      color: _statusColor(widget
+                                                          .billPaysResponse
+                                                          .data![index]
+                                                          .status!)),
+                                            ),
+                                          ))
+                                        ],
+                                      ),
+                                    ))),
+                            TableCell(
+                                child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8.0),
+                              child: InkWell(
+                                onTap: () {
+                                  MainClass.currPageIndex = 6;
+                                  MainClass.xNewBill = false;
+                                  MainClass.currBillId =
+                                      widget.billPaysResponse.data![index].id;
+                                  var cubit = context.read<BillAddCubit>();
+                                  cubit.vendorId = widget.billPaysResponse
+                                          .data![index].vedor_id ??
+                                      -1;
+                                  cubit.driverId = widget.billPaysResponse
+                                          .data![index].driver_id ??
+                                      -1;
+                                  cubit.cobonNumberController.text = widget
+                                          .billPaysResponse
+                                          .data![index]
+                                          .cobon_number ??
+                                      '';
+                                  cubit.billDateController.text = widget
+                                              .billPaysResponse
+                                              .data![index]
+                                              .date ==
+                                          ''
+                                      ? DateTime.now()
+                                          .toString()
+                                          .substring(0, 10)
+                                      : widget
+                                          .billPaysResponse.data![index].date!;
+                                  cubit.vendorController.text = widget
+                                      .billPaysResponse
+                                      .data![index]
+                                      .vendor_name!;
+                                  cubit.driverController.text = widget
+                                      .billPaysResponse
+                                      .data![index]
+                                      .driver_name!;
+                                  cubit.totalController.text = widget
+                                              .billPaysResponse
+                                              .data![index]
+                                              .total ==
+                                          null
+                                      ? '0'
+                                      : widget
+                                          .billPaysResponse.data![index].total
+                                          .toString();
+                                  cubit.orderFeeController.text = widget
+                                              .billPaysResponse
+                                              .data![index]
+                                              .order_fees ==
+                                          null
+                                      ? ''
+                                      : widget.billPaysResponse.data![index]
+                                          .order_fees
+                                          .toString();
+
+                                  cubit.deliveryController.text = widget
+                                              .billPaysResponse
+                                              .data![index]
+                                              .delivery_fees ==
+                                          null
+                                      ? ''
+                                      : widget.billPaysResponse.data![index]
+                                          .delivery_fees
+                                          .toString();
+                                  cubit.recieverController.text = widget
+                                          .billPaysResponse
+                                          .data![index]
+                                          .receiver ??
+                                      "";
+                                  cubit.recieverPhoneController.text = widget
+                                          .billPaysResponse
+                                          .data![index]
+                                          .receiver_phone ??
+                                      "";
+                                  cubit.areaController.text = widget
+                                          .billPaysResponse.data![index].area ??
+                                      "";
+                                  cubit.notesController.text = widget
+                                          .billPaysResponse
+                                          .data![index]
+                                          .notes ??
+                                      "";
+                                  cubit.emaraController.text = widget
+                                          .billPaysResponse
+                                          .data![index]
+                                          .emira ??
+                                      "";
+                                  MainClass.pageController
+                                      .jumpToPage(MainClass.currPageIndex);
+                                },
+                                child: Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: Row(
                                       children: [
-                                        CircleAvatar(
-                                          backgroundColor: _statusColor(widget
-                                              .billPaysResponse
-                                              .data![index]
-                                              .status!),
-                                          radius: 6.r,
+                                        Icon(
+                                          Icons.remove_red_eye_outlined,
                                         ),
                                         Expanded(
                                             child: Padding(
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 8.0),
-                                          child: Text(
-                                            widget.billPaysResponse.data![index]
-                                                .status!,
-                                            style: TextStyles.titleMediumDark(
-                                                    context)
-                                                .copyWith(
-                                                    color: _statusColor(widget
-                                                        .billPaysResponse
-                                                        .data![index]
-                                                        .status!)),
-                                          ),
+                                          child: Text('مشاهدة',
+                                              style: TextStyles.titleSmallDark(
+                                                      context)
+                                                  .copyWith(
+                                                      color: ColorManager
+                                                          .mainBlack)),
                                         ))
                                       ],
-                                    ),
-                                  ))),
-                          TableCell(
-                              child: Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 8.0),
-                            child: InkWell(
-                              onTap: () {
-                                MainClass.currPageIndex = 6;
-                                MainClass.xNewBill = false;
-                                MainClass.currBillId =
-                                    widget.billPaysResponse.data![index].id;
-                                MainClass.pageController
-                                    .jumpToPage(MainClass.currPageIndex);
-                              },
-                              child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Row(
-                                    children: [
-                                      Icon(
-                                        Icons.remove_red_eye_outlined,
-                                      ),
-                                      Expanded(
-                                          child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 8.0),
-                                        child: Text('مشاهدة',
-                                            style: TextStyles.titleSmallDark(
-                                                    context)
-                                                .copyWith(
-                                                    color: ColorManager
-                                                        .mainBlack)),
-                                      ))
-                                    ],
-                                  )),
-                            ),
-                          )),
-                        ],
-                      ),
-                    )
-                  : []),
-        ),
-      ],
+                                    )),
+                              ),
+                            )),
+                          ],
+                        ),
+                      )
+                    : []),
+          ),
+        ],
+      ),
     );
   }
 }

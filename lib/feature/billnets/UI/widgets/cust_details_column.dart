@@ -51,7 +51,7 @@ class CustDetailsColumn extends StatelessWidget {
                                 child: Text(
                                     data[0].receiver == null
                                         ? ''
-                                        : data[0].receiver!.substring(0, 1),
+                                        : data[0].receiver![0],
                                     style: TextStyles.titleSmallLight(context)),
                               ),
                             ),

@@ -43,7 +43,10 @@ class BillFooterColumn extends StatelessWidget {
                   ),
                   contentPadding: EdgeInsets.all(3.w),
                   hintText: notes,
-                  hintStyle: TextStyles.headlineMediumDark(context).copyWith(
+                  hintStyle: TextStyles.titleLargeDark(context).copyWith(
+                    color: ColorManager.mainBlack,
+                  ),
+                  inputStyle: TextStyles.titleLargeDark(context).copyWith(
                     color: ColorManager.mainBlack,
                   ),
                   maxLines: 5,

@@ -32,7 +32,10 @@ class ButtonsRow extends StatelessWidget {
                     buttonText: BlocBuilder<BillAddCubit, BillAddStates>(
                       builder: (context, state) => state is BillAddStatesLoading
                           ? const CircularProgressIndicator()
-                          : Text('إرسال الطلبيه',
+                          : Text(
+                              (MainClass.xNewBill)
+                                  ? 'إرسال الطلبيه'
+                                  : 'تحديث الطلبية',
                               style: TextStyles.headlineLargeLight(context)),
                     ),
                     onPressed: () {
@@ -84,15 +87,34 @@ class ButtonsRow extends StatelessWidget {
                                 .text,
                           ),
                         );
-                        context
-                            .read<BillAddCubit>()
-                            .addBillPay(context, billAddData)
-                            .then((value) {
-                          if (value) {
-                            cubit.clearForm(context);
-                            MainClass.showSuccessMessageDialog(context);
-                          }
-                        });
+                        switch (MainClass.xNewBill) {
+                          case true:
+                            context
+                                .read<BillAddCubit>()
+                                .addBillPay(context, billAddData)
+                                .then((value) {
+                              if (value) {
+                                cubit.clearForm(context);
+                                MainClass.pageController.jumpToPage(4);
+                                MainClass.showSuccessMessageDialog(context);
+                              }
+                            });
+                            break;
+                          case false:
+                            context
+                                .read<BillAddCubit>()
+                                .updateBillPay(context,
+                                    id: MainClass.currBillId ?? -1,
+                                    data: billAddData)
+                                .then((value) {
+                              if (value) {
+                                cubit.clearForm(context);
+                                MainClass.pageController.jumpToPage(4);
+                                MainClass.showSuccessMessageDialog(context);
+                              }
+                            });
+                            break;
+                        }
                       }
                     }),
               )),

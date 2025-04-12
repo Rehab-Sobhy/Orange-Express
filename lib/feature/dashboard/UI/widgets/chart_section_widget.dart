@@ -142,7 +142,7 @@ class ChartSectionWidget extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           AspectRatio(
-            aspectRatio: 3,
+            aspectRatio: (MediaQuery.of(context).size.width >= 1633) ? 4 : 3,
             child: BarChart(
               BarChartData(
                 alignment: BarChartAlignment.spaceBetween,

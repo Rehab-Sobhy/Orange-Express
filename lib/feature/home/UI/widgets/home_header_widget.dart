@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/Theming/styles.dart';
 import 'package:Orange_Express/core/helpers/main_class.dart';
+import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
 import 'package:Orange_Express/feature/login/logic/cubit/logIn_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -64,36 +67,41 @@ class HomeHeaderWidget extends StatelessWidget {
                         MainClass.currPageIndex,
                       );
                     },
-                    child: SizedBox(
-                      width: 15.w,
-                      height: 42.h,
+                    child: AspectRatio(
+                      aspectRatio: 1,
                       child: Icon(
                         Icons.notifications,
                         color: ColorManager.mainBlack,
-                        size: 15.w,
+                        size: 18.w,
                       ),
                     )),
                 Positioned(
-                  top: 0,
+                  top: 10,
                   right: 10,
-                  child: Container(
-                    width: 15.w,
-                    height: 15.h,
-                    decoration: const BoxDecoration(
-                        color: Colors.red, shape: BoxShape.circle),
+                  child: CircleAvatar(
+                    radius: 14.r,
+                    backgroundColor: Colors.red,
                   ),
                 )
               ],
             ),
-            // InkWell(
-            //     onTap: () {
-            //       exit(0);
-            //     },
-            //     child: Icon(
-            //       Icons.close,
-            //       color: ColorManager.mainBlack,
-            //       size: 10.w,
-            //     ))
+            spacingHorizontal(1.w),
+            Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.rectangle,
+                color: ColorManager.mainGreen,
+                borderRadius: BorderRadius.circular(8.r),
+              ),
+              child: InkWell(
+                  onTap: () {
+                    exit(0);
+                  },
+                  child: Icon(
+                    Icons.close,
+                    color: ColorManager.mainWhite,
+                    size: 15.w,
+                  )),
+            )
           ],
         ),
       ),

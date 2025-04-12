@@ -17,7 +17,7 @@ class BillAddRepo {
   }
 
   updateBill(BuildContext context,
-      {required int id, required Map<String, dynamic> data}) {
+      {required int id, required BillAddData data}) {
     try {
       return _apiService
           .updateBill(context, id: id, data: data)

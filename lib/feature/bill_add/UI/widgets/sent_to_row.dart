@@ -1,9 +1,11 @@
 import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/Theming/styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/wedgits/app_form_text_field.dart';
+import '../../logic/cubit/bill_add_cubit.dart';
 
 class SentToRow extends StatelessWidget {
   const SentToRow({
@@ -36,6 +38,8 @@ class SentToRow extends StatelessWidget {
                         child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8.0),
                       child: AppFormTextField(
+                          controller:
+                              context.read<BillAddCubit>().recieverController,
                           hintStyle:
                               TextStyles.titleLargeDark(context).copyWith(
                             color: ColorManager.mediumGrey,
@@ -82,6 +86,9 @@ class SentToRow extends StatelessWidget {
                         child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8.0),
                       child: AppFormTextField(
+                          controller: context
+                              .read<BillAddCubit>()
+                              .recieverPhoneController,
                           hintStyle:
                               TextStyles.titleLargeDark(context).copyWith(
                             color: ColorManager.mediumGrey,

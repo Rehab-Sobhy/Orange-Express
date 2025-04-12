@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/Theming/colors.dart';
 import '../../../../core/helpers/main_class.dart';
 import '../../data/models/driver_response.dart';
 import '../../data/repos/drivers_repo.dart';
@@ -32,8 +33,16 @@ class DriversCubit extends Cubit<DriversStates> {
       emit(DriversStates.success(driversResponse));
       return driversResponse!;
     } catch (e) {
+      MainClass.showErrorMessageDialog(
+        context,
+        MainClass.screenNames[2],
+        'رجاء اعادة تسجيل الدخول',
+        ColorManager.statusRed,
+        ColorManager.statusRed,
+      );
       emit(DriversStates.error(error: 'Error: $e'));
     }
+
     return driversResponse!;
   }
 

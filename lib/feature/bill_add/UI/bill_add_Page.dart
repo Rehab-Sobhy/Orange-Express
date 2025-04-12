@@ -1,3 +1,4 @@
+import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:Orange_Express/feature/bill_add/UI/widgets/address_row.dart';
 import 'package:Orange_Express/feature/bill_add/UI/widgets/buttons_row.dart';
 import 'package:Orange_Express/feature/bill_add/UI/widgets/driver_row.dart';
@@ -25,7 +26,9 @@ class _BillAddPageState extends State<BillAddPage> {
   void initState() {
     super.initState();
     setState(() {
-      context.read<BillAddCubit>().clearForm(context);
+      if (MainClass.xNewBill) {
+        context.read<BillAddCubit>().clearForm(context);
+      }
     });
   }
 

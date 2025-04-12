@@ -4,6 +4,8 @@ import 'package:Orange_Express/feature/drivers/UI/widgets/drivers_table_widget.d
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/Theming/colors.dart';
+import '../../../core/Theming/styles.dart';
 import '../logic/cubit/drivers_cubit.dart';
 import '../logic/states/drivers_states.dart';
 
@@ -32,24 +34,33 @@ class _DriversPageState extends State<DriversPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             DriversearchWidget(),
-            Expanded(
-                child: BlocBuilder<DriversCubit, DriversStates>(
-              builder: (context, state) => state is DriversStatesLoading
-                  ? const Center(child: CircularProgressIndicator())
-                  : Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        DriversTableWidget(
-                          driversResponse:
-                              context.read<DriversCubit>().driversResponse,
-                        ),
-                        DriverFooterWidget(
-                          driversResponse:
-                              context.read<DriversCubit>().driversResponse,
-                        )
-                      ],
-                    ),
-            )),
+            Expanded(child: BlocBuilder<DriversCubit, DriversStates>(
+                builder: (context, state) {
+              try {
+                return state is DriversStatesLoading
+                    ? const Center(child: CircularProgressIndicator())
+                    : Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          DriversTableWidget(
+                            driversResponse:
+                                context.read<DriversCubit>().driversResponse,
+                          ),
+                          DriverFooterWidget(
+                            driversResponse:
+                                context.read<DriversCubit>().driversResponse,
+                          )
+                        ],
+                      );
+              } catch (e) {
+                return Center(
+                    child: Text(
+                  'خطأ فى استدعاء البيانات',
+                  style: TextStyles.titleLargeDark(context)
+                      .copyWith(color: ColorManager.statusRed),
+                ));
+              }
+            })),
           ]),
     );
   }

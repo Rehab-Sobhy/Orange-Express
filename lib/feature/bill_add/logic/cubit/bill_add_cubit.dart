@@ -51,13 +51,14 @@ class BillAddCubit extends Cubit<BillAddStates> {
   }
 
   Future<bool> updateBillPay(BuildContext context,
-      {required int id, required Map<String, dynamic> data}) async {
+      {required int id, required BillAddData data}) async {
     emit(const BillAddStates.loading());
     try {
-      emit(BillAddStates.success(billAddResponse));
-      return await _billAddRepo
+      await _billAddRepo
           .updateBill(context, id: id, data: data)
           .then((value) => value);
+      emit(BillAddStates.success(billAddResponse));
+      return true;
     } catch (e) {
       emit(BillAddStates.error(error: 'Error: $e'));
       return false;
@@ -146,7 +147,7 @@ class BillAddCubit extends Cubit<BillAddStates> {
     emaraController.clear();
     vendorController.clear();
     driverController.clear();
-    billDateController.clear();
+    billDateController.text = DateTime.now().toString().substring(0, 10);
     totalController.clear();
     orderFeeController.clear();
     deliveryController.clear();

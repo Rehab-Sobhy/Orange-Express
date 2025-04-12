@@ -9,6 +9,7 @@ import 'package:flutter_svg/svg.dart';
 
 import '../../../core/Theming/colors.dart';
 import '../../../core/Theming/styles.dart';
+import '../../bill_pays/data/models/bill_pays_response.dart';
 import '../../bill_pays/logic/states/bill_pays_states.dart';
 
 class BillNetPage extends StatefulWidget {
@@ -49,23 +50,34 @@ class _BillNetPageState extends State<BillNetPage> {
                       Expanded(
                           child: Text('مستخلص الفاتورة',
                               style: TextStyles.tableHeader(context))),
-                      // TextButton.icon(
-                      //   icon: SvgPicture.asset('assets/svgs/export.svg',
-                      //       width: 25.w, height: 25.h),
-                      //   label: const Text('إصدار'),
-                      //   style: TextButton.styleFrom(
-                      //     textStyle: TextStyles.titleLargeLight(context),
-                      //     minimumSize: Size(40.w, 40.h),
-                      //     elevation: 3,
-                      //     shape: const RoundedRectangleBorder(
-                      //       borderRadius: BorderRadius.all(Radius.circular(8)),
-                      //     ),
-                      //     shadowColor: ColorManager.mainGreen,
-                      //     foregroundColor: ColorManager.mainWhite,
-                      //     backgroundColor: ColorManager.mainGreen,
-                      //   ),
-                      //   onPressed: () {},
-                      // )
+                      TextButton.icon(
+                        icon: BlocBuilder<BillPaysCubit, BillPaysStates>(
+                          builder: (context, state) =>
+                              state is BillPaysStatesLoading
+                                  ? const CircularProgressIndicator()
+                                  : SvgPicture.asset('assets/svgs/export.svg',
+                                      width: 25.w, height: 25.h),
+                        ),
+                        label: const Text('إصدار'),
+                        style: TextButton.styleFrom(
+                          textStyle: TextStyles.titleLargeLight(context),
+                          minimumSize: Size(40.w, 40.h),
+                          elevation: 3,
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(8)),
+                          ),
+                          shadowColor: ColorManager.mainGreen,
+                          foregroundColor: ColorManager.mainWhite,
+                          backgroundColor: ColorManager.mainGreen,
+                        ),
+                        onPressed: () {
+                          context.read<BillPaysCubit>().exportBillNets(context,
+                              response: context
+                                      .read<BillPaysCubit>()
+                                      .billpaysResponse ??
+                                  BillPaysResponse());
+                        },
+                      )
                     ],
                   ),
                   Padding(
@@ -114,87 +126,54 @@ class _BillNetPageState extends State<BillNetPage> {
                                             .copyWith(
                                                 color: ColorManager.mainBlack)),
                               ),
-                              // Expanded(
-                              //   child: Padding(
-                              //     padding: const EdgeInsets.symmetric(
-                              //         horizontal: 12.0),
-                              //     child: AppFormTextField(
-                              //         contentPadding: EdgeInsets.symmetric(
-                              //           horizontal: 5.w,
-                              //           vertical: 5.h,
-                              //         ),
-                              //         suffixIcon: InkWell(
-                              //           onTap: () {},
-                              //           child: Padding(
-                              //             padding: const EdgeInsets.symmetric(
-                              //                 horizontal: 8.0),
-                              //             child: CircleAvatar(
-                              //               radius: 10.r,
-                              //               backgroundColor:
-                              //                   ColorManager.subTitleColor,
-                              //               child: const Icon(
-                              //                 Icons.close,
-                              //                 color: ColorManager.mainWhite,
-                              //                 size: 15,
-                              //               ),
-                              //             ),
-                              //           ),
-                              //         ),
-                              //         onChanged: (value) {},
-                              //         validator: (p0) => null,
-                              //         hintText: '25/12/2025',
-                              //         hintStyle:
-                              //             TextStyles.titleMediumDark(context)
-                              //                 .copyWith(
-                              //                     color:
-                              //                         ColorManager.mainBlack)),
-                              //   ),
-                              // ),
                             ],
                           ),
                         ),
                         Spacer(),
-                        // DropdownMenu(
-                        //   menuStyle: MenuStyle(
-                        //     backgroundColor: WidgetStatePropertyAll<Color>(
-                        //       ColorManager.mainWhite,
-                        //     ),
-                        //   ),
-                        //   initialSelection: 'الحالة : الكل',
-                        //   onSelected: (value) =>
-                        //       setState(() => _status = 'الحالة : $value'),
-                        //   width: 40.w,
-                        //   enableSearch: true,
-                        //   hintText: 'الحالة :$_status',
-                        //   textStyle:
-                        //       TextStyles.titleMediumDark(context).copyWith(
-                        //     color: ColorManager.mainBlack,
-                        //   ),
-                        //   trailingIcon: const Icon(
-                        //     Icons.arrow_drop_down,
-                        //     color: ColorManager.subTitleColor,
-                        //     size: 25,
-                        //   ),
-                        //   inputDecorationTheme: InputDecorationTheme(
-                        //     contentPadding: EdgeInsets.symmetric(
-                        //       horizontal: 2.w,
-                        //       vertical: 1.h,
-                        //     ),
-                        //     filled: true,
-                        //     fillColor: ColorManager.mainWhite,
-                        //     border: OutlineInputBorder(
-                        //       borderRadius: BorderRadius.circular(8.r),
-                        //       borderSide:
-                        //           BorderSide(color: ColorManager.subTitleColor),
-                        //     ),
-                        //   ),
-                        //   dropdownMenuEntries: [
-                        //     DropdownMenuEntry(
-                        //         label: 'الكل', value: 'الحالة : الكل'),
-                        //     DropdownMenuEntry(
-                        //         label: 'sdfsdf', value: 'الحالة : sdfsd'),
-                        //   ],
-                        // )
+                        DropdownMenu(
+                          menuStyle: MenuStyle(
+                            backgroundColor: WidgetStatePropertyAll<Color>(
+                              ColorManager.mainWhite,
+                            ),
+                          ),
+                          initialSelection: 'الحالة : الكل',
+                          onSelected: (value) =>
+                              setState(() => _status = 'الحالة : $value'),
+                          width: 40.w,
+                          enableSearch: true,
+                          hintText: 'الحالة :$_status',
+                          textStyle:
+                              TextStyles.titleMediumDark(context).copyWith(
+                            color: ColorManager.mainBlack,
+                          ),
+                          trailingIcon: const Icon(
+                            Icons.arrow_drop_down,
+                            color: ColorManager.subTitleColor,
+                            size: 25,
+                          ),
+                          inputDecorationTheme: InputDecorationTheme(
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 2.w,
+                              vertical: 1.h,
+                            ),
+                            filled: true,
+                            fillColor: ColorManager.mainWhite,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8.r),
+                              borderSide:
+                                  BorderSide(color: ColorManager.subTitleColor),
+                            ),
+                          ),
+                          dropdownMenuEntries: [
+                            DropdownMenuEntry<String>(
+                                label: 'الكل', value: 'ALL'),
+                            DropdownMenuEntry(
+                                label: 'مستلمة', value: 'Pending'),
+                            DropdownMenuEntry(label: 'مؤجلة', value: 'Delayed'),
+                            DropdownMenuEntry(
+                                label: 'ملغاة', value: 'Cancelled'),
+                          ],
+                        )
                       ],
                     ),
                   ),

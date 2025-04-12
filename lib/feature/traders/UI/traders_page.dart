@@ -1,3 +1,4 @@
+import 'package:Orange_Express/core/Theming/styles.dart';
 import 'package:Orange_Express/feature/traders/UI/widgets/trader_footer_widget.dart';
 import 'package:Orange_Express/feature/traders/UI/widgets/trader_search_widget.dart';
 import 'package:Orange_Express/feature/traders/UI/widgets/traders_table_widget.dart';
@@ -5,6 +6,7 @@ import 'package:Orange_Express/feature/traders/logic/states/traders_states.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/Theming/colors.dart';
 import '../logic/cubit/traders_cubit.dart';
 
 class TradersPage extends StatefulWidget {
@@ -35,21 +37,31 @@ class _TradersPageState extends State<TradersPage> {
             TraderSearchWidget(),
             BlocBuilder<TradersCubit, TradersStates>(
               builder: (context, state) {
-                return state is TradersStatesLoading
-                    ? const Center(child: CircularProgressIndicator())
-                    : Expanded(
-                        child: cubit.tradersResponse!.data!.data != null
-                            ? Column(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  TradersTableWidget(
-                                      tradersResponse: cubit.tradersResponse),
-                                  TraderFooterWidget(
-                                      tradersResponse: cubit.tradersResponse)
-                                ],
-                              )
-                            : const Center(child: Text('لا يوجد بيانات')));
+                try {
+                  return state is TradersStatesLoading
+                      ? const Center(child: CircularProgressIndicator())
+                      : Expanded(
+                          child: cubit.tradersResponse!.data!.data != null
+                              ? Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    TradersTableWidget(
+                                        tradersResponse: cubit.tradersResponse),
+                                    TraderFooterWidget(
+                                        tradersResponse: cubit.tradersResponse)
+                                  ],
+                                )
+                              : const Center(child: Text('لا يوجد بيانات')));
+                } catch (e) {
+                  return Center(
+                      child: Text(
+                    'خطأ فى استدعاء البيانات',
+                    style: TextStyles.headlineMediumDark(context).copyWith(
+                      color: ColorManager.statusRed,
+                    ),
+                  ));
+                }
               },
             ),
           ]),
