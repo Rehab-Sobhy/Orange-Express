@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:Orange_Express/core/wedgits/app_text_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../feature/bill_add/UI/bill_add_Page.dart';
 import '../../feature/bill_pays/UI/billpays_page.dart';
@@ -7,11 +10,13 @@ import '../../feature/billnets/UI/bill_net_page.dart';
 import '../../feature/dashboard/UI/dashboard_page.dart';
 import '../../feature/drivers/UI/drivers_page.dart';
 import '../../feature/notifications/UI/notifications_page.dart';
+import '../../feature/settings/UI/settings_page.dart';
 import '../../feature/traders/UI/traders_page.dart';
 import '../Theming/colors.dart';
 import '../Theming/styles.dart';
 
 class MainClass {
+  static String? currProductName = 'Orange Express';
   static int currProductId = 0;
   static String? troubleshootHeader = '';
   static String? currUserToken =
@@ -26,6 +31,7 @@ class MainClass {
     BillNetPage(),
     NotificationsPage(),
     BillAddPage(),
+    SettingsPage(),
   ];
   static List<dynamic> currItemImages = [];
 
@@ -58,7 +64,7 @@ class MainClass {
 
   static int perPage = 10;
 
-  static int? currBillId;
+  static int currBillId = 0;
 
   static bool xNewBill = true;
 
@@ -72,6 +78,22 @@ class MainClass {
     'مستخلص الفواتير',
     'الاشعارات',
   ];
+
+  static String currUserImage =
+      'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1';
+
+  static int currTraderId = 0;
+
+  static int currDriverId = 0;
+
+  static DateTime currFromDate = DateTime.now();
+
+  static DateTime currDateTo = DateTime.now();
+
+  static String currBillState = 'All';
+
+  static String FCM_TOKEN =
+      "dyDL1z_PQV-AyDF6VnPXXq:APA91bFFfTzLVWMBTP-AFnM6PLwImJL7pkzuiYQMT746qB8duwmuO21Kh5nJEEbJ9W2YZIeWIoKE0i7XdCzOu42ITjXtmLOBW9NXbYa2qeUK7uMs5T6EBmQjj";
 
   //static String defaultImageLink = 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png';
 
@@ -294,4 +316,19 @@ class MainClass {
                       child: Text('موافق'))
                 ])));
   }
+
+//   static void notifyWindows() {
+//     final _winNotifyPlugin =
+//         WindowsNotification(applicationId: 'Orange_Express');
+
+// // create new NotificationMessage instance with id, title, body, and images
+//     NotificationMessage message = NotificationMessage.fromPluginTemplate(
+//       'Orange_Express',
+//       "تنبيه هام",
+//       "يوجد تنبيهات برجاء مراجعتها",
+//     );
+
+// // show notification
+//     _winNotifyPlugin.showNotificationPluginTemplate(message);
+//   }
 }

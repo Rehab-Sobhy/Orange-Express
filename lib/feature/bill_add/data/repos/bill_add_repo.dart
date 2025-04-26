@@ -36,4 +36,24 @@ class BillAddRepo {
       return false;
     }
   }
+
+  changeBillState(
+    BuildContext context,
+  ) async {
+    try {
+      return await _apiService.changeBillState(context).then((value) => value);
+    } catch (e) {
+      print(e);
+      return false;
+    }
+  }
+
+  Future<bool> deleteBill(BuildContext context) async {
+    try {
+      return await _apiService.deleteBill(context).then((value) => value);
+    } catch (e) {
+      print(e);
+      return false;
+    }
+  }
 }

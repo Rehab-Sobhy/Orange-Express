@@ -132,8 +132,7 @@ class _TradersTableWidgetState extends State<TradersTableWidget> {
                     padding: const EdgeInsets.all(10.0),
                     child: SizedBox(
                         width: 45.w,
-                        child: Text(
-                            '${widget.tradersResponse!.data!.data![index].id!}',
+                        child: Text('${index + 1}',
                             overflow: TextOverflow.ellipsis,
                             style: TextStyles.titleLargeDark(context).copyWith(
                                 color: ColorManager.subTitleColor,

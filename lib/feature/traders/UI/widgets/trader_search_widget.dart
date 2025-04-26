@@ -67,7 +67,7 @@ class TraderSearchWidget extends StatelessWidget {
                     buttonText: Text('إضافة تاجر',
                         style: TextStyles.titleLargeDark(context)),
                     icon: CircleAvatar(
-                      radius: 14.r,
+                      radius: 18.r,
                       backgroundColor: ColorManager.mainGreen,
                       child: const Icon(
                         Icons.add,

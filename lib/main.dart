@@ -7,6 +7,10 @@ import 'package:Orange_Express/feature/dashboard/logic/dashboard_cubit.dart';
 import 'package:Orange_Express/feature/drivers/data/repos/drivers_repo.dart';
 import 'package:Orange_Express/feature/drivers/logic/cubit/drivers_cubit.dart';
 import 'package:Orange_Express/feature/login/data/logIn_repo.dart';
+import 'package:Orange_Express/feature/notifications/data/notify_repo.dart';
+import 'package:Orange_Express/feature/notifications/logic/notify_cubit.dart';
+import 'package:Orange_Express/feature/settings/data/repos/settings_repo.dart';
+import 'package:Orange_Express/feature/settings/logic/cubit/settings_cubit.dart';
 import 'package:Orange_Express/feature/traders/data/repos/traders_repo.dart';
 import 'package:Orange_Express/feature/traders/logic/cubit/traders_cubit.dart';
 import 'package:Orange_Express/orange_express_app.dart';
@@ -16,7 +20,7 @@ import 'package:window_manager/window_manager.dart';
 import 'core/Debendncy injection/debendncy_injection.dart';
 import 'core/Routing/app_router.dart';
 import 'core/helpers/main_class.dart';
-import 'feature/login/logic/cubit/logIn_cubit.dart';
+import 'feature/login/logic/logIn_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -58,6 +62,9 @@ void main() async {
             create: (context) => BillPaysCubit(getIt.get<BillPaysRepo>())),
         BlocProvider(
             create: (context) => BillAddCubit(getIt.get<BillAddRepo>())),
+        BlocProvider(
+            create: (context) => SettingsCubit(getIt.get<SettingssRepo>())),
+        BlocProvider(create: (context) => NotifyCubit(getIt.get<NotifyRepo>())),
       ],
       child: OrangeExpressApp(
         appRouter: AppRouter(),

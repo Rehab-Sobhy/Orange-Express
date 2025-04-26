@@ -39,6 +39,18 @@ class ButtonsRow extends StatelessWidget {
                               style: TextStyles.headlineLargeLight(context)),
                     ),
                     onPressed: () {
+                      if ((cubit.vendorId ?? 0) <= 0) {
+                        MainClass.showMessageSnack(context, 'يرجى تحديد التاجر',
+                            ColorManager.statusRed, ColorManager.mainWhite);
+                        return;
+                      } else if ((cubit.driverId ?? 0) <= 0) {
+                        MainClass.showMessageSnack(
+                            context,
+                            'يرجى تحديد المندوب',
+                            ColorManager.statusRed,
+                            ColorManager.mainWhite);
+                        return;
+                      }
                       if (context
                           .read<BillAddCubit>()
                           .billAddFormKey
@@ -95,8 +107,10 @@ class ButtonsRow extends StatelessWidget {
                                 .then((value) {
                               if (value) {
                                 cubit.clearForm(context);
-                                MainClass.pageController.jumpToPage(4);
                                 MainClass.showSuccessMessageDialog(context);
+                                MainClass.currPageIndex = 3;
+                                MainClass.pageController
+                                    .jumpToPage(MainClass.currPageIndex);
                               }
                             });
                             break;
@@ -109,8 +123,10 @@ class ButtonsRow extends StatelessWidget {
                                 .then((value) {
                               if (value) {
                                 cubit.clearForm(context);
-                                MainClass.pageController.jumpToPage(4);
                                 MainClass.showSuccessMessageDialog(context);
+                                MainClass.currPageIndex = 3;
+                                MainClass.pageController
+                                    .jumpToPage(MainClass.currPageIndex);
                               }
                             });
                             break;
@@ -131,6 +147,9 @@ class ButtonsRow extends StatelessWidget {
                         style: TextStyles.headlineLargeDark(context)),
                     onPressed: () {
                       cubit.clearForm(context);
+                      MainClass.currPageIndex = 3;
+                      MainClass.pageController
+                          .jumpToPage(MainClass.currPageIndex);
                     }),
               )),
         ],

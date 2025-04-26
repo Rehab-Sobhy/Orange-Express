@@ -17,6 +17,7 @@ class BillHeaderColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var cubitPay = context.read<BillPaysCubit>();
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,10 +41,7 @@ class BillHeaderColumn extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16.0),
                       child: Text(
-                          context
-                                  .read<BillPaysCubit>()
-                                  .billpaysResponse!
-                                  .data![index!]
+                          cubitPay.billpaysResponse!.data![index!]
                                   .cobon_number ??
                               '',
                           overflow: TextOverflow.ellipsis,
@@ -78,7 +76,7 @@ class BillHeaderColumn extends StatelessWidget {
                               padding:
                                   const EdgeInsets.symmetric(vertical: 8.0),
                               child: Text(
-                                  '${context.read<BillPaysCubit>().billpaysResponse!.data![index!].order_fees} ${MainClass.currency}',
+                                  '${cubitPay.billpaysResponse!.data![index!].order_fees} ${MainClass.currency}',
                                   style: TextStyles.titleLargeDark(context)
                                       .copyWith(
                                           color: ColorManager.subTitleColor)),
@@ -115,7 +113,7 @@ class BillHeaderColumn extends StatelessWidget {
                               padding:
                                   const EdgeInsets.symmetric(vertical: 8.0),
                               child: Text(
-                                  '${context.read<BillPaysCubit>().billpaysResponse!.data![index!].delivery_fees} ${MainClass.currency}',
+                                  '${cubitPay.billpaysResponse!.data![index!].delivery_fees} ${MainClass.currency}',
                                   style: TextStyles.titleLargeDark(context)
                                       .copyWith(
                                           color: ColorManager.subTitleColor)),
@@ -151,7 +149,7 @@ class BillHeaderColumn extends StatelessWidget {
                               padding:
                                   const EdgeInsets.symmetric(vertical: 8.0),
                               child: Text(
-                                  '${context.read<BillPaysCubit>().billpaysResponse!.data![index!].total} ${MainClass.currency}',
+                                  '${cubitPay.billpaysResponse!.data![index!].total} ${MainClass.currency}',
                                   style: TextStyles.titleLargeDark(context)
                                       .copyWith(
                                           color: ColorManager.subTitleColor)),
@@ -195,32 +193,26 @@ class BillHeaderColumn extends StatelessWidget {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 4.0),
                                     child: CircleAvatar(
-                                      backgroundColor: _getStatusColor(
+                                      backgroundColor: cubitPay.getStatusColor(
                                           context,
-                                          context
-                                              .read<BillPaysCubit>()
-                                              .billpaysResponse!
-                                              .data![index!]
-                                              .status!),
+                                          cubitPay.billpaysResponse!
+                                              .data![index!].status!),
                                       radius: 6.r,
                                     ),
                                   ),
                                   Expanded(
                                     child: Text(
-                                        context
-                                            .read<BillPaysCubit>()
-                                            .billpaysResponse!
-                                            .data![index!]
-                                            .status!,
+                                        cubitPay.getStatusText(
+                                          context,
+                                          cubitPay.billpaysResponse!
+                                              .data![index!].status!,
+                                        ),
                                         style: TextStyles.tableHeader(context)
                                             .copyWith(
-                                                color: _getStatusColor(
+                                                color: cubitPay.getStatusColor(
                                           context,
-                                          context
-                                              .read<BillPaysCubit>()
-                                              .billpaysResponse!
-                                              .data![index!]
-                                              .status!,
+                                          cubitPay.billpaysResponse!
+                                              .data![index!].status!,
                                         ))),
                                   ),
                                 ],
@@ -244,18 +236,5 @@ class BillHeaderColumn extends StatelessWidget {
         spacingVertical(5.0.h),
       ],
     );
-  }
-}
-
-Color _getStatusColor(BuildContext context, String s) {
-  switch (s) {
-    case 'pending':
-      return ColorManager.mainGreen;
-    case 'accepted':
-      return ColorManager.statusGreen;
-    case 'rejected':
-      return ColorManager.statusRed;
-    default:
-      return ColorManager.mainGreen;
   }
 }

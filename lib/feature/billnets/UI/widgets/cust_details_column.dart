@@ -40,19 +40,26 @@ class CustDetailsColumn extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16.0),
                       child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Padding(
                             padding:
-                                const EdgeInsets.symmetric(horizontal: 4.0),
-                            child: CircleAvatar(
-                              backgroundColor: ColorManager.accountBackColor,
-                              radius: 20.r,
-                              child: FittedBox(
+                                const EdgeInsets.symmetric(horizontal: 8.0),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: ColorManager.accountBackColor,
+                              ),
+                              height: 45.h,
+                              width: 15.w,
+                              child: Center(
                                 child: Text(
-                                    data[0].receiver == null
+                                    data[index!].receiver == null
                                         ? ''
-                                        : data[0].receiver![0],
-                                    style: TextStyles.titleSmallLight(context)),
+                                        : data[index!].receiver![0],
+                                    style:
+                                        TextStyles.headlineSmallLight(context)),
                               ),
                             ),
                           ),

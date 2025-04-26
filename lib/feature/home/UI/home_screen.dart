@@ -1,7 +1,9 @@
 import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
 import 'package:Orange_Express/feature/home/UI/widgets/home_header_widget.dart';
+import 'package:Orange_Express/feature/notifications/logic/notify_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -17,6 +19,12 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    _getPageIndex();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Directionality(
@@ -167,6 +175,15 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       )),
     );
+  }
+
+  void _getPageIndex() async {
+    await context.read<NotifyCubit>().getUserNotify(context).then((value) {
+      setState(() {
+        MainClass.currPageIndex =
+            value.data!.where((x) => x.is_read == 0).isEmpty ? 0 : 5;
+      });
+    });
   }
 }
 

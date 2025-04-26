@@ -2,6 +2,7 @@ import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:Orange_Express/feature/bill_add/logic/cubit/bill_add_cubit.dart';
 import 'package:Orange_Express/feature/bill_pays/data/models/bill_pays_response.dart';
+import 'package:Orange_Express/feature/bill_pays/logic/cubit/bill_pays_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -34,11 +35,11 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
               defaultVerticalAlignment: TableCellVerticalAlignment.middle,
               columnWidths: const <int, TableColumnWidth>{
                 0: FixedColumnWidth(50),
-                1: FixedColumnWidth(150),
+                1: FixedColumnWidth(160),
                 2: FlexColumnWidth(),
-                3: FlexColumnWidth(),
-                4: FlexColumnWidth(),
-                5: FixedColumnWidth(140),
+                3: FixedColumnWidth(135), //FlexColumnWidth(),
+                4: FixedColumnWidth(135),
+                5: FixedColumnWidth(120),
                 6: FixedColumnWidth(120),
               },
               border: TableBorder.all(
@@ -71,7 +72,11 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                   TableCell(
                       child: Text('الرقم التعريفي',
                           textAlign: TextAlign.center,
-                          style: TextStyles.tableHeader(context))),
+                          style: TextStyles.tableHeader(context).copyWith(
+                            fontWeight: FontWeight.w500,
+                            color: ColorManager.mainBlack,
+                            fontSize: 6.sp,
+                          ))),
                   TableCell(
                       child: Text(
                     'إسم التاجر',
@@ -107,11 +112,11 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                 defaultVerticalAlignment: TableCellVerticalAlignment.middle,
                 columnWidths: const <int, TableColumnWidth>{
                   0: FixedColumnWidth(50),
-                  1: FixedColumnWidth(150),
+                  1: FixedColumnWidth(160),
                   2: FlexColumnWidth(),
-                  3: FlexColumnWidth(),
-                  4: FlexColumnWidth(),
-                  5: FixedColumnWidth(140),
+                  3: FixedColumnWidth(135), //FlexColumnWidth(),
+                  4: FixedColumnWidth(135),
+                  5: FixedColumnWidth(120),
                   6: FixedColumnWidth(120),
                 },
                 border: TableBorder.all(
@@ -152,7 +157,11 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                                   width: 45.w,
                                   child: Text((index + 1).toString(),
                                       overflow: TextOverflow.ellipsis,
-                                      style: TextStyles.tableHeader(context))),
+                                      style: TextStyles.titleLargeDark(context)
+                                          .copyWith(
+                                              fontSize: 6.sp,
+                                              color:
+                                                  ColorManager.subTitleColor))),
                             )),
                             TableCell(
                                 child: Padding(
@@ -179,6 +188,7 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                                           .vendor_name!,
                                       style: TextStyles.titleMediumDark(context)
                                           .copyWith(
+                                              fontSize: 6.sp,
                                               color:
                                                   ColorManager.subTitleColor),
                                     ),
@@ -193,11 +203,17 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                               child: Padding(
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 4.0),
-                                child: Text(
-                                  widget.billPaysResponse.data![index]
-                                          .cobon_number ??
-                                      '',
-                                  style: TextStyles.tableHeader(context),
+                                child: FittedBox(
+                                  child: SizedBox(
+                                    width: 25.w,
+                                    child: Text(
+                                      widget.billPaysResponse.data![index]
+                                              .cobon_number ??
+                                          '',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyles.tableHeader(context),
+                                    ),
+                                  ),
                                 ),
                               ),
                             )),
@@ -223,26 +239,47 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                                       child: Row(
                                         children: [
                                           CircleAvatar(
-                                            backgroundColor: _statusColor(widget
-                                                .billPaysResponse
-                                                .data![index]
-                                                .status!),
+                                            backgroundColor: context
+                                                .read<BillPaysCubit>()
+                                                .getStatusColor(
+                                                    context,
+                                                    widget.billPaysResponse
+                                                        .data![index].status!),
                                             radius: 6.r,
                                           ),
                                           Expanded(
                                               child: Padding(
                                             padding: const EdgeInsets.symmetric(
                                                 horizontal: 8.0),
-                                            child: Text(
-                                              widget.billPaysResponse
-                                                  .data![index].status!,
-                                              style: TextStyles.titleMediumDark(
-                                                      context)
-                                                  .copyWith(
-                                                      color: _statusColor(widget
-                                                          .billPaysResponse
-                                                          .data![index]
-                                                          .status!)),
+                                            child: SizedBox(
+                                              width: 25.w,
+                                              child: FittedBox(
+                                                child: Text(
+                                                  context
+                                                      .read<BillPaysCubit>()
+                                                      .getStatusText(
+                                                          context,
+                                                          widget
+                                                              .billPaysResponse
+                                                              .data![index]
+                                                              .status!),
+                                                  style: TextStyles
+                                                          .titleMediumDark(
+                                                              context)
+                                                      .copyWith(
+                                                          fontSize: 6.sp,
+                                                          color: context
+                                                              .read<
+                                                                  BillPaysCubit>()
+                                                              .getStatusColor(
+                                                                  context,
+                                                                  widget
+                                                                      .billPaysResponse
+                                                                      .data![
+                                                                          index]
+                                                                      .status!)),
+                                                ),
+                                              ),
                                             ),
                                           ))
                                         ],
@@ -257,7 +294,9 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                                   MainClass.currPageIndex = 6;
                                   MainClass.xNewBill = false;
                                   MainClass.currBillId =
-                                      widget.billPaysResponse.data![index].id;
+                                      widget.billPaysResponse.data![index].id!;
+                                  MainClass.currBillState = widget
+                                      .billPaysResponse.data![index].status!;
                                   var cubit = context.read<BillAddCubit>();
                                   cubit.vendorId = widget.billPaysResponse
                                           .data![index].vedor_id ??
@@ -372,18 +411,5 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
         ],
       ),
     );
-  }
-}
-
-Color _statusColor(String s) {
-  switch (s) {
-    case 'accepted':
-      return ColorManager.statusGreen;
-    case 'pending':
-      return ColorManager.mainGreen;
-    case 'cancelled':
-      return ColorManager.statusRed;
-    default:
-      return ColorManager.statusRed;
   }
 }

@@ -2,6 +2,8 @@ import 'package:Orange_Express/core/networking/api_constants.dart';
 import 'package:Orange_Express/feature/login/data/login_response.dart';
 import 'package:dio/dio.dart';
 
+import '../../helpers/main_class.dart';
+
 class ApiServiceUser {
   ApiServiceUser(
     this._dio, {
@@ -31,8 +33,7 @@ class ApiServiceUser {
           queryParameters: {
             "phone": phone,
             "password": pass,
-            "fcm_token":
-                "dyDL1z_PQV-AyDF6VnPXXq:APA91bFFfTzLVWMBTP-AFnM6PLwImJL7pkzuiYQMT746qB8duwmuO21Kh5nJEEbJ9W2YZIeWIoKE0i7XdCzOu42ITjXtmLOBW9NXbYa2qeUK7uMs5T6EBmQ"
+            "fcm_token": MainClass.FCM_TOKEN
           },
         ).copyWith(
             baseUrl: _combineBaseUrls(

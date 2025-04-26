@@ -118,6 +118,6 @@ class TextStyles {
       titleLargeDark(context).copyWith(
         fontWeight: FontWeight.w500,
         color: ColorManager.mainBlack,
-        fontSize: 7.sp,
+        fontSize: 6.sp,
       );
 }

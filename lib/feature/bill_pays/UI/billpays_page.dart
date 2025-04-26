@@ -17,18 +17,21 @@ class BillPaysPage extends StatefulWidget {
 }
 
 class _BillPaysPageState extends State<BillPaysPage> {
+  BillPaysCubit? cubit;
   @override
   void initState() {
+    cubit = context.read<BillPaysCubit>();
     super.initState();
     setState(() {
       MainClass.perPage = 10;
-      context.read<BillPaysCubit>().getBillPays(context, 1, '');
+
+      cubit!.clearFilters(context);
+      cubit!.getBillPays(context, 0);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    var cubit = context.read<BillPaysCubit>();
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
       child: Column(
@@ -43,13 +46,15 @@ class _BillPaysPageState extends State<BillPaysPage> {
                   : Column(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        BillPayssTableWidget(
-                          billPaysResponse:
-                              cubit.billpaysResponse ?? BillPaysResponse(),
+                        IntrinsicHeight(
+                          child: BillPayssTableWidget(
+                            billPaysResponse:
+                                cubit!.billpaysResponse ?? BillPaysResponse(),
+                          ),
                         ),
                         BillPaysFooterWidget(
                           billpaysResponse:
-                              cubit.billpaysResponse ?? BillPaysResponse(),
+                              cubit!.billpaysResponse ?? BillPaysResponse(),
                         )
                       ],
                     ),

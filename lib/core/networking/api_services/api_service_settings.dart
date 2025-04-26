@@ -1,0 +1,217 @@
+import 'dart:io';
+
+import 'package:Orange_Express/core/networking/api_constants.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+
+import '../../../feature/settings/data/models/setting_response.dart';
+import '../../Theming/colors.dart';
+import '../../helpers/main_class.dart';
+
+class ApiServiceSettings {
+  ApiServiceSettings(
+    this._dio, {
+    this.baseUrl,
+  }) {
+    baseUrl ??= ApiConstants.apiBaseUrl;
+  }
+
+  final Dio _dio;
+
+  String? baseUrl;
+  static String selectedCategoryName = '';
+
+  Future<SettingResponse> getSettings() async {
+    final extra = <String, dynamic>{};
+    final headers = <String, dynamic>{
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'Authorization': 'Bearer ${MainClass.currUserToken}'
+    };
+    final params = <String, dynamic>{};
+    return await _dio
+        .get(
+          ApiConstants.apiSettings,
+          options: Options(
+            method: 'GET',
+            headers: headers,
+            extra: extra,
+            sendTimeout: const Duration(seconds: 30),
+            receiveTimeout: const Duration(seconds: 30),
+          ),
+        )
+        .then((result) =>
+            SettingResponse.fromJson(result.data! as Map<String, dynamic>));
+  }
+
+  Future<bool> updateSetting(
+      {required String name,
+      required String phone,
+      required String pass,
+      required String phone_numbers,
+      required String address,
+      File? icon,
+      required BuildContext context}) async {
+    try {
+      return await _dio
+          .fetch<dynamic>(Options(
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ${MainClass.currUserToken}'
+        },
+        extra: {},
+        sendTimeout: const Duration(seconds: 30),
+        receiveTimeout: const Duration(seconds: 30),
+      )
+              .compose(
+                _dio.options,
+                ApiConstants.apiSettingsUpdate,
+                data: FormData.fromMap({
+                  "name": name,
+                  "phone": phone,
+                  "password": pass,
+                  "phone_numbers": phone_numbers,
+                  "address": address,
+                  "icon": icon == null
+                      ? null
+                      : await MultipartFile.fromFile(icon!.path),
+                }),
+              )
+              .copyWith(
+                  baseUrl: _combineBaseUrls(
+                _dio.options.baseUrl,
+                baseUrl,
+              )))
+          .then((result) {
+        return result.statusCode == 200 || result.statusCode == 201;
+        // result ;
+      });
+    } catch (e) {
+      if (e is DioException) {
+        switch (e.response!.statusCode) {
+          case 422:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطاء فى البيانات المدخلة',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+          case 500:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطاء داخلي على مستوى الخادم',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+
+          default:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطا غير معروف',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+        }
+      }
+      return false;
+    }
+  }
+
+  Future<bool> deleteSetting(
+      {required int id, required BuildContext context}) async {
+    try {
+      return await _dio
+          .fetch<dynamic>(Options(
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ${MainClass.currUserToken}'
+        },
+        extra: {},
+        sendTimeout: const Duration(seconds: 30),
+        receiveTimeout: const Duration(seconds: 30),
+      )
+              .compose(
+                _dio.options,
+                '${ApiConstants.apiSettings}/$id',
+              )
+              .copyWith(
+                  baseUrl: _combineBaseUrls(
+                _dio.options.baseUrl,
+                baseUrl,
+              )))
+          .then((result) {
+        bool isSuccess = result.statusCode == 200 || result.statusCode == 201;
+
+        return isSuccess;
+      });
+    } catch (e) {
+      if (e is DioException) {
+        switch (e.response!.statusCode) {
+          case 422:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطاء فى البيانات المدخلة',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+          case 500:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطاء داخلي على مستوى الخادم',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+
+          default:
+            MainClass.showErrorMessageDialog(
+                context,
+                'خطا غير معروف',
+                e.response!.data["message"],
+                ColorManager.statusRed,
+                Colors.white);
+            return false;
+        }
+      }
+      return false;
+    }
+  }
+
+  RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
+    if (T != dynamic &&
+        !(requestOptions.responseType == ResponseType.bytes ||
+            requestOptions.responseType == ResponseType.stream)) {
+      if (T == String) {
+        requestOptions.responseType = ResponseType.plain;
+      } else {
+        requestOptions.responseType = ResponseType.json;
+      }
+    }
+    return requestOptions;
+  }
+
+  String _combineBaseUrls(
+    String dioBaseUrl,
+    String? baseUrl,
+  ) {
+    if (baseUrl == null || baseUrl.trim().isEmpty) {
+      return dioBaseUrl;
+    }
+
+    final url = Uri.parse(baseUrl);
+
+    if (url.isAbsolute) {
+      return url.toString();
+    }
+
+    return Uri.parse(dioBaseUrl).resolveUri(url).toString();
+  }
+}

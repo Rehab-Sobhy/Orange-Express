@@ -22,16 +22,22 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
+  var cubit;
   @override
   void initState() {
+    cubit = context.read<DashboardCubit>();
     super.initState();
     setState(() {
-      context.read<DashboardCubit>().getAlldashboard(context, DateTime.now());
+      cubit.getAlldashboard(context, DateTime.now());
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    cubit = context.read<DashboardCubit>();
+    if (cubit.dashboardResponse == null) {
+      cubit.getAlldashboard(context, DateTime.now());
+    }
     var minYear = DateTime.now().year - 5;
 
     return BlocBuilder<DashboardCubit, DashboardStates>(
@@ -145,9 +151,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                                           index > 1
                                                               ? true
                                                               : false,
-                                                          context
-                                                              .read<
-                                                                  DashboardCubit>()
+                                                          cubit
                                                               .dashboardResponse!),
                                                     ]))
                                               ],

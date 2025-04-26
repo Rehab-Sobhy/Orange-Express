@@ -8,10 +8,14 @@ class ApiConstants {
   static const String apiGetDrivers = "api/drivers";
   static const String apiGetBillPays = "api/invoices";
   static const String apiSaveTrader = "api/vendors";
-
   static const String apiDrivers = "api/drivers";
-
-  static String apiAddBillPay = "api/invoices";
+  static const String apiAddBillPay = "api/invoices";
+  static const String apiBillStatusUpdate = "api/invoices/update-status";
+  static const String apiSettings = "api/settings";
+  static const String apiSettingsUpdate = "api/settings/1/updatee";
+  static const String apiGetNotifications = "api/notifications";
+  static const String apiNotificationsIsRead = "api/notifications/is-read";
+  static const String apiGetDriverBills = "api/driver/invoice";
 }
 
 class ApiErrors {

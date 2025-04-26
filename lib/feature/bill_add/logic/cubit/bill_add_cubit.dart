@@ -158,4 +158,30 @@ class BillAddCubit extends Cubit<BillAddStates> {
     cobonNumberController.clear();
     driverNameController.clear();
   }
+
+  changeBillState(BuildContext context) async {
+    emit(const BillAddStates.loading());
+    try {
+      bool result =
+          await _billAddRepo.changeBillState(context).then((value) => value);
+      emit(BillAddStates.success(billAddResponse));
+      return result;
+    } catch (e) {
+      emit(BillAddStates.error(error: 'Error: $e'));
+      return false;
+    }
+  }
+
+  Future<bool> deleteBill(BuildContext context) async {
+    emit(const BillAddStates.loading());
+    try {
+      bool result =
+          await _billAddRepo.deleteBill(context).then((value) => value);
+      emit(BillAddStates.success(result));
+      return result;
+    } catch (e) {
+      emit(BillAddStates.error(error: 'Error: $e'));
+      return false;
+    }
+  }
 }

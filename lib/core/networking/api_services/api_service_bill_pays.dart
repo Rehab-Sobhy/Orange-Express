@@ -1,7 +1,10 @@
 import 'package:Orange_Express/core/networking/api_constants.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../feature/bill_pays/data/models/bill_pays_response.dart';
+import '../../../feature/bill_pays/logic/cubit/bill_pays_cubit.dart';
 import '../../helpers/main_class.dart';
 
 class ApiServiceBillPays {
@@ -18,10 +21,11 @@ class ApiServiceBillPays {
   static String selectedCategoryName = '';
 
   Future<BillPaysResponse> getBillPays(
+    BuildContext context,
     int perPage,
     int page,
-    String search,
   ) async {
+    var cubit = context.read<BillPaysCubit>();
     final extra = <String, dynamic>{};
     final headers = <String, dynamic>{
       'Content-Type': 'application/json',
@@ -29,9 +33,13 @@ class ApiServiceBillPays {
       'Authorization': 'Bearer ${MainClass.currUserToken}'
     };
     final params = <String, dynamic>{
-      'perPage': perPage,
+      'perPage': (cubit.currentDriverId == 0) ? perPage : 0,
       'page': page,
-      'search': search
+      'status': cubit.currStatus,
+      'vendor': cubit.currentVendorId,
+      'driver': cubit.currentDriverId,
+      'from_date': cubit.fromDate,
+      'to_date': cubit.toDate
     };
     return await _dio
         .get(
@@ -45,8 +53,37 @@ class ApiServiceBillPays {
             receiveTimeout: const Duration(seconds: 30),
           ),
         )
-        .then((result) =>
-            BillPaysResponse.fromJson(result.data! as Map<String, dynamic>));
+        .then((result) => BillPaysResponse.fromJson(result.data!));
+  }
+
+  Future<BillPaysResponse> getDriverBills(
+    BuildContext context,
+  ) async {
+    var cubit = context.read<BillPaysCubit>();
+    final extra = <String, dynamic>{};
+    final headers = <String, dynamic>{
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'Authorization': 'Bearer ${MainClass.currUserToken}'
+    };
+    final params = <String, dynamic>{
+      'driver_id': cubit.currentDriverId,
+      'from_date': cubit.fromDate,
+      'to_date': cubit.toDate
+    };
+    return await _dio
+        .get(
+          ApiConstants.apiGetDriverBills,
+          queryParameters: params,
+          options: Options(
+            method: 'GET',
+            headers: headers,
+            extra: extra,
+            sendTimeout: const Duration(seconds: 30),
+            receiveTimeout: const Duration(seconds: 30),
+          ),
+        )
+        .then((result) => BillPaysResponse.fromJson(result.data!));
   }
 
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {

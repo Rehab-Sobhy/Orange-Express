@@ -1,10 +1,10 @@
 import 'package:Orange_Express/core/helpers/extensions.dart';
-import 'package:Orange_Express/feature/login/logic/state/login_states.dart';
+import 'package:Orange_Express/feature/login/logic/login_states.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/Routing/routes.dart';
-import '../../logic/cubit/login_cubit.dart';
+import '../../logic/login_cubit.dart';
 
 class LoginBlocListener extends StatelessWidget {
   const LoginBlocListener({super.key});

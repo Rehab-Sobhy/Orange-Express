@@ -1,5 +1,6 @@
 import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/helpers/main_class.dart';
+import 'package:Orange_Express/feature/bill_pays/logic/cubit/bill_pays_cubit.dart';
 import 'package:Orange_Express/feature/drivers/data/models/driver_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,9 +35,9 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
             0: FixedColumnWidth(50),
             1: FixedColumnWidth(180),
             2: FlexColumnWidth(),
-            3: FlexColumnWidth(),
-            4: FixedColumnWidth(120),
-            5: FixedColumnWidth(120),
+            3: FixedColumnWidth(180),
+            4: FixedColumnWidth(130),
+            5: FixedColumnWidth(130),
           },
           border: TableBorder.all(
               borderRadius: BorderRadius.only(
@@ -82,7 +83,8 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
                   child: Text(
                 'رقم الهاتف',
                 textAlign: TextAlign.center,
-                style: TextStyles.tableHeader(context),
+                style: TextStyles.tableHeader(context)
+                    .copyWith(color: ColorManager.mainWhite),
               )),
               TableCell(child: SizedBox()),
               TableCell(child: SizedBox()),
@@ -95,9 +97,9 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
               0: FixedColumnWidth(50),
               1: FixedColumnWidth(180),
               2: FlexColumnWidth(),
-              3: FlexColumnWidth(),
-              4: FixedColumnWidth(120),
-              5: FixedColumnWidth(120),
+              3: FixedColumnWidth(180),
+              4: FixedColumnWidth(130),
+              5: FixedColumnWidth(130),
             },
             border: TableBorder.all(
                 borderRadius: BorderRadius.only(
@@ -140,9 +142,7 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
                     padding: const EdgeInsets.all(10.0),
                     child: SizedBox(
                         width: 45.w,
-                        child: Text(
-                            widget.driversResponse!.data!.data![index].id
-                                .toString(),
+                        child: Text('${index + 1}',
                             overflow: TextOverflow.ellipsis,
                             style: TextStyles.titleLargeDark(context).copyWith(
                                 color: ColorManager.subTitleColor,
@@ -180,15 +180,31 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 4.0),
                       child: InkWell(
-                        //onTap: () {},
+                        onTap: () {
+                          var cubit = context.read<BillPaysCubit>();
+                          cubit.currentDriverId =
+                              widget.driversResponse!.data!.data![index].id!;
+                          cubit.currentDriverName =
+                              widget.driversResponse!.data!.data![index].name!;
+                          cubit.currentToDateController.text =
+                              DateTime.now().toString().substring(0, 10);
+                          cubit.currentFromDateController.text =
+                              DateTime.now().toString().substring(0, 10);
+                          cubit.toDate = DateTime.parse(
+                              cubit.currentToDateController.text);
+                          cubit.fromDate = DateTime.parse(
+                              cubit.currentFromDateController.text);
+                          cubit.getDriverBills(
+                            context,
+                          );
+                        },
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Text(
-                            widget.driversResponse!.data!.data![index].phone!,
+                            'كشف الحركة',
                             style: TextStyles.titleLargeDark(context).copyWith(
-                              color: ColorManager.subTitleColor,
-                              //decoration: TextDecoration.underline,
-                              //decorationColor: ColorManager.mainGreen,
+                              decoration: TextDecoration.underline,
+                              decorationColor: ColorManager.mainGreen,
                               //decorationStyle: TextDecorationStyle.solid
                             ),
                           ),
@@ -234,6 +250,7 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
                                       'تعديل',
                                       style: TextStyles.titleMediumDark(context)
                                           .copyWith(
+                                              fontWeight: FontWeight.bold,
                                               color:
                                                   ColorManager.subTitleColor),
                                     ),
@@ -285,7 +302,9 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
                                     const EdgeInsets.symmetric(horizontal: 8.0),
                                 child: Text('حذف',
                                     style: TextStyles.titleMediumDark(context)
-                                        .copyWith(color: Colors.red)),
+                                        .copyWith(
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.red)),
                               ))
                             ],
                           )),

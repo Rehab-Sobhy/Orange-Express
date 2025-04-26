@@ -57,9 +57,10 @@ class BillPaysFooterWidget extends StatelessWidget {
                                 const EdgeInsets.symmetric(horizontal: 4.0),
                             child: InkWell(
                               onTap: () {
-                                context
-                                    .read<BillPaysCubit>()
-                                    .getBillPays(context, index + 1, '');
+                                context.read<BillPaysCubit>().getBillPays(
+                                      context,
+                                      index + 1,
+                                    );
                               },
                               child: CircleAvatar(
                                 backgroundColor: (billpaysResponse!

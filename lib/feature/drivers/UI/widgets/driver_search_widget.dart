@@ -63,12 +63,12 @@ class DriversearchWidget extends StatelessWidget {
                 child: AppTextButton(
                     borderRadius: 8,
                     borderWidth: 2.0,
-                    buttHeight: 55.h,
+                    buttHeight: 50.h,
                     backgroundColor: ColorManager.mainWhite,
                     buttonText: Text('إضافة مندوب',
                         style: TextStyles.titleLargeDark(context)),
                     icon: CircleAvatar(
-                      radius: 14.r,
+                      radius: 18.r,
                       backgroundColor: ColorManager.mainGreen,
                       child: const Icon(
                         Icons.add,
@@ -79,20 +79,20 @@ class DriversearchWidget extends StatelessWidget {
                     onPressed: () {
                       showDialog(
                           context: context,
-                          builder: (_) => AlertDialog(
+                          builder: (context) {
+                            return AlertDialog(
                                 backgroundColor: ColorManager.mainWhite,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(16.r),
-                                ),
-                                content: PersonEditDialog(
+                                content: IntrinsicHeight(
+                                    child: IntrinsicWidth(
+                                        child: PersonEditDialog(
                                   isTrader: false,
                                   isEditing: false,
                                   id: -1,
                                   name: '',
                                   phone: '',
                                   pass: '',
-                                ),
-                              ));
+                                ))));
+                          });
                     }),
               ))
         ],

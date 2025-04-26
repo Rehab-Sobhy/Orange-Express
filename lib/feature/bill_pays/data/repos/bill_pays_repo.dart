@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 
 import '../../../../../core/networking/api_error_handler.dart';
 import '../../../../../core/networking/api_result.dart';
@@ -9,9 +10,23 @@ class BillPaysRepo {
 
   BillPaysRepo(this._apiService);
   Future<ApiResult<BillPaysResponse>> getBillpays(
-      int perPage, int page, String search) async {
+    BuildContext context,
+    int perPage,
+    int page,
+  ) async {
     try {
-      final response = await _apiService.getBillPays(perPage, page, search);
+      final response = await _apiService.getBillPays(context, perPage, page);
+      return ApiResult.success(response);
+    } catch (e) {
+      print(e);
+      return ApiResult.failure(ErrorHandler.handle(e));
+    }
+  }
+
+  Future<ApiResult<BillPaysResponse>> getDriverBills(
+      BuildContext context) async {
+    try {
+      final response = await _apiService.getDriverBills(context);
       return ApiResult.success(response);
     } catch (e) {
       print(e);
