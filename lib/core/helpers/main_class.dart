@@ -1,9 +1,7 @@
-import 'dart:io';
-
 import 'package:Orange_Express/core/wedgits/app_text_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 import '../../feature/bill_add/UI/bill_add_Page.dart';
 import '../../feature/bill_pays/UI/billpays_page.dart';
 import '../../feature/billnets/UI/bill_net_page.dart';
@@ -110,6 +108,57 @@ class MainClass {
       ),
       duration: Duration(seconds: 2),
     ));
+  }
+
+  static void showDialogMessage(
+      BuildContext context, String s, Widget content, bool withButtons) {
+    showDialog<void>(
+      context: context,
+      builder: (context) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: AlertDialog(
+          backgroundColor: ColorManager.mainWhite,
+          title: (s.isNotEmpty)
+              ? Text(
+                  s,
+                  style: TextStyles.headlineLargeDark(context)
+                      .copyWith(color: ColorManager.mainBlack),
+                  textAlign: TextAlign.center,
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    CircleAvatar(
+                      backgroundColor: ColorManager.lightGrey,
+                      child: IconButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                          icon: Icon(Icons.close)),
+                    ),
+                  ],
+                ),
+          content: content,
+          actions: (withButtons)
+              ? <Widget>[
+                  TextButton(
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Text(
+                        'حسناً',
+                        style: TextStyles.headlineSmallDark(context)
+                            .copyWith(color: ColorManager.mainBlack),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ]
+              : null,
+        ),
+      ),
+    );
   }
 
   static Future<bool> showDeleteMessageDialog(BuildContext context,

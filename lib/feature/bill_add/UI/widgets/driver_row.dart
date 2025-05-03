@@ -57,7 +57,7 @@ class DriverRow extends StatelessWidget {
                             child: AppFormTextField(
                                 controller: context
                                     .read<BillAddCubit>()
-                                    .driverController,
+                                    .driverNameTextController,
                                 enabled: false,
                                 onChanged: (value) {},
                                 validator: (value) =>
@@ -115,7 +115,7 @@ class DriverRow extends StatelessWidget {
                                 .then(
                               (value) => context
                                   .read<BillAddCubit>()
-                                  .billDateController
+                                  .billDateTextController
                                   .text = value.toString().substring(0, 10),
                             );
                           },
@@ -123,7 +123,7 @@ class DriverRow extends StatelessWidget {
                               onChanged: (value) {},
                               controller: context
                                   .read<BillAddCubit>()
-                                  .billDateController,
+                                  .billDateTextController,
                               enabled: false,
                               validator: (value) =>
                                   value!.isEmpty ? 'ادخل التاريخ' : null,

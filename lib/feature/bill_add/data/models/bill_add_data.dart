@@ -6,6 +6,7 @@ part 'bill_add_data.g.dart';
 class BillAddData {
   final int? id;
   final int? vendor_id;
+  final int? pay_type;
   final String? vendor_name;
   final String? cobon_number;
   final String? receiver;
@@ -20,26 +21,25 @@ class BillAddData {
   final String? driver_id;
   final String? driver_name;
   final String? status;
-  BillAddData({
-    this.id,
-    this.vendor_id,
-    this.vendor_name,
-    this.cobon_number,
-    this.receiver,
-    this.receiver_phone,
-    this.emira,
-    this.area,
-    this.order_fees,
-    this.delivery_fees,
-    this.total,
-    this.notes,
-    this.date,
-    this.driver_id,
-    this.driver_name,
-    this.status,
-  });
+  BillAddData(
+      {this.id,
+      this.vendor_id,
+      this.vendor_name,
+      this.cobon_number,
+      this.receiver,
+      this.receiver_phone,
+      this.emira,
+      this.area,
+      this.order_fees,
+      this.delivery_fees,
+      this.total,
+      this.notes,
+      this.date,
+      this.driver_id,
+      this.driver_name,
+      this.status,
+      this.pay_type});
 
-  Map<String, dynamic> toJson() => _$BillAddDataToJson(this);
   factory BillAddData.fromJson(Map<String, dynamic> json) =>
       _$BillAddDataFromJson(json);
 }

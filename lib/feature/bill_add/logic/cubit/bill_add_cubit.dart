@@ -19,20 +19,21 @@ class BillAddCubit extends Cubit<BillAddStates> {
   int? vendorId;
   int? driverId;
 
-  var searchController = TextEditingController();
-  var emaraController = TextEditingController();
-  var vendorController = TextEditingController();
-  var driverController = TextEditingController();
-  var billDateController = TextEditingController();
-  var totalController = TextEditingController();
-  var orderFeeController = TextEditingController();
-  var deliveryController = TextEditingController();
-  var recieverController = TextEditingController();
-  var areaController = TextEditingController();
-  var notesController = TextEditingController();
-  var recieverPhoneController = TextEditingController();
-  var cobonNumberController = TextEditingController();
-  var driverNameController = TextEditingController();
+  var searchTextController = TextEditingController();
+  var emaraTextController = TextEditingController();
+  var vendorTextController = TextEditingController();
+  var billDateTextController = TextEditingController();
+  var totalTextController = TextEditingController();
+  var orderFeeTextController = TextEditingController();
+  var deliveryTextController = TextEditingController();
+  var recieverTextController = TextEditingController();
+  var areaTextController = TextEditingController();
+  var notesTextController = TextEditingController();
+  var recieverPhoneTextController = TextEditingController();
+  var cobonNumberTextController = TextEditingController();
+  var driverNameTextController = TextEditingController();
+
+  int currPayType = 0;
 
   Future<bool> addBillPay(
     BuildContext context,
@@ -40,23 +41,26 @@ class BillAddCubit extends Cubit<BillAddStates> {
   ) async {
     emit(const BillAddStates.loading());
     try {
-      emit(BillAddStates.success(billAddResponse));
-      return await _billAddRepo
-          .addBillPay(context, data)
-          .then((value) => value);
+      return await _billAddRepo.addBillPay(context, data).then((value) {
+        if (value) {
+          emit(BillAddStates.success(billAddResponse));
+          return true;
+        } else {
+          emit(BillAddStates.error(error: 'Error'));
+
+          return false;
+        }
+      });
     } catch (e) {
       emit(BillAddStates.error(error: 'Error: $e'));
       return false;
     }
   }
 
-  Future<bool> updateBillPay(BuildContext context,
-      {required int id, required BillAddData data}) async {
+  Future<bool> updateBillPay(BuildContext context) async {
     emit(const BillAddStates.loading());
     try {
-      await _billAddRepo
-          .updateBill(context, id: id, data: data)
-          .then((value) => value);
+      await _billAddRepo.updateBill(context).then((value) => value);
       emit(BillAddStates.success(billAddResponse));
       return true;
     } catch (e) {
@@ -111,14 +115,14 @@ class BillAddCubit extends Cubit<BillAddStates> {
         switch (searchIn) {
           case 'التجار':
             vendorId = value.id ?? 0;
-            vendorController.text = value.name ?? '';
+            vendorTextController.text = value.name ?? '';
             break;
           case 'المندوبين':
             driverId = value.id;
-            driverController.text = value.name;
+            driverNameTextController.text = value.name;
             break;
           case 'الإمارات':
-            emaraController.text = value;
+            emaraTextController.text = value;
             break;
         }
       }
@@ -128,12 +132,12 @@ class BillAddCubit extends Cubit<BillAddStates> {
   void countCost() {
     emit(const BillAddStates.loading());
     try {
-      totalController.text = (int.parse(deliveryController.text == ''
+      totalTextController.text = (int.parse(deliveryTextController.text == ''
                   ? '0'
-                  : deliveryController.text) +
-              int.parse(orderFeeController.text == ''
+                  : deliveryTextController.text) +
+              int.parse(orderFeeTextController.text == ''
                   ? '0'
-                  : orderFeeController.text))
+                  : orderFeeTextController.text))
           .toString();
       emit(BillAddStates.success(billAddResponse));
     } catch (e) {
@@ -144,19 +148,20 @@ class BillAddCubit extends Cubit<BillAddStates> {
   void clearForm(BuildContext context) {
     vendorId = null;
     driverId = null;
-    emaraController.clear();
-    vendorController.clear();
-    driverController.clear();
-    billDateController.text = DateTime.now().toString().substring(0, 10);
-    totalController.clear();
-    orderFeeController.clear();
-    deliveryController.clear();
-    recieverController.clear();
-    areaController.clear();
-    notesController.clear();
-    recieverPhoneController.clear();
-    cobonNumberController.clear();
-    driverNameController.clear();
+    emaraTextController.clear();
+    vendorTextController.clear();
+    driverNameTextController.clear();
+    billDateTextController.text = DateTime.now().toString().substring(0, 10);
+    currPayType = 0;
+    totalTextController.clear();
+    orderFeeTextController.clear();
+    deliveryTextController.clear();
+    recieverTextController.clear();
+    areaTextController.clear();
+    notesTextController.clear();
+    recieverPhoneTextController.clear();
+    cobonNumberTextController.clear();
+    driverNameTextController.clear();
   }
 
   changeBillState(BuildContext context) async {

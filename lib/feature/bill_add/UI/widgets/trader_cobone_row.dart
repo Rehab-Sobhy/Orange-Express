@@ -57,7 +57,7 @@ class TraderCoboneRow extends StatelessWidget {
                             child: AppFormTextField(
                                 controller: context
                                     .read<BillAddCubit>()
-                                    .vendorController,
+                                    .vendorTextController,
                                 enabled: false,
                                 onChanged: (value) {},
                                 validator: (value) =>
@@ -102,8 +102,9 @@ class TraderCoboneRow extends StatelessWidget {
                     ),
                     Expanded(
                         child: AppFormTextField(
-                      controller:
-                          context.read<BillAddCubit>().cobonNumberController,
+                      controller: context
+                          .read<BillAddCubit>()
+                          .cobonNumberTextController,
                       focusedBorder: OutlineInputBorder(
                         borderSide: BorderSide(
                             color: ColorManager.lightGrey, width: 1.5),

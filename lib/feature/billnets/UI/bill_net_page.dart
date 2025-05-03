@@ -187,7 +187,7 @@ class _BillNetPageState extends State<BillNetPage> {
                                               child: AppFormTextField(
                                                   controller: context
                                                       .read<BillAddCubit>()
-                                                      .vendorController,
+                                                      .vendorTextController,
                                                   enabled: false,
                                                   onChanged: (value) {},
                                                   validator: (value) =>
@@ -435,14 +435,14 @@ class _BillNetPageState extends State<BillNetPage> {
                                           });
                                         })),
                                 DropdownMenuEntry(
-                                    label: 'مرفوضة',
-                                    value: 'مرفوضة',
+                                    label: 'مؤجلة',
+                                    value: 'مؤجلة',
                                     leadingIcon: Checkbox(
                                         activeColor: ColorManager.mainGreen,
-                                        value: _status!.contains('مرفوضة'),
+                                        value: _status!.contains('مؤجلة'),
                                         onChanged: (value) {
                                           setState(() {
-                                            _status = 'مرفوضة';
+                                            _status = 'مؤجلة';
                                           });
                                         })),
                                 DropdownMenuEntry(
@@ -471,13 +471,19 @@ class _BillNetPageState extends State<BillNetPage> {
                       ? const Center(child: CircularProgressIndicator())
                       : (state is BillPaysStatesError)
                           ? Center(child: Text(state.error))
-                          : ListView.builder(
-                              physics: const BouncingScrollPhysics(),
-                              shrinkWrap: true,
-                              itemCount:
-                                  cubitPay.billpaysResponse!.data!.length,
-                              itemBuilder: ((context, index) => IntrinsicHeight(
-                                  child: BillNetTableWidget(index: index))),
+                          : SingleChildScrollView(
+                              child: ListView.builder(
+                                physics: const BouncingScrollPhysics(),
+                                shrinkWrap: true,
+                                itemCount:
+                                    cubitPay.billpaysResponse!.data!.length,
+                                itemBuilder: ((context, index) =>
+                                    IntrinsicHeight(
+                                        child: BillNetTableWidget(
+                                            index: index,
+                                            item: cubitPay.billpaysResponse!
+                                                .data![index]))),
+                              ),
                             ),
                 ),
               )

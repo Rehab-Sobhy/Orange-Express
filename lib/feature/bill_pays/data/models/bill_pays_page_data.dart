@@ -12,6 +12,7 @@ class BillPaysPageData {
   final String? receiver_phone;
   final String? emira;
   final String? area;
+  final String? image;
   final int? order_fees;
   final int? delivery_fees;
   final int? total;
@@ -20,6 +21,7 @@ class BillPaysPageData {
   final int? driver_id;
   final String? driver_name;
   final String? status;
+  final int? pay_type;
   BillPaysPageData({
     this.id,
     this.vedor_id,
@@ -29,6 +31,7 @@ class BillPaysPageData {
     this.receiver_phone,
     this.emira,
     this.area,
+    this.image,
     this.order_fees,
     this.delivery_fees,
     this.total,
@@ -37,6 +40,7 @@ class BillPaysPageData {
     this.driver_id,
     this.driver_name,
     this.status,
+    this.pay_type,
   });
 
   factory BillPaysPageData.fromJson(Map<String, dynamic> json) =>

@@ -43,20 +43,22 @@ class _BillPaysPageState extends State<BillPaysPage> {
                 child: BlocBuilder<BillPaysCubit, BillPaysStates>(
               builder: (context, state) => state is BillPaysStatesLoading
                   ? const Center(child: CircularProgressIndicator())
-                  : Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        IntrinsicHeight(
-                          child: BillPayssTableWidget(
-                            billPaysResponse:
-                                cubit!.billpaysResponse ?? BillPaysResponse(),
+                  : SingleChildScrollView(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          IntrinsicHeight(
+                            child: BillPayssTableWidget(
+                              billPaysResponse:
+                                  cubit!.billpaysResponse ?? BillPaysResponse(),
+                            ),
                           ),
-                        ),
-                        BillPaysFooterWidget(
-                          billpaysResponse:
-                              cubit!.billpaysResponse ?? BillPaysResponse(),
-                        )
-                      ],
+                          BillPaysFooterWidget(
+                            billpaysResponse:
+                                cubit!.billpaysResponse ?? BillPaysResponse(),
+                          )
+                        ],
+                      ),
                     ),
             )),
           ]),

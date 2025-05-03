@@ -26,8 +26,8 @@ class ApiServiceNotifications {
         'Accept': 'application/json',
         'Authorization': 'Bearer ${MainClass.currUserToken}'
       },
-      sendTimeout: const Duration(seconds: 30),
-      receiveTimeout: const Duration(seconds: 30),
+      sendTimeout: const Duration(seconds: 60),
+      receiveTimeout: const Duration(seconds: 60),
     )
             .compose(
               _dio.options,
@@ -88,8 +88,8 @@ class ApiServiceNotifications {
                 'Accept': 'application/json',
                 'Authorization': 'Bearer ${MainClass.currUserToken}'
               },
-              sendTimeout: const Duration(seconds: 30),
-              receiveTimeout: const Duration(seconds: 30),
+              sendTimeout: const Duration(seconds: 60),
+              receiveTimeout: const Duration(seconds: 60),
             )
                 .compose(
                   _dio.options,

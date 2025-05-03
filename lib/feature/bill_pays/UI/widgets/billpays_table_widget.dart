@@ -304,12 +304,12 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                                   cubit.driverId = widget.billPaysResponse
                                           .data![index].driver_id ??
                                       -1;
-                                  cubit.cobonNumberController.text = widget
+                                  cubit.cobonNumberTextController.text = widget
                                           .billPaysResponse
                                           .data![index]
                                           .cobon_number ??
                                       '';
-                                  cubit.billDateController.text = widget
+                                  cubit.billDateTextController.text = widget
                                               .billPaysResponse
                                               .data![index]
                                               .date ==
@@ -319,15 +319,15 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                                           .substring(0, 10)
                                       : widget
                                           .billPaysResponse.data![index].date!;
-                                  cubit.vendorController.text = widget
+                                  cubit.vendorTextController.text = widget
                                       .billPaysResponse
                                       .data![index]
                                       .vendor_name!;
-                                  cubit.driverController.text = widget
+                                  cubit.driverNameTextController.text = widget
                                       .billPaysResponse
                                       .data![index]
                                       .driver_name!;
-                                  cubit.totalController.text = widget
+                                  cubit.totalTextController.text = widget
                                               .billPaysResponse
                                               .data![index]
                                               .total ==
@@ -336,7 +336,7 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                                       : widget
                                           .billPaysResponse.data![index].total
                                           .toString();
-                                  cubit.orderFeeController.text = widget
+                                  cubit.orderFeeTextController.text = widget
                                               .billPaysResponse
                                               .data![index]
                                               .order_fees ==
@@ -346,7 +346,7 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                                           .order_fees
                                           .toString();
 
-                                  cubit.deliveryController.text = widget
+                                  cubit.deliveryTextController.text = widget
                                               .billPaysResponse
                                               .data![index]
                                               .delivery_fees ==
@@ -355,29 +355,31 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                                       : widget.billPaysResponse.data![index]
                                           .delivery_fees
                                           .toString();
-                                  cubit.recieverController.text = widget
+                                  cubit.recieverTextController.text = widget
                                           .billPaysResponse
                                           .data![index]
                                           .receiver ??
                                       "";
-                                  cubit.recieverPhoneController.text = widget
-                                          .billPaysResponse
-                                          .data![index]
-                                          .receiver_phone ??
-                                      "";
-                                  cubit.areaController.text = widget
+                                  cubit.recieverPhoneTextController.text =
+                                      widget.billPaysResponse.data![index]
+                                              .receiver_phone ??
+                                          "";
+                                  cubit.areaTextController.text = widget
                                           .billPaysResponse.data![index].area ??
                                       "";
-                                  cubit.notesController.text = widget
+                                  cubit.notesTextController.text = widget
                                           .billPaysResponse
                                           .data![index]
                                           .notes ??
                                       "";
-                                  cubit.emaraController.text = widget
+                                  cubit.emaraTextController.text = widget
                                           .billPaysResponse
                                           .data![index]
                                           .emira ??
                                       "";
+                                  cubit.currPayType = widget.billPaysResponse
+                                          .data![index].pay_type ??
+                                      0;
                                   MainClass.pageController
                                       .jumpToPage(MainClass.currPageIndex);
                                 },

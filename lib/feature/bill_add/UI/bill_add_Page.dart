@@ -1,4 +1,5 @@
 import 'package:Orange_Express/core/helpers/main_class.dart';
+import 'package:Orange_Express/core/wedgits/app_line_widget.dart';
 import 'package:Orange_Express/core/wedgits/app_text_button.dart';
 import 'package:Orange_Express/feature/bill_add/UI/widgets/address_row.dart';
 import 'package:Orange_Express/feature/bill_add/UI/widgets/buttons_row.dart';
@@ -17,9 +18,10 @@ import '../../../core/Theming/colors.dart';
 import '../../../core/Theming/styles.dart';
 import '../../bill_pays/logic/cubit/bill_pays_cubit.dart';
 import '../logic/cubit/bill_add_cubit.dart';
+import '../logic/state/bill_add_states.dart';
 
 class BillAddPage extends StatefulWidget {
-  BillAddPage({
+  const BillAddPage({
     super.key,
   });
 
@@ -28,13 +30,16 @@ class BillAddPage extends StatefulWidget {
 }
 
 class _BillAddPageState extends State<BillAddPage> {
+  var cubit;
+
   @override
   void initState() {
     super.initState();
+    cubit = context.read<BillAddCubit>();
 
     setState(() {
       if (MainClass.xNewBill) {
-        context.read<BillAddCubit>().clearForm(context);
+        cubit.clearForm(context);
       }
     });
   }
@@ -62,170 +67,342 @@ class _BillAddPageState extends State<BillAddPage> {
                           fontWeight: FontWeight.w500),
                     ),
                   ),
-                  Spacer(),
-                  Row(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                        child: AppTextButton(
-                            borderColor: ColorManager.statusRed,
-                            backgroundColor: ColorManager.mainWhite,
-                            borderRadius: 8,
-                            buttWidth: 60.w,
-                            buttonText: Row(
-                              children: [
-                                SvgPicture.asset(
-                                  'assets/svgs/delete.svg',
-                                  width: 20.w,
-                                  height: 20.h,
-                                  colorFilter: ColorFilter.mode(
-                                      ColorManager.statusRed, BlendMode.srcIn),
+                  BlocBuilder<BillAddCubit, BillAddStates>(
+                      builder: (context, state) {
+                    return Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(6.0),
+                          height: 100.h,
+                          width: 120.w,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8.r),
+                              border: Border.all(
+                                width: 1,
+                                color: ColorManager.mainGreen,
+                              )),
+                          child: Row(
+                            children: [
+                              InkWell(
+                                onTap: () {
+                                  setState(() {
+                                    cubit.totalTextController.text = '';
+                                    cubit.orderFeeTextController.text = '';
+                                    cubit.deliveryTextController.text = '';
+
+                                    cubit.currPayType = 0;
+                                  });
+                                },
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Radio(
+                                        toggleable: true,
+                                        activeColor: ColorManager.statusGreen,
+                                        fillColor:
+                                            WidgetStatePropertyAll<Color>(
+                                          cubit.currPayType == 0
+                                              ? ColorManager.statusGreen
+                                              : ColorManager.mainBlack,
+                                        ),
+                                        value: 0,
+                                        groupValue: cubit.currPayType,
+                                        onChanged: (value) {
+                                          setState(() {
+                                            cubit.totalTextController.text = '';
+                                            cubit.orderFeeTextController.text =
+                                                '';
+                                            cubit.deliveryTextController.text =
+                                                '';
+
+                                            cubit.currPayType = value;
+                                          });
+                                        }),
+                                    Text('تحصيل',
+                                        style:
+                                            TextStyles.titleLargeDark(context)
+                                                .copyWith(
+                                          fontSize: 6.sp,
+                                          fontWeight: FontWeight.bold,
+                                          color: cubit.currPayType == 0
+                                              ? ColorManager.statusGreen
+                                              : ColorManager.mainBlack,
+                                        )),
+                                  ],
                                 ),
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 8.0),
-                                    child: Text(
-                                      'حذف الطلبية',
-                                      style: TextStyles.titleLargeDark(context)
-                                          .copyWith(
-                                              color: ColorManager.statusRed),
+                              ),
+                              InkWell(
+                                onTap: () {
+                                  setState(() {
+                                    cubit.totalTextController.text = '0';
+                                    cubit.orderFeeTextController.text = '0';
+                                    cubit.deliveryTextController.text = '';
+
+                                    cubit.currPayType = 1;
+                                  });
+                                },
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Radio(
+                                        toggleable: true,
+                                        activeColor: ColorManager.statusGreen,
+                                        fillColor:
+                                            WidgetStatePropertyAll<Color>(
+                                          cubit.currPayType == 1
+                                              ? ColorManager.statusGreen
+                                              : ColorManager.mainBlack,
+                                        ),
+                                        value: 1,
+                                        groupValue: cubit.currPayType,
+                                        onChanged: (value) {
+                                          setState(() {
+                                            cubit.totalTextController.text =
+                                                '0';
+                                            cubit.orderFeeTextController.text =
+                                                '0';
+                                            cubit.deliveryTextController.text =
+                                                '';
+
+                                            cubit.cubit.currPayType = value;
+                                          });
+                                        }),
+                                    Text('توصيل ع التاجر',
+                                        style:
+                                            TextStyles.titleLargeDark(context)
+                                                .copyWith(
+                                          fontSize: 6.sp,
+                                          fontWeight: FontWeight.bold,
+                                          color: cubit.currPayType == 1
+                                              ? ColorManager.statusGreen
+                                              : ColorManager.mainBlack,
+                                        )),
+                                  ],
+                                ),
+                              ),
+                              InkWell(
+                                onTap: () {
+                                  setState(() {
+                                    cubit.totalTextController.text = '0';
+                                    cubit.orderFeeTextController.text = '0';
+                                    cubit.deliveryTextController.text = '';
+
+                                    cubit.currPayType = 2;
+                                  });
+                                },
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Radio(
+                                        toggleable: true,
+                                        activeColor: ColorManager.statusGreen,
+                                        fillColor:
+                                            WidgetStatePropertyAll<Color>(
+                                          cubit.currPayType == 2
+                                              ? ColorManager.statusGreen
+                                              : ColorManager.mainBlack,
+                                        ),
+                                        value: 2,
+                                        groupValue: cubit.currPayType,
+                                        onChanged: (value) {
+                                          setState(() {
+                                            cubit.totalTextController.text =
+                                                '0';
+                                            cubit.orderFeeTextController.text =
+                                                '0';
+                                            cubit.deliveryTextController.text =
+                                                '';
+
+                                            cubit.currPayType = value;
+                                          });
+                                        }),
+                                    Text('توصيل ع العميل',
+                                        style:
+                                            TextStyles.titleLargeDark(context)
+                                                .copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: cubit.currPayType == 2
+                                              ? ColorManager.statusGreen
+                                              : ColorManager.mainBlack,
+                                        )),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                          child: AppTextButton(
+                              borderColor: ColorManager.statusRed,
+                              backgroundColor: ColorManager.mainWhite,
+                              borderRadius: 8,
+                              buttWidth: 60.w,
+                              buttHeight: 70.h,
+                              buttonText: Row(
+                                children: [
+                                  SvgPicture.asset(
+                                    'assets/svgs/delete.svg',
+                                    width: 20.w,
+                                    height: 20.h,
+                                    colorFilter: ColorFilter.mode(
+                                        ColorManager.statusRed,
+                                        BlendMode.srcIn),
+                                  ),
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 8.0),
+                                      child: Text(
+                                        'حذف الطلبية',
+                                        style:
+                                            TextStyles.titleLargeDark(context)
+                                                .copyWith(
+                                                    color:
+                                                        ColorManager.statusRed),
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
+                              onPressed: () {
+                                MainClass.showDeleteMessageDialog(
+                                        context,
+                                        true,
+                                        MainClass.screenNames[3],
+                                        'هل تريد بالفعل حذف الطلبية .. ؟')
+                                    .then((value) {
+                                  if (value) {
+                                    context
+                                        .read<BillAddCubit>()
+                                        .deleteBill(context)
+                                        .then((value) {
+                                      if (value) {
+                                        MainClass.currPageIndex = 3;
+                                        MainClass.pageController.jumpToPage(3);
+                                      }
+                                    });
+                                  }
+                                });
+                              }),
+                        ),
+                        DropdownMenu(
+                          menuStyle: MenuStyle(
+                            backgroundColor: WidgetStatePropertyAll<Color>(
+                              ColorManager.mainWhite,
                             ),
-                            onPressed: () {
-                              MainClass.showDeleteMessageDialog(
-                                      context,
-                                      true,
-                                      MainClass.screenNames[3],
-                                      'هل تريد بالفعل حذف الطلبية .. ؟')
-                                  .then((value) {
-                                if (value) {
-                                  context
-                                      .read<BillAddCubit>()
-                                      .deleteBill(context)
-                                      .then((value) {
-                                    if (value) {
-                                      MainClass.currPageIndex = 3;
-                                      MainClass.pageController.jumpToPage(3);
-                                    }
-                                  });
-                                }
-                              });
-                            }),
-                      ),
-                      DropdownMenu(
-                        menuStyle: MenuStyle(
-                          backgroundColor: WidgetStatePropertyAll<Color>(
-                            ColorManager.mainWhite,
                           ),
-                        ),
-                        initialSelection: context
-                            .read<BillPaysCubit>()
-                            .getStatusText(context, MainClass.currBillState),
-                        onSelected: (currBillState) async {
-                          await MainClass.showDeleteMessageDialog(
-                                  context,
-                                  true,
-                                  MainClass.screenNames[3],
-                                  'هل تريد بالفعل تغيير حالة الطلبية .. ؟')
-                              .then((value) async {
-                            if (value) {
-                              MainClass.currBillState =
-                                  currBillState.toString();
-                              await context
-                                  .read<BillAddCubit>()
-                                  .changeBillState(context)
-                                  .then((value) {
-                                if (value) {
-                                  MainClass.currPageIndex = 3;
-                                  MainClass.pageController.jumpToPage(3);
-                                }
-                              });
-                            }
-                          });
-                        },
-                        width: 40.w,
-                        enableSearch: true,
-                        hintText: MainClass.currBillState,
-                        textStyle: TextStyles.titleMediumDark(context).copyWith(
-                          color: ColorManager.mainBlack,
-                        ),
-                        trailingIcon: const Icon(
-                          Icons.arrow_drop_down,
-                          color: ColorManager.subTitleColor,
-                          size: 25,
-                        ),
-                        inputDecorationTheme: InputDecorationTheme(
-                          contentPadding: EdgeInsets.symmetric(
-                            horizontal: 2.w,
-                            vertical: 1.h,
+                          initialSelection: context
+                              .read<BillPaysCubit>()
+                              .getStatusText(context, MainClass.currBillState),
+                          onSelected: (currBillState) async {
+                            await MainClass.showDeleteMessageDialog(
+                                    context,
+                                    true,
+                                    MainClass.screenNames[3],
+                                    'هل تريد بالفعل تغيير حالة الطلبية .. ؟')
+                                .then((value) async {
+                              if (value) {
+                                MainClass.currBillState =
+                                    currBillState.toString();
+                                await context
+                                    .read<BillAddCubit>()
+                                    .changeBillState(context)
+                                    .then((value) {
+                                  if (value) {
+                                    MainClass.currPageIndex = 3;
+                                    MainClass.pageController.jumpToPage(3);
+                                  }
+                                });
+                              }
+                            });
+                          },
+                          width: 40.w,
+                          enableSearch: true,
+                          hintText: MainClass.currBillState,
+                          textStyle:
+                              TextStyles.titleMediumDark(context).copyWith(
+                            color: ColorManager.mainBlack,
                           ),
-                          filled: true,
-                          fillColor: ColorManager.mainWhite,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8.r),
-                            borderSide:
-                                BorderSide(color: ColorManager.subTitleColor),
+                          trailingIcon: const Icon(
+                            Icons.arrow_drop_down,
+                            color: ColorManager.subTitleColor,
+                            size: 25,
                           ),
+                          inputDecorationTheme: InputDecorationTheme(
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 2.w,
+                              vertical: 1.h,
+                            ),
+                            filled: true,
+                            fillColor: ColorManager.mainWhite,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8.r),
+                              borderSide:
+                                  BorderSide(color: ColorManager.subTitleColor),
+                            ),
+                          ),
+                          dropdownMenuEntries: [
+                            DropdownMenuEntry(
+                                label: 'إنتظار',
+                                value: 'إنتظار',
+                                leadingIcon: Checkbox(
+                                    activeColor: ColorManager.mainGreen,
+                                    value: MainClass.currBillState
+                                        .contains('إنتظار'),
+                                    onChanged: (value) {
+                                      setState(() {
+                                        MainClass.currBillState = 'إنتظار';
+                                      });
+                                    })),
+                            DropdownMenuEntry(
+                                value: 'مستلمة',
+                                label: 'مستلمة',
+                                leadingIcon: Checkbox(
+                                    activeColor: ColorManager.mainGreen,
+                                    value: MainClass.currBillState
+                                        .contains('مستلمة'),
+                                    onChanged: (value) {
+                                      setState(() {
+                                        MainClass.currBillState = 'مستلمة';
+                                      });
+                                    })),
+                            DropdownMenuEntry(
+                                label: 'مؤجلة',
+                                value: 'مؤجلة',
+                                leadingIcon: Checkbox(
+                                    activeColor: ColorManager.mainGreen,
+                                    value: MainClass.currBillState
+                                        .contains('مؤجلة'),
+                                    onChanged: (value) {
+                                      setState(() {
+                                        MainClass.currBillState = 'مؤجلة';
+                                      });
+                                    })),
+                            DropdownMenuEntry(
+                                label: 'ملغاه',
+                                value: 'ملغاه',
+                                leadingIcon: Checkbox(
+                                    activeColor: ColorManager.mainGreen,
+                                    value: MainClass.currBillState
+                                        .contains('ملغاه'),
+                                    onChanged: (value) {
+                                      setState(() {
+                                        MainClass.currBillState = 'ملغاه';
+                                      });
+                                    })),
+                          ],
                         ),
-                        dropdownMenuEntries: [
-                          DropdownMenuEntry(
-                              label: 'إنتظار',
-                              value: 'إنتظار',
-                              leadingIcon: Checkbox(
-                                  activeColor: ColorManager.mainGreen,
-                                  value: MainClass.currBillState
-                                      .contains('إنتظار'),
-                                  onChanged: (value) {
-                                    setState(() {
-                                      MainClass.currBillState = 'إنتظار';
-                                    });
-                                  })),
-                          DropdownMenuEntry(
-                              value: 'مستلمة',
-                              label: 'مستلمة',
-                              leadingIcon: Checkbox(
-                                  activeColor: ColorManager.mainGreen,
-                                  value: MainClass.currBillState
-                                      .contains('مستلمة'),
-                                  onChanged: (value) {
-                                    setState(() {
-                                      MainClass.currBillState = 'مستلمة';
-                                    });
-                                  })),
-                          DropdownMenuEntry(
-                              label: 'مرفوضة',
-                              value: 'مرفوضة',
-                              leadingIcon: Checkbox(
-                                  activeColor: ColorManager.mainGreen,
-                                  value: MainClass.currBillState
-                                      .contains('مرفوضة'),
-                                  onChanged: (value) {
-                                    setState(() {
-                                      MainClass.currBillState = 'مرفوضة';
-                                    });
-                                  })),
-                          DropdownMenuEntry(
-                              label: 'ملغاه',
-                              value: 'ملغاه',
-                              leadingIcon: Checkbox(
-                                  activeColor: ColorManager.mainGreen,
-                                  value:
-                                      MainClass.currBillState.contains('ملغاه'),
-                                  onChanged: (value) {
-                                    setState(() {
-                                      MainClass.currBillState = 'ملغاه';
-                                    });
-                                  })),
-                        ],
-                      ),
-                    ],
-                  )
+                      ],
+                    );
+                  })
                 ],
               ),
+            ),
+            AppLine(
+              height: 20.h,
+              width: double.infinity,
             ),
             Expanded(
               child: SingleChildScrollView(

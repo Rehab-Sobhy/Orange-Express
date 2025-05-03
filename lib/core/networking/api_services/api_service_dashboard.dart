@@ -32,8 +32,8 @@ class ApiServiceDashboard {
           method: 'GET',
           headers: headers,
           extra: extra,
-          sendTimeout: const Duration(seconds: 30),
-          receiveTimeout: const Duration(seconds: 30),
+          sendTimeout: const Duration(seconds: 60),
+          receiveTimeout: const Duration(seconds: 60),
         )
             .compose(
               _dio.options,

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -33,16 +34,22 @@ class DriversCubit extends Cubit<DriversStates> {
       emit(DriversStates.success(driversResponse));
       return driversResponse!;
     } catch (e) {
-      MainClass.showErrorMessageDialog(
-        context,
-        MainClass.screenNames[2],
-        'رجاء اعادة تسجيل الدخول',
-        ColorManager.statusRed,
-        ColorManager.statusRed,
-      );
-      emit(DriversStates.error(error: 'Error: $e'));
+      if (e is DioException) {
+        MainClass.showErrorMessageDialog(
+          context,
+          MainClass.screenNames[2],
+          e.message!,
+          ColorManager.statusRed,
+          ColorManager.statusRed,
+        );
+        emit(DriversStates.error(error: 'Error: $e'));
+        return driversResponse!;
+      }
     }
-
+    if (driversResponse == null) {
+      MainClass.currPageIndex = 0;
+      MainClass.pageController.jumpTo(0);
+    }
     return driversResponse!;
   }
 

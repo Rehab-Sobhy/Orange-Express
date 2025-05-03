@@ -96,7 +96,7 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
               inputStyle: TextStyles.headlineMediumDark(context).copyWith(
                 color: ColorManager.subTitleColor,
               ),
-              controller: context.read<BillAddCubit>().searchController,
+              controller: context.read<BillAddCubit>().searchTextController,
             ),
             BlocBuilder<TradersCubit, TradersStates>(
               builder: (context, state) => state is TradersStatesLoading
@@ -178,7 +178,7 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
               inputStyle: TextStyles.headlineMediumDark(context).copyWith(
                 color: ColorManager.subTitleColor,
               ),
-              controller: context.read<BillAddCubit>().searchController,
+              controller: context.read<BillAddCubit>().searchTextController,
             ),
             BlocBuilder<DriversCubit, DriversStates>(
                 builder: (context, state) => state is DriversStatesLoading
@@ -256,7 +256,7 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
               inputStyle: TextStyles.headlineMediumDark(context).copyWith(
                 color: ColorManager.subTitleColor,
               ),
-              controller: context.read<BillAddCubit>().searchController,
+              controller: context.read<BillAddCubit>().searchTextController,
             ),
             Expanded(
               child: ListView.builder(
@@ -290,7 +290,7 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
                         ),
                       ),
                       onTap: () {
-                        context.read<BillAddCubit>().emaraController.text =
+                        context.read<BillAddCubit>().emaraTextController.text =
                             searchList[index];
                         Navigator.pop(context);
                       },

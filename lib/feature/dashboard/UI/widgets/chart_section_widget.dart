@@ -134,7 +134,7 @@ class ChartSectionWidget extends StatelessWidget {
                 height: 20.h,
                 legends: [
                   Legend('إنتظار', pilateColor),
-                  Legend('مرفوضة', quickWorkoutColor),
+                  Legend('مؤجلة', quickWorkoutColor),
                   Legend('ملغاة', cyclingColor),
                 ],
               ),

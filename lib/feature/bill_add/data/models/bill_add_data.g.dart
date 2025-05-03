@@ -24,12 +24,14 @@ BillAddData _$BillAddDataFromJson(Map<String, dynamic> json) => BillAddData(
       driver_id: json['driver_id'] as String?,
       driver_name: json['driver_name'] as String?,
       status: json['status'] as String?,
+      pay_type: (json['pay_type'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$BillAddDataToJson(BillAddData instance) =>
     <String, dynamic>{
       'id': instance.id,
       'vendor_id': instance.vendor_id,
+      'pay_type': instance.pay_type,
       'vendor_name': instance.vendor_name,
       'cobon_number': instance.cobon_number,
       'receiver': instance.receiver,

@@ -43,8 +43,8 @@ class ApiServiceTraders {
             method: 'GET',
             headers: headers,
             extra: extra,
-            sendTimeout: const Duration(seconds: 30),
-            receiveTimeout: const Duration(seconds: 30),
+            sendTimeout: const Duration(seconds: 60),
+            receiveTimeout: const Duration(seconds: 60),
           ),
         )
         .then((result) =>
@@ -65,8 +65,8 @@ class ApiServiceTraders {
           'Authorization': 'Bearer ${MainClass.currUserToken}'
         },
         extra: {},
-        sendTimeout: const Duration(seconds: 30),
-        receiveTimeout: const Duration(seconds: 30),
+        sendTimeout: const Duration(seconds: 60),
+        receiveTimeout: const Duration(seconds: 60),
       ).compose(
         _dio.options,
         ApiConstants.apiSaveTrader,
@@ -130,8 +130,8 @@ class ApiServiceTraders {
           'Authorization': 'Bearer ${MainClass.currUserToken}'
         },
         extra: {},
-        sendTimeout: const Duration(seconds: 30),
-        receiveTimeout: const Duration(seconds: 30),
+        sendTimeout: const Duration(seconds: 60),
+        receiveTimeout: const Duration(seconds: 60),
       ).compose(
         _dio.options,
         '${ApiConstants.apiSaveTrader}/$id',
@@ -191,8 +191,8 @@ class ApiServiceTraders {
           'Authorization': 'Bearer ${MainClass.currUserToken}'
         },
         extra: {},
-        sendTimeout: const Duration(seconds: 30),
-        receiveTimeout: const Duration(seconds: 30),
+        sendTimeout: const Duration(seconds: 60),
+        receiveTimeout: const Duration(seconds: 60),
       )
               .compose(
                 _dio.options,

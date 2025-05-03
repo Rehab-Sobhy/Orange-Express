@@ -1,5 +1,6 @@
 import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/feature/traders/data/models/traders_response.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -33,13 +34,18 @@ class TradersCubit extends Cubit<TradersStates> {
       emit(TradersStates.success(tradersResponse));
       return tradersResponse!;
     } catch (e) {
-      MainClass.showErrorMessageDialog(
+      if (e is DioException) {
+        MainClass.showErrorMessageDialog(
           context,
-          MainClass.screenNames[1],
-          'رجاء اعادة تسجيل الدخول',
+          MainClass.screenNames[2],
+          e.message!,
           ColorManager.statusRed,
-          ColorManager.statusRed);
-      emit(TradersStates.error(error: 'Error: $e'));
+          ColorManager.statusRed,
+        );
+        emit(TradersStates.error(error: 'Error: $e'));
+        return tradersResponse!;
+      }
+
       return tradersResponse!;
     }
   }

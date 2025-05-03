@@ -39,7 +39,8 @@ class ApiServiceBillPays {
       'vendor': cubit.currentVendorId,
       'driver': cubit.currentDriverId,
       'from_date': cubit.fromDate,
-      'to_date': cubit.toDate
+      'to_date': cubit.toDate,
+      'cobon_number': cubit.searchController.text
     };
     return await _dio
         .get(
@@ -49,8 +50,8 @@ class ApiServiceBillPays {
             method: 'GET',
             headers: headers,
             extra: extra,
-            sendTimeout: const Duration(seconds: 30),
-            receiveTimeout: const Duration(seconds: 30),
+            sendTimeout: const Duration(seconds: 60),
+            receiveTimeout: const Duration(seconds: 60),
           ),
         )
         .then((result) => BillPaysResponse.fromJson(result.data!));
@@ -79,8 +80,8 @@ class ApiServiceBillPays {
             method: 'GET',
             headers: headers,
             extra: extra,
-            sendTimeout: const Duration(seconds: 30),
-            receiveTimeout: const Duration(seconds: 30),
+            sendTimeout: const Duration(seconds: 60),
+            receiveTimeout: const Duration(seconds: 60),
           ),
         )
         .then((result) => BillPaysResponse.fromJson(result.data!));

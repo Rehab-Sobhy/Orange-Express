@@ -1,3 +1,4 @@
+import 'package:Orange_Express/feature/bill_pays/data/models/bill_pays_page_data.dart';
 import 'package:Orange_Express/feature/bill_pays/logic/cubit/bill_pays_cubit.dart';
 import 'package:Orange_Express/feature/billnets/UI/widgets/bill_footer_column.dart';
 import 'package:Orange_Express/feature/billnets/UI/widgets/cust_details_column.dart';
@@ -9,9 +10,11 @@ import 'bill_header_column.dart';
 
 class BillNetTableWidget extends StatefulWidget {
   final int? index;
+  final BillPaysPageData? item;
   const BillNetTableWidget({
     super.key,
     required this.index,
+    required this.item,
   });
 
   @override
@@ -41,11 +44,10 @@ class _BillNetTableWidgetState extends State<BillNetTableWidget> {
               ),
               BillFooterColumn(
                 index: widget.index,
-                notes: context
+                item: context
                     .read<BillPaysCubit>()
                     .billpaysResponse!
-                    .data![widget.index!]
-                    .notes,
+                    .data![widget.index!],
               ),
             ],
           ),

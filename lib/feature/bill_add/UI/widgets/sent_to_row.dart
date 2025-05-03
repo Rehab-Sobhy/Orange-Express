@@ -38,8 +38,9 @@ class SentToRow extends StatelessWidget {
                         child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8.0),
                       child: AppFormTextField(
-                          controller:
-                              context.read<BillAddCubit>().recieverController,
+                          controller: context
+                              .read<BillAddCubit>()
+                              .recieverTextController,
                           hintStyle:
                               TextStyles.titleLargeDark(context).copyWith(
                             color: ColorManager.mediumGrey,
@@ -88,7 +89,7 @@ class SentToRow extends StatelessWidget {
                       child: AppFormTextField(
                           controller: context
                               .read<BillAddCubit>()
-                              .recieverPhoneController,
+                              .recieverPhoneTextController,
                           hintStyle:
                               TextStyles.titleLargeDark(context).copyWith(
                             color: ColorManager.mediumGrey,

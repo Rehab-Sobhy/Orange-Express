@@ -89,6 +89,7 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
     // return billpaysResponse ?? BillPaysResponse();
   }
 
+  // TODO : exportBillNets
   void exportBillNets(BuildContext context,
       {required BillPaysResponse response}) async {
     emit(const BillPaysStates.loading());
@@ -105,6 +106,9 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
           margin: pw.EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           pageFormat: PdfPageFormat.a4,
           build: (pw.Context context) {
+            int traderOrderTotal = _getTraderInvTotal(response);
+            int traderDeliveryTotal = _getTraderDeliveryTotal(response);
+            int traderTotal = _getTraderFinalTotal(response);
             return pw.Directionality(
                 textDirection: pw.TextDirection.rtl,
                 child: pw.Column(
@@ -158,7 +162,7 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                       pw.SizedBox(height: 2),
                       pw.Center(
                           child: pw.Text(
-                              'كشف حساب السادة / ${response.data![0].vendor_name} عن الفترة من ${billsCubit.fromDate.toString().substring(0, 10)}  الى  ${billsCubit.toDate.toString().substring(0, 10)}',
+                              'كشف حساب السيد / ${response.data![0].vendor_name} عن الفترة من ${billsCubit.fromDate.toString().substring(0, 10)}  الى  ${billsCubit.toDate.toString().substring(0, 10)}',
                               style: pw.TextStyle(
                                   font: font,
                                   fontSize: 16,
@@ -272,163 +276,154 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                           fontSize: 12,
                                           fontWeight: pw.FontWeight.bold)))
                             ]),
-                            ...List.generate(
-                                response.data!.length,
-                                (index) => pw.TableRow(children: <pw.Widget>[
-                                      pw.Padding(
-                                        padding: pw.EdgeInsets.symmetric(
-                                            horizontal: 1, vertical: 1),
-                                        child: pw.Text(
-                                            response.data![index].notes ?? '',
-                                            textAlign: pw.TextAlign.center,
-                                            style: pw.TextStyle(
-                                                font: font,
-                                                fontSize: 10,
-                                                fontWeight:
-                                                    pw.FontWeight.normal)),
-                                      ),
-                                      pw.Padding(
-                                        padding: pw.EdgeInsets.symmetric(
-                                            horizontal: 4, vertical: 4),
-                                        child: pw.Text(
-                                            response.data![index].order_fees ==
-                                                    null
-                                                ? '0'
-                                                : response
-                                                    .data![index].order_fees
-                                                    .toString(),
-                                            textAlign: pw.TextAlign.center,
-                                            style: pw.TextStyle(
-                                                font: font,
-                                                fontSize: 10,
-                                                fontWeight:
-                                                    pw.FontWeight.normal)),
-                                      ),
-                                      pw.Padding(
-                                        padding: pw.EdgeInsets.symmetric(
-                                            horizontal: 4, vertical: 4),
-                                        child: pw.Text(
-                                            response.data![index]
-                                                        .delivery_fees ==
-                                                    null
-                                                ? '0'
-                                                : response
-                                                    .data![index].delivery_fees
-                                                    .toString(),
-                                            textAlign: pw.TextAlign.center,
-                                            style: pw.TextStyle(
-                                                font: font,
-                                                fontSize: 10,
-                                                fontWeight:
-                                                    pw.FontWeight.normal)),
-                                      ),
-                                      pw.Padding(
-                                        padding: pw.EdgeInsets.symmetric(
-                                            horizontal: 4, vertical: 4),
-                                        child: pw.Text(
-                                            response.data![index].total == null
-                                                ? '0'
-                                                : response.data![index].total
-                                                    .toString(),
-                                            textAlign: pw.TextAlign.center,
-                                            style: pw.TextStyle(
-                                                font: font,
-                                                fontSize: 10,
-                                                fontWeight:
-                                                    pw.FontWeight.normal)),
-                                      ),
-                                      pw.Padding(
-                                          padding: pw.EdgeInsets.symmetric(
-                                              horizontal: 4, vertical: 4),
-                                          child: pw.Column(
-                                              mainAxisAlignment: pw
-                                                  .MainAxisAlignment
-                                                  .spaceBetween,
-                                              crossAxisAlignment:
-                                                  pw.CrossAxisAlignment.start,
-                                              children: [
-                                                pw.Text(
-                                                    response.data![index]
-                                                            .receiver ??
-                                                        '',
-                                                    style: pw.TextStyle(
-                                                        font: font,
-                                                        fontSize: 10,
-                                                        fontWeight: pw
-                                                            .FontWeight.normal),
-                                                    overflow:
-                                                        pw.TextOverflow.clip,
-                                                    maxLines: 1),
-                                                pw.Text(
-                                                    response.data![index]
-                                                            .receiver_phone ??
-                                                        '',
-                                                    style: pw.TextStyle(
-                                                        font: font,
-                                                        fontSize: 10,
-                                                        fontWeight: pw
-                                                            .FontWeight
-                                                            .normal)),
-                                              ])),
-                                      pw.Padding(
-                                          padding: pw.EdgeInsets.symmetric(
-                                              horizontal: 4, vertical: 4),
-                                          child: pw.Column(
-                                              mainAxisAlignment: pw
-                                                  .MainAxisAlignment
-                                                  .spaceBetween,
-                                              crossAxisAlignment:
-                                                  pw.CrossAxisAlignment.start,
-                                              children: [
-                                                pw.Text(
-                                                    response.data![index]
-                                                            .emira ??
-                                                        '',
-                                                    style: pw.TextStyle(
-                                                        font: font,
-                                                        fontSize: 10,
-                                                        fontWeight: pw
-                                                            .FontWeight
-                                                            .normal)),
-                                                pw.Text(
-                                                    response.data![index]
-                                                            .area ??
-                                                        '',
-                                                    style: pw.TextStyle(
-                                                        font: font,
-                                                        fontSize: 10,
-                                                        fontWeight: pw
-                                                            .FontWeight.normal),
-                                                    overflow:
-                                                        pw.TextOverflow.clip,
-                                                    maxLines: 1),
-                                              ])),
-                                      pw.Padding(
+                            ...List.generate(response.data!.length, (index) {
+                              int rowOrderFees =
+                                  _traderRowTotalFees(response, index);
+                              int rowDeliveryFees =
+                                  response.data![index].delivery_fees!;
+                              int rowTotal =
+                                  (response.data![index].pay_type! < 2)
+                                      ? rowOrderFees - rowDeliveryFees
+                                      : 0;
+
+                              return pw.TableRow(
+                                  decoration: pw.BoxDecoration(
+                                    color: response.data![index].pay_type! == 2
+                                        ? PdfColor.fromInt(0xFFD3D3D3)
+                                        : PdfColor.fromInt(0xFFFFFFFF),
+                                  ),
+                                  children: <pw.Widget>[
+                                    pw.Padding(
+                                      padding: pw.EdgeInsets.symmetric(
+                                          horizontal: 1, vertical: 1),
+                                      child: pw.Text(
+                                          response.data![index].notes ?? '',
+                                          textAlign: pw.TextAlign.center,
+                                          style: pw.TextStyle(
+                                              font: font,
+                                              fontSize: 10,
+                                              fontWeight:
+                                                  pw.FontWeight.normal)),
+                                    ),
+                                    pw.Padding(
+                                      padding: pw.EdgeInsets.symmetric(
+                                          horizontal: 4, vertical: 4),
+                                      child: pw.Text(rowTotal.toString(),
+                                          textAlign: pw.TextAlign.center,
+                                          style: pw.TextStyle(
+                                              font: font,
+                                              fontSize: 10,
+                                              fontWeight:
+                                                  pw.FontWeight.normal)),
+                                    ),
+                                    pw.Padding(
+                                      padding: pw.EdgeInsets.symmetric(
+                                          horizontal: 4, vertical: 4),
+                                      child: pw.Text(rowDeliveryFees.toString(),
+                                          textAlign: pw.TextAlign.center,
+                                          style: pw.TextStyle(
+                                              font: font,
+                                              fontSize: 10,
+                                              fontWeight:
+                                                  pw.FontWeight.normal)),
+                                    ),
+                                    pw.Padding(
+                                      padding: pw.EdgeInsets.symmetric(
+                                          horizontal: 4, vertical: 4),
+                                      child: pw.Text(rowOrderFees.toString(),
+                                          textAlign: pw.TextAlign.center,
+                                          style: pw.TextStyle(
+                                              font: font,
+                                              fontSize: 10,
+                                              fontWeight:
+                                                  pw.FontWeight.normal)),
+                                    ),
+                                    pw.Padding(
                                         padding: pw.EdgeInsets.symmetric(
                                             horizontal: 4, vertical: 4),
-                                        child: pw.Text(
-                                            response.data![index]
-                                                    .cobon_number ??
-                                                '',
-                                            textAlign: pw.TextAlign.center,
-                                            style: pw.TextStyle(
-                                                font: font,
-                                                fontSize: 10,
-                                                fontWeight:
-                                                    pw.FontWeight.normal)),
-                                      ),
-                                      pw.Padding(
+                                        child: pw.Column(
+                                            mainAxisAlignment: pw
+                                                .MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment:
+                                                pw.CrossAxisAlignment.start,
+                                            children: [
+                                              pw.Text(
+                                                  response.data![index]
+                                                          .receiver ??
+                                                      '',
+                                                  style: pw.TextStyle(
+                                                      font: font,
+                                                      fontSize: 10,
+                                                      fontWeight:
+                                                          pw.FontWeight.normal),
+                                                  overflow:
+                                                      pw.TextOverflow.clip,
+                                                  maxLines: 1),
+                                              pw.Text(
+                                                  response.data![index]
+                                                          .receiver_phone ??
+                                                      '',
+                                                  style: pw.TextStyle(
+                                                      font: font,
+                                                      fontSize: 10,
+                                                      fontWeight: pw
+                                                          .FontWeight.normal)),
+                                            ])),
+                                    pw.Padding(
                                         padding: pw.EdgeInsets.symmetric(
                                             horizontal: 4, vertical: 4),
-                                        child: pw.Text((index + 1).toString(),
-                                            textAlign: pw.TextAlign.center,
-                                            style: pw.TextStyle(
-                                                font: font,
-                                                fontSize: 10,
-                                                fontWeight:
-                                                    pw.FontWeight.normal)),
-                                      )
-                                    ])),
+                                        child: pw.Column(
+                                            mainAxisAlignment: pw
+                                                .MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment:
+                                                pw.CrossAxisAlignment.start,
+                                            children: [
+                                              pw.Text(
+                                                  response.data![index].emira ??
+                                                      '',
+                                                  style: pw.TextStyle(
+                                                      font: font,
+                                                      fontSize: 10,
+                                                      fontWeight: pw
+                                                          .FontWeight.normal)),
+                                              pw.Text(
+                                                  response.data![index].area ??
+                                                      '',
+                                                  style: pw.TextStyle(
+                                                      font: font,
+                                                      fontSize: 10,
+                                                      fontWeight:
+                                                          pw.FontWeight.normal),
+                                                  overflow:
+                                                      pw.TextOverflow.clip,
+                                                  maxLines: 1),
+                                            ])),
+                                    pw.Padding(
+                                      padding: pw.EdgeInsets.symmetric(
+                                          horizontal: 4, vertical: 4),
+                                      child: pw.Text(
+                                          response.data![index].cobon_number ??
+                                              '',
+                                          textAlign: pw.TextAlign.center,
+                                          style: pw.TextStyle(
+                                              font: font,
+                                              fontSize: 10,
+                                              fontWeight:
+                                                  pw.FontWeight.normal)),
+                                    ),
+                                    pw.Padding(
+                                      padding: pw.EdgeInsets.symmetric(
+                                          horizontal: 4, vertical: 4),
+                                      child: pw.Text((index + 1).toString(),
+                                          textAlign: pw.TextAlign.center,
+                                          style: pw.TextStyle(
+                                              font: font,
+                                              fontSize: 10,
+                                              fontWeight:
+                                                  pw.FontWeight.normal)),
+                                    )
+                                  ]);
+                            }),
                             pw.TableRow(children: [
                               pw.Padding(
                                 padding: pw.EdgeInsets.symmetric(
@@ -443,8 +438,7 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                               pw.Padding(
                                 padding: pw.EdgeInsets.symmetric(
                                     horizontal: 4, vertical: 4),
-                                child: pw.Text(
-                                    _getRestTotal(response).toString(),
+                                child: pw.Text(traderTotal.toString(),
                                     textAlign: pw.TextAlign.center,
                                     style: pw.TextStyle(
                                         font: font,
@@ -454,8 +448,7 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                               pw.Padding(
                                 padding: pw.EdgeInsets.symmetric(
                                     horizontal: 4, vertical: 4),
-                                child: pw.Text(
-                                    _getDeliveryTotal(response).toString(),
+                                child: pw.Text(traderDeliveryTotal.toString(),
                                     textAlign: pw.TextAlign.center,
                                     style: pw.TextStyle(
                                         font: font,
@@ -465,8 +458,7 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                               pw.Padding(
                                 padding: pw.EdgeInsets.symmetric(
                                     horizontal: 4, vertical: 4),
-                                child: pw.Text(
-                                    _getInvTotal(response).toString(),
+                                child: pw.Text(traderOrderTotal.toString(),
                                     textAlign: pw.TextAlign.center,
                                     style: pw.TextStyle(
                                         font: font,
@@ -507,6 +499,7 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
     }
   }
 
+  // TODO : exportDriverBills
   void exportDriverBills(BuildContext context,
       {required BillPaysResponse response}) async {
     emit(const BillPaysStates.loading());
@@ -697,140 +690,120 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                           fontSize: 12,
                                           fontWeight: pw.FontWeight.bold)))
                             ]),
-                            ...List.generate(
-                                response.data!.length,
-                                (index) => pw.TableRow(children: <pw.Widget>[
-                                      pw.Padding(
-                                        padding: pw.EdgeInsets.symmetric(
-                                            horizontal: 1, vertical: 1),
-                                        child: pw.Text(
-                                            response.data![index].notes ?? '',
-                                            textAlign: pw.TextAlign.center,
-                                            style: pw.TextStyle(
-                                                font: font,
-                                                fontSize: 10,
-                                                fontWeight:
-                                                    pw.FontWeight.normal)),
-                                      ),
-                                      pw.Padding(
-                                        padding: pw.EdgeInsets.symmetric(
-                                            horizontal: 4, vertical: 4),
-                                        child: pw.Text(
-                                            response.data![index].total == null
-                                                ? '0'
-                                                : response.data![index].total
-                                                    .toString(),
-                                            textAlign: pw.TextAlign.center,
-                                            style: pw.TextStyle(
-                                                font: font,
-                                                fontSize: 10,
-                                                fontWeight:
-                                                    pw.FontWeight.normal)),
-                                      ),
-                                      pw.Padding(
-                                          padding: pw.EdgeInsets.symmetric(
-                                              horizontal: 4, vertical: 4),
-                                          child: pw.Column(
-                                              mainAxisAlignment: pw
-                                                  .MainAxisAlignment
-                                                  .spaceBetween,
-                                              crossAxisAlignment:
-                                                  pw.CrossAxisAlignment.start,
-                                              children: [
-                                                pw.Text(
-                                                    response.data![index]
-                                                            .receiver ??
-                                                        '',
-                                                    style: pw.TextStyle(
-                                                        font: font,
-                                                        fontSize: 10,
-                                                        fontWeight: pw
-                                                            .FontWeight.normal),
-                                                    overflow:
-                                                        pw.TextOverflow.clip,
-                                                    maxLines: 1),
-                                                pw.Text(
-                                                    response.data![index]
-                                                            .receiver_phone ??
-                                                        '',
-                                                    style: pw.TextStyle(
-                                                        font: font,
-                                                        fontSize: 10,
-                                                        fontWeight: pw
-                                                            .FontWeight
-                                                            .normal)),
-                                              ])),
-                                      pw.Padding(
-                                          padding: pw.EdgeInsets.symmetric(
-                                              horizontal: 4, vertical: 4),
-                                          child: pw.Column(
-                                              mainAxisAlignment: pw
-                                                  .MainAxisAlignment
-                                                  .spaceBetween,
-                                              crossAxisAlignment:
-                                                  pw.CrossAxisAlignment.start,
-                                              children: [
-                                                pw.Text(
-                                                    response.data![index]
-                                                            .emira ??
-                                                        '',
-                                                    style: pw.TextStyle(
-                                                        font: font,
-                                                        fontSize: 10,
-                                                        fontWeight: pw
-                                                            .FontWeight
-                                                            .normal)),
-                                                pw.Text(
-                                                    response.data![index]
-                                                            .area ??
-                                                        '',
-                                                    style: pw.TextStyle(
-                                                        font: font,
-                                                        fontSize: 10,
-                                                        fontWeight: pw
-                                                            .FontWeight.normal),
-                                                    overflow:
-                                                        pw.TextOverflow.clip,
-                                                    maxLines: 1),
-                                              ])),
-                                      pw.Padding(
-                                        padding: pw.EdgeInsets.symmetric(
-                                            horizontal: 4, vertical: 4),
-                                        child: pw.Text(
-                                            response.data![index].vendor_name ??
-                                                '',
-                                            style: pw.TextStyle(
-                                                font: font,
-                                                fontSize: 10,
-                                                fontWeight:
-                                                    pw.FontWeight.normal)),
-                                      ),
-                                      pw.Padding(
-                                        padding: pw.EdgeInsets.symmetric(
-                                            horizontal: 4, vertical: 4),
-                                        child: pw.Text(
-                                            response.data![index]
-                                                    .cobon_number ??
-                                                '',
-                                            textAlign: pw.TextAlign.center,
-                                            style: pw.TextStyle(
-                                                font: font,
-                                                fontSize: 10,
-                                                fontWeight:
-                                                    pw.FontWeight.normal)),
-                                      ),
-                                      pw.Padding(
-                                        padding: pw.EdgeInsets.symmetric(
-                                            horizontal: 4, vertical: 4),
-                                        child: pw.Text((index + 1).toString(),
-                                            textAlign: pw.TextAlign.center,
-                                            style: pw.TextStyle(
-                                                font: font,
-                                                fontSize: 10,
-                                                fontWeight:
-                                                    pw.FontWeight.normal)),
-                                      )
-                                    ])),
+                            ...List.generate(response.data!.length, (index) {
+                              int rowTotal =
+                                  _countDeliveryRowTotal(response, index);
+
+                              return pw.TableRow(children: <pw.Widget>[
+                                pw.Padding(
+                                  padding: pw.EdgeInsets.symmetric(
+                                      horizontal: 1, vertical: 1),
+                                  child: pw.Text(
+                                      response.data![index].notes ?? '',
+                                      textAlign: pw.TextAlign.center,
+                                      style: pw.TextStyle(
+                                          font: font,
+                                          fontSize: 10,
+                                          fontWeight: pw.FontWeight.normal)),
+                                ),
+                                pw.Padding(
+                                  padding: pw.EdgeInsets.symmetric(
+                                      horizontal: 4, vertical: 4),
+                                  child: pw.Text(rowTotal.toString(),
+                                      textAlign: pw.TextAlign.center,
+                                      style: pw.TextStyle(
+                                          font: font,
+                                          fontSize: 10,
+                                          fontWeight: pw.FontWeight.normal)),
+                                ),
+                                pw.Padding(
+                                    padding: pw.EdgeInsets.symmetric(
+                                        horizontal: 4, vertical: 4),
+                                    child: pw.Column(
+                                        mainAxisAlignment:
+                                            pw.MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                            pw.CrossAxisAlignment.start,
+                                        children: [
+                                          pw.Text(
+                                              response.data![index].receiver ??
+                                                  '',
+                                              style: pw.TextStyle(
+                                                  font: font,
+                                                  fontSize: 10,
+                                                  fontWeight:
+                                                      pw.FontWeight.normal),
+                                              overflow: pw.TextOverflow.clip,
+                                              maxLines: 1),
+                                          pw.Text(
+                                              response.data![index]
+                                                      .receiver_phone ??
+                                                  '',
+                                              style: pw.TextStyle(
+                                                  font: font,
+                                                  fontSize: 10,
+                                                  fontWeight:
+                                                      pw.FontWeight.normal)),
+                                        ])),
+                                pw.Padding(
+                                    padding: pw.EdgeInsets.symmetric(
+                                        horizontal: 4, vertical: 4),
+                                    child: pw.Column(
+                                        mainAxisAlignment:
+                                            pw.MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                            pw.CrossAxisAlignment.start,
+                                        children: [
+                                          pw.Text(
+                                              response.data![index].emira ?? '',
+                                              style: pw.TextStyle(
+                                                  font: font,
+                                                  fontSize: 10,
+                                                  fontWeight:
+                                                      pw.FontWeight.normal)),
+                                          pw.Text(
+                                              response.data![index].area ?? '',
+                                              style: pw.TextStyle(
+                                                  font: font,
+                                                  fontSize: 10,
+                                                  fontWeight:
+                                                      pw.FontWeight.normal),
+                                              overflow: pw.TextOverflow.clip,
+                                              maxLines: 1),
+                                        ])),
+                                pw.Padding(
+                                  padding: pw.EdgeInsets.symmetric(
+                                      horizontal: 4, vertical: 4),
+                                  child: pw.Text(
+                                      response.data![index].vendor_name ?? '',
+                                      style: pw.TextStyle(
+                                          font: font,
+                                          fontSize: 10,
+                                          fontWeight: pw.FontWeight.normal)),
+                                ),
+                                pw.Padding(
+                                  padding: pw.EdgeInsets.symmetric(
+                                      horizontal: 4, vertical: 4),
+                                  child: pw.Text(
+                                      response.data![index].cobon_number ?? '',
+                                      textAlign: pw.TextAlign.center,
+                                      style: pw.TextStyle(
+                                          font: font,
+                                          fontSize: 10,
+                                          fontWeight: pw.FontWeight.normal)),
+                                ),
+                                pw.Padding(
+                                  padding: pw.EdgeInsets.symmetric(
+                                      horizontal: 4, vertical: 4),
+                                  child: pw.Text((index + 1).toString(),
+                                      textAlign: pw.TextAlign.center,
+                                      style: pw.TextStyle(
+                                          font: font,
+                                          fontSize: 10,
+                                          fontWeight: pw.FontWeight.normal)),
+                                )
+                              ]);
+                            }),
                           ]),
                       pw.Table(
                           columnWidths: const <int, pw.TableColumnWidth>{
@@ -879,7 +852,8 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                 padding: pw.EdgeInsets.symmetric(
                                     horizontal: 4, vertical: 4),
                                 child: pw.Text(
-                                    _getInvTotal(response).toString(),
+                                    (_countFinalDeliveryTotal(response))
+                                        .toString(),
                                     style: pw.TextStyle(
                                         font: font,
                                         fontSize: 10,
@@ -932,6 +906,9 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
   void clearFilters(BuildContext context) {
     try {
       var cubit = context.read<BillAddCubit>();
+      var cubitPay = context.read<BillPaysCubit>();
+      cubitPay.searchController.text = '';
+      cubitPay.getBillPays(context, 0);
       MainClass.perPage = 10;
       cubit.driverId = 0;
       cubit.vendorId = 0;
@@ -946,7 +923,8 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
       toDate = DateTime.parse(currentToDateController.text);
       currentVendorId = 0;
       currentDriverId = 0;
-      cubit.vendorController.text = '';
+      cubit.currPayType = 0;
+      cubit.vendorTextController.text = '';
 
       emit(BillPaysStates.success(isNotToday));
       emit(BillPaysStates.success(isTrader));
@@ -974,7 +952,7 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
       case 'cancelled':
         return 'ملغاه';
       default:
-        return 'مرفوضة';
+        return 'مؤجلة';
     }
   }
 
@@ -1004,6 +982,51 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
     }
   }
 
+  int _countDeliveryRowTotal(BillPaysResponse response, int index) {
+    switch (response.data![index].pay_type!) {
+      case 0:
+        return (response.data![index].order_fees!) +
+            (response.data![index].delivery_fees!);
+      case 1:
+        return 0;
+      case 2:
+        return response.data![index].delivery_fees!;
+    }
+    return 0;
+  }
+
+  int _countFinalDeliveryTotal(BillPaysResponse response) {
+    int total = 0;
+    for (int i = 0; i < response.data!.length; i++) {
+      total += _countDeliveryRowTotal(response, i);
+    }
+    return total;
+  }
+
+  int _traderRowTotalFees(BillPaysResponse response, int index) {
+    switch (response.data![index].pay_type!) {
+      case 0:
+        return response.data![index].total!;
+      case 1:
+        return 0;
+      case 2:
+        return 0;
+    }
+    return 0;
+  }
+
+  // int _traderRowDeliveryFees(BillPaysResponse response, int index) {
+  //   switch (response.data![index].pay_type!) {
+  //     case 0:
+  //       return response.data![index].delivery_fees!;
+  //     case 1:
+  //       return response.data![index].delivery_fees!;
+  //     case 2:
+  //       return 0;
+  //   }
+  //   return 0;
+  // }
+
   // void saveFile(Document document) async {
   //   final Directory dir = await getApplicationDocumentsDirectory();
   //   final File file = File('${dir.path}/billNets.pdf');
@@ -1011,31 +1034,37 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
   //   await file.writeAsBytes(await document.save());
   //   debugPrint('Saved exported PDF at: ${file.path}');
   // }
-}
 
-_getInvTotal(BillPaysResponse response) {
-  double total = 0;
-  for (int i = 0; i < response.data!.length; i++) {
-    total += response.data![i].total ?? 0;
+  _getTraderInvTotal(BillPaysResponse response) {
+    int total = 0;
+    for (int i = 0; i < response.data!.length; i++) {
+      total += _traderRowTotalFees(response, i);
+    }
+    return total;
   }
-  return total;
-}
 
-_getDeliveryTotal(BillPaysResponse response) {
-  double total = 0;
-  for (int i = 0; i < response.data!.length; i++) {
-    total += response.data![i].delivery_fees ?? 0;
+  _getTraderDeliveryTotal(BillPaysResponse response) {
+    int total = 0;
+    for (int i = 0; i < response.data!.length; i++) {
+      total += response.data![i].delivery_fees!;
+    }
+    return total;
   }
-  return total;
-}
 
-_getRestTotal(BillPaysResponse response) {
-  double total = 0;
-  for (int i = 0; i < response.data!.length; i++) {
-    total += response.data![i].order_fees ?? 0;
+  Future<pw.Font> getFont() async => pw.Font.ttf(
+      await rootBundle.load('assets/fonts/DINNextLTArabic-Regular.ttf'));
+
+  int _getTraderFinalTotal(BillPaysResponse response) {
+    int total = 0;
+    for (int i = 0; i < response.data!.length; i++) {
+      int rowOrderFees = _traderRowTotalFees(response, i);
+      int rowDeliveryFees = response.data![i].delivery_fees!;
+      int rowTotal = (response.data![i].pay_type! < 2)
+          ? rowOrderFees - rowDeliveryFees
+          : 0;
+
+      total += rowTotal;
+    }
+    return total;
   }
-  return total;
 }
-
-Future<pw.Font> getFont() async => pw.Font.ttf(
-    await rootBundle.load('assets/fonts/DINNextLTArabic-Regular.ttf'));

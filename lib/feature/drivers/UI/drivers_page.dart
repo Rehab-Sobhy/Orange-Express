@@ -39,18 +39,20 @@ class _DriversPageState extends State<DriversPage> {
               try {
                 return state is DriversStatesLoading
                     ? const Center(child: CircularProgressIndicator())
-                    : Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          DriversTableWidget(
-                            driversResponse:
-                                context.read<DriversCubit>().driversResponse,
-                          ),
-                          DriverFooterWidget(
-                            driversResponse:
-                                context.read<DriversCubit>().driversResponse,
-                          )
-                        ],
+                    : SingleChildScrollView(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            DriversTableWidget(
+                              driversResponse:
+                                  context.read<DriversCubit>().driversResponse,
+                            ),
+                            DriverFooterWidget(
+                              driversResponse:
+                                  context.read<DriversCubit>().driversResponse,
+                            )
+                          ],
+                        ),
                       );
               } catch (e) {
                 return Center(

@@ -42,15 +42,19 @@ class _TradersPageState extends State<TradersPage> {
                       ? const Center(child: CircularProgressIndicator())
                       : Expanded(
                           child: cubit.tradersResponse!.data!.data != null
-                              ? Column(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    TradersTableWidget(
-                                        tradersResponse: cubit.tradersResponse),
-                                    TraderFooterWidget(
-                                        tradersResponse: cubit.tradersResponse)
-                                  ],
+                              ? SingleChildScrollView(
+                                  child: Column(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      TradersTableWidget(
+                                          tradersResponse:
+                                              cubit.tradersResponse),
+                                      TraderFooterWidget(
+                                          tradersResponse:
+                                              cubit.tradersResponse)
+                                    ],
+                                  ),
                                 )
                               : const Center(child: Text('لا يوجد بيانات')));
                 } catch (e) {

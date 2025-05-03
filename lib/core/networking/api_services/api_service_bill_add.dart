@@ -1,5 +1,6 @@
 import 'package:Orange_Express/core/networking/api_constants.dart';
 import 'package:Orange_Express/feature/bill_add/data/models/bill_add_data.dart';
+import 'package:Orange_Express/feature/bill_add/logic/cubit/bill_add_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -33,24 +34,39 @@ class ApiServiceBillAdd {
           method: 'POST',
           headers: headers,
           extra: extra,
-          sendTimeout: const Duration(seconds: 30),
-          receiveTimeout: const Duration(seconds: 30),
-        )
-            .compose(
-              _dio.options,
-              ApiConstants.apiAddBillPay,
-              queryParameters: data.toJson(),
-            )
-            .copyWith(
-                baseUrl: _combineBaseUrls(
-              _dio.options.baseUrl,
-              baseUrl,
-            )))
-        .then((result) => BillAddResponse.fromJson(result.data!).status!);
+          sendTimeout: const Duration(seconds: 60),
+          receiveTimeout: const Duration(seconds: 60),
+        ).compose(
+          _dio.options,
+          ApiConstants.apiAddBillPay,
+          queryParameters: {
+            "vendor_id": data.vendor_id,
+            "pay_type": data.pay_type,
+            "vendor_name": data.vendor_name,
+            "cobon_number": data.cobon_number,
+            "receiver": data.receiver,
+            "receiver_phone": data.receiver_phone,
+            "emira": data.emira,
+            "area": data.area,
+            "order_fees": data.order_fees,
+            "delivery_fees": data.delivery_fees,
+            "total": data.total,
+            "notes": data.notes,
+            "date": data.date,
+            "driver_id": data.driver_id,
+            "driver_name": data.driver_name,
+            "status": data.status,
+          },
+        ).copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )))
+        .then((result) => result.statusCode == 200 || result.statusCode == 201);
   }
 
-  updateBill(BuildContext context,
-      {required int id, required BillAddData data}) async {
+  updateBill(BuildContext context) async {
+    var cubit = context.read<BillAddCubit>();
     final extra = <String, dynamic>{};
     final headers = <String, dynamic>{
       'Content-Type': 'application/json',
@@ -62,20 +78,35 @@ class ApiServiceBillAdd {
           method: 'PUT',
           headers: headers,
           extra: extra,
-          sendTimeout: const Duration(seconds: 30),
-          receiveTimeout: const Duration(seconds: 30),
-        )
-            .compose(
-              _dio.options,
-              '${ApiConstants.apiAddBillPay}/$id',
-              queryParameters: data.toJson(),
-            )
-            .copyWith(
-                baseUrl: _combineBaseUrls(
-              _dio.options.baseUrl,
-              baseUrl,
-            )))
-        .then((result) => BillAddResponse.fromJson(result.data!));
+          sendTimeout: const Duration(seconds: 60),
+          receiveTimeout: const Duration(seconds: 60),
+        ).compose(
+          _dio.options,
+          '${ApiConstants.apiAddBillPay}/${MainClass.currBillId}',
+          queryParameters: {
+            "vendor_id": cubit.vendorId,
+            "pay_type": cubit.currPayType,
+            "vendor_name": cubit.vendorTextController.text,
+            "cobon_number": cubit.cobonNumberTextController.text,
+            "receiver": cubit.recieverTextController.text,
+            "receiver_phone": cubit.recieverPhoneTextController.text,
+            "emira": cubit.emaraTextController.text,
+            "area": cubit.areaTextController.text,
+            "order_fees": cubit.orderFeeTextController.text,
+            "delivery_fees": cubit.deliveryTextController.text,
+            "total": cubit.totalTextController.text,
+            "notes": cubit.notesTextController.text,
+            "date": cubit.billDateTextController.text,
+            "driver_id": cubit.driverId,
+            "driver_name": cubit.driverNameTextController.text,
+            "status": MainClass.currBillState,
+          },
+        ).copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )))
+        .then((result) => result.statusCode == 200 || result.statusCode == 201);
   }
 
   deleteBillPay(BuildContext context, {required int id}) {
@@ -90,8 +121,8 @@ class ApiServiceBillAdd {
           method: 'DELETE',
           headers: headers,
           extra: extra,
-          sendTimeout: const Duration(seconds: 30),
-          receiveTimeout: const Duration(seconds: 30),
+          sendTimeout: const Duration(seconds: 60),
+          receiveTimeout: const Duration(seconds: 60),
         )
             .compose(
               _dio.options,
@@ -153,8 +184,8 @@ class ApiServiceBillAdd {
           method: 'POST',
           headers: headers,
           extra: extra,
-          sendTimeout: const Duration(seconds: 30),
-          receiveTimeout: const Duration(seconds: 30),
+          sendTimeout: const Duration(seconds: 60),
+          receiveTimeout: const Duration(seconds: 60),
         )
             .compose(
               _dio.options,
@@ -181,8 +212,8 @@ class ApiServiceBillAdd {
           method: 'DELETE',
           headers: headers,
           extra: extra,
-          sendTimeout: const Duration(seconds: 30),
-          receiveTimeout: const Duration(seconds: 30),
+          sendTimeout: const Duration(seconds: 60),
+          receiveTimeout: const Duration(seconds: 60),
         )
             .compose(
               _dio.options,

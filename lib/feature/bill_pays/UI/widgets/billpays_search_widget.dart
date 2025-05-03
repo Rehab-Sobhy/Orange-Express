@@ -204,7 +204,23 @@ class BillPayssearchWidget extends StatelessWidget {
                               ],
                             ),
                           ),
-                        )
+                        ),
+                        Expanded(
+                          flex: 1,
+                          child: AppFormTextField(
+                              hintText: 'إبحث برقم الكوبون',
+                              hintStyle:
+                                  TextStyles.titleLargeDark(context).copyWith(
+                                color: ColorManager.subTitleColor,
+                              ),
+                              inputStyle: TextStyles.titleLargeDark(context)
+                                  .copyWith(color: ColorManager.mainBlack),
+                              validator: (value) {},
+                              onChanged: (value) {
+                                cubit.searchController.text = value!;
+                                cubit.getBillPays(context, 0);
+                              }),
+                        ),
                       ]))),
               SizedBox(
                 width: 80.w,

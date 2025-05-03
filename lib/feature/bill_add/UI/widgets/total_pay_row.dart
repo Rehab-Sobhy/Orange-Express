@@ -35,7 +35,10 @@ class TotalPayRow extends StatelessWidget {
                             fontWeight: FontWeight.w400),
                       ),
                       TextSpan(
-                        text: context.read<BillAddCubit>().totalController.text,
+                        text: context
+                            .read<BillAddCubit>()
+                            .totalTextController
+                            .text,
                         style: TextStyles.titleLargeDark(context).copyWith(
                             color: ColorManager.darkOrange,
                             fontWeight: FontWeight.w700),

@@ -6,9 +6,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../logic/cubit/bill_add_cubit.dart';
+import '../../logic/state/bill_add_states.dart';
 
 class PaymentRow extends StatelessWidget {
-  const PaymentRow({
+  PaymentRow({
     super.key,
   });
 
@@ -19,56 +20,62 @@ class PaymentRow extends StatelessWidget {
       child: IntrinsicHeight(
         child: Row(
           children: [
-            Expanded(
-              flex: 2,
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8.0, vertical: 2),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'رسوم الطلبية',
-                      style: TextStyles.titleLargeDark(context).copyWith(
-                          color: ColorManager.subTitleColor,
-                          fontWeight: FontWeight.w500),
-                    ),
-                    Expanded(
-                        child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8.0),
-                      child: AppFormTextField(
-                          controller:
-                              context.read<BillAddCubit>().orderFeeController,
-                          hintStyle:
-                              TextStyles.titleLargeDark(context).copyWith(
-                            color: ColorManager.mediumGrey,
-                          ),
-                          inputStyle:
-                              TextStyles.titleLargeDark(context).copyWith(
-                            color: ColorManager.mediumGrey,
-                          ),
-                          contentPadding: EdgeInsets.symmetric(
-                              horizontal: 5.w, vertical: 16.h),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8.r),
-                            borderSide: BorderSide(
-                                color: ColorManager.lightGrey, width: 2.0),
-                          ),
-                          hintText: 'أدخل رسوم الطلبية',
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              return 'ادخل رسوم الطلبية';
-                            }
-                          },
-                          onChanged: (value) {
-                            context.read<BillAddCubit>().countCost();
-                          }),
-                    ))
-                  ],
+            BlocBuilder<BillAddCubit, BillAddStates>(builder: (context, state) {
+              return Expanded(
+                flex: 2,
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8.0, vertical: 2),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'رسوم الطلبية',
+                        style: TextStyles.titleLargeDark(context).copyWith(
+                            color: ColorManager.subTitleColor,
+                            fontWeight: FontWeight.w500),
+                      ),
+                      Expanded(
+                          child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8.0),
+                        child: AppFormTextField(
+                            enabled:
+                                context.read<BillAddCubit>().currPayType == 0,
+                            controller: context
+                                .read<BillAddCubit>()
+                                .orderFeeTextController,
+                            hintStyle:
+                                TextStyles.titleLargeDark(context).copyWith(
+                              color: ColorManager.mediumGrey,
+                            ),
+                            inputStyle:
+                                TextStyles.titleLargeDark(context).copyWith(
+                              color: ColorManager.mediumGrey,
+                            ),
+                            contentPadding: EdgeInsets.symmetric(
+                                horizontal: 5.w, vertical: 16.h),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8.r),
+                              borderSide: BorderSide(
+                                  color: ColorManager.lightGrey, width: 2.0),
+                            ),
+                            hintText: 'أدخل رسوم الطلبية',
+                            keyboardType: TextInputType.number,
+                            validator: (value) {
+                              if (value!.isEmpty) {
+                                return 'ادخل رسوم الطلبية';
+                              }
+                            },
+                            onChanged: (value) {
+                              context.read<BillAddCubit>().countCost();
+                            }),
+                      ))
+                    ],
+                  ),
                 ),
-              ),
-            ),
+              );
+            }),
             Expanded(
               flex: 2,
               child: Padding(
@@ -88,8 +95,9 @@ class PaymentRow extends StatelessWidget {
                         child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8.0),
                       child: AppFormTextField(
-                          controller:
-                              context.read<BillAddCubit>().deliveryController,
+                          controller: context
+                              .read<BillAddCubit>()
+                              .deliveryTextController,
                           hintStyle:
                               TextStyles.titleLargeDark(context).copyWith(
                             color: ColorManager.mediumGrey,
@@ -111,6 +119,7 @@ class PaymentRow extends StatelessWidget {
                               return 'ادخل رسوم التوصيل';
                             }
                           },
+                          keyboardType: TextInputType.number,
                           onChanged: (value) {
                             context.read<BillAddCubit>().countCost();
                           }),

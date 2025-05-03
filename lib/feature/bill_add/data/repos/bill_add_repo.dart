@@ -16,12 +16,9 @@ class BillAddRepo {
     }
   }
 
-  updateBill(BuildContext context,
-      {required int id, required BillAddData data}) {
+  updateBill(BuildContext context) {
     try {
-      return _apiService
-          .updateBill(context, id: id, data: data)
-          .then((value) => value);
+      return _apiService.updateBill(context).then((value) => value);
     } catch (e) {
       print(e);
       return false;

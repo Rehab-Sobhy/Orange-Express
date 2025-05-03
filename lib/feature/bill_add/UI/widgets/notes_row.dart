@@ -34,7 +34,8 @@ class NotesRow extends StatelessWidget {
                   ),
                 ),
                 AppFormTextField(
-                    controller: context.read<BillAddCubit>().notesController,
+                    controller:
+                        context.read<BillAddCubit>().notesTextController,
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8.r),
                       borderSide:

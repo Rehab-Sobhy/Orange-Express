@@ -57,48 +57,30 @@ class ButtonsRow extends StatelessWidget {
                           .currentState!
                           .validate()) {
                         BillAddData billAddData = BillAddData(
-                          status: 'pending',
-                          vendor_name: context
-                              .read<BillAddCubit>()
-                              .vendorController
-                              .text,
-                          driver_name: context
-                              .read<BillAddCubit>()
-                              .driverNameController
-                              .text,
-                          vendor_id: cubit.vendorId,
-                          driver_id: cubit.driverId.toString(),
-                          area: cubit.areaController.text,
-                          receiver: context
-                              .read<BillAddCubit>()
-                              .recieverController
-                              .text,
-                          receiver_phone: context
-                              .read<BillAddCubit>()
-                              .recieverPhoneController
-                              .text,
-                          emira: cubit.emaraController.text,
-                          notes: cubit.notesController.text,
-                          cobon_number: context
-                              .read<BillAddCubit>()
-                              .cobonNumberController
-                              .text,
-                          order_fees: int.parse(context
-                              .read<BillAddCubit>()
-                              .orderFeeController
-                              .text),
-                          delivery_fees: int.parse(context
-                              .read<BillAddCubit>()
-                              .deliveryController
-                              .text),
-                          total: int.parse(cubit.totalController.text),
-                          date: DateTime.parse(
-                            context
-                                .read<BillAddCubit>()
-                                .billDateController
-                                .text,
-                          ),
-                        );
+                            id: MainClass.xNewBill
+                                ? null
+                                : MainClass.currBillId,
+                            status: 'pending',
+                            vendor_name: cubit.vendorTextController.text,
+                            driver_name: cubit.driverNameTextController.text,
+                            vendor_id: cubit.vendorId,
+                            driver_id: cubit.driverId.toString(),
+                            area: cubit.areaTextController.text,
+                            receiver: cubit.recieverTextController.text,
+                            receiver_phone:
+                                cubit.recieverPhoneTextController.text,
+                            emira: cubit.emaraTextController.text,
+                            notes: cubit.notesTextController.text,
+                            cobon_number: cubit.cobonNumberTextController.text,
+                            order_fees:
+                                int.parse(cubit.orderFeeTextController.text),
+                            delivery_fees:
+                                int.parse(cubit.deliveryTextController.text),
+                            total: int.parse(cubit.totalTextController.text),
+                            date: DateTime.parse(
+                              cubit.billDateTextController.text,
+                            ),
+                            pay_type: cubit.currPayType);
                         switch (MainClass.xNewBill) {
                           case true:
                             context
@@ -117,9 +99,7 @@ class ButtonsRow extends StatelessWidget {
                           case false:
                             context
                                 .read<BillAddCubit>()
-                                .updateBillPay(context,
-                                    id: MainClass.currBillId ?? -1,
-                                    data: billAddData)
+                                .updateBillPay(context)
                                 .then((value) {
                               if (value) {
                                 cubit.clearForm(context);

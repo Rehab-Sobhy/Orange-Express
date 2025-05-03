@@ -52,7 +52,7 @@ class _AddressRowState extends State<AddressRow> {
                             child: AppFormTextField(
                                 controller: context
                                     .read<BillAddCubit>()
-                                    .emaraController,
+                                    .emaraTextController,
                                 enabled: false,
                                 onChanged: (value) {},
                                 validator: (value) =>
@@ -97,7 +97,8 @@ class _AddressRowState extends State<AddressRow> {
                     ),
                     Expanded(
                         child: AppFormTextField(
-                      controller: context.read<BillAddCubit>().areaController,
+                      controller:
+                          context.read<BillAddCubit>().areaTextController,
                       focusedBorder: OutlineInputBorder(
                         borderSide: BorderSide(
                             color: ColorManager.lightGrey, width: 1.5),
