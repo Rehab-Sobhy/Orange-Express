@@ -2,7 +2,9 @@ import 'package:Orange_Express/feature/bill_pays/UI/widgets/billpays_search_widg
 import 'package:Orange_Express/feature/bill_pays/UI/widgets/billpays_table_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../core/Theming/colors.dart';
 import '../../../core/helpers/main_class.dart';
 import '../data/models/bill_pays_response.dart';
 import '../logic/cubit/bill_pays_cubit.dart';
@@ -24,9 +26,12 @@ class _BillPaysPageState extends State<BillPaysPage> {
     super.initState();
     setState(() {
       MainClass.perPage = 10;
-
       cubit!.clearFilters(context);
-      cubit!.getBillPays(context, 0);
+      cubit!.fromNet = false;
+      MainClass.currGettingpage = 1;
+      cubit!.getBillPays(
+        context,
+      );
     });
   }
 
@@ -43,21 +48,31 @@ class _BillPaysPageState extends State<BillPaysPage> {
                 child: BlocBuilder<BillPaysCubit, BillPaysStates>(
               builder: (context, state) => state is BillPaysStatesLoading
                   ? const Center(child: CircularProgressIndicator())
-                  : SingleChildScrollView(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          IntrinsicHeight(
-                            child: BillPayssTableWidget(
-                              billPaysResponse:
-                                  cubit!.billpaysResponse ?? BillPaysResponse(),
+                  : Padding(
+                      padding: const EdgeInsets.only(bottom: 8.0),
+                      child: SingleChildScrollView(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            IntrinsicHeight(
+                              child: BillPayssTableWidget(
+                                billPaysResponse: cubit!.billpaysResponse ??
+                                    BillPaysResponse(),
+                              ),
                             ),
-                          ),
-                          BillPaysFooterWidget(
-                            billpaysResponse:
-                                cubit!.billpaysResponse ?? BillPaysResponse(),
-                          )
-                        ],
+                            IntrinsicHeight(
+                              child: Container(
+                                decoration: const BoxDecoration(
+                                  color: ColorManager.mainWhite,
+                                ),
+                                child: BillPaysFooterWidget(
+                                  billpaysResponse: cubit!.billpaysResponse ??
+                                      BillPaysResponse(),
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
                       ),
                     ),
             )),

@@ -1,5 +1,6 @@
 import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
+import 'package:Orange_Express/feature/bill_pays/logic/cubit/bill_pays_cubit.dart';
 import 'package:Orange_Express/feature/home/UI/widgets/home_header_widget.dart';
 import 'package:Orange_Express/feature/notifications/logic/notify_cubit.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     //     bottomLeft: Radius.circular(20.r)),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.grey.withOpacity(0.2),
+                        color: Colors.grey.withValues(alpha: 0.2),
                         spreadRadius: 8,
                         blurRadius: 8,
                         offset:
@@ -67,21 +68,14 @@ class _HomeScreenState extends State<HomeScreen> {
                       Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          children: List.generate(5, (index) {
+                          children: List.generate(6, (index) {
                             return Padding(
                               padding:
                                   const EdgeInsets.symmetric(vertical: 4.0),
                               child: InkWell(
                                 onTap: () {
                                   if (MainClass.currPageIndex != index) {
-                                    setState(() {
-                                      MainClass.currPageIndex = index;
-                                      MainClass.traderPageIndex = -1;
-                                      MainClass.pageController.jumpToPage(
-                                        index,
-                                      );
-                                      MainClass.isDataLoaded = false;
-                                    });
+                                    _getToPage(index);
                                   }
                                   print(index);
                                 },
@@ -181,8 +175,45 @@ class _HomeScreenState extends State<HomeScreen> {
     await context.read<NotifyCubit>().getUserNotify(context).then((value) {
       setState(() {
         MainClass.currPageIndex =
-            value.data!.where((x) => x.is_read == 0).isEmpty ? 0 : 5;
+            value.data!.where((x) => x.is_read == 0).isEmpty ? 0 : 6;
       });
+    });
+  }
+
+  _getToPage(int index) async {
+    var cubit;
+    switch (index) {
+      case 0:
+        MainClass.isDataLoaded = false;
+        break;
+      case 1:
+        MainClass.isDataLoaded = false;
+        break;
+      case 2:
+        MainClass.isDataLoaded = false;
+        break;
+      case 3:
+        cubit = context.read<BillPaysCubit>();
+        cubit.clearFilters(context);
+        cubit.getBillPays(
+          context,
+        );
+
+        break;
+      case 4:
+        MainClass.isDataLoaded = false;
+        break;
+      case 5:
+        MainClass.isDataLoaded = false;
+        break;
+    }
+    setState(() {
+      MainClass.currPageIndex = index;
+      MainClass.traderPageIndex = -1;
+      MainClass.pageController.jumpToPage(
+        MainClass.currPageIndex,
+      );
+      MainClass.isDataLoaded = false;
     });
   }
 }
@@ -217,6 +248,13 @@ Widget _getPageIcon(int index, bool isSelected, int size) {
           colorFilter: ColorFilter.mode(
               !isSelected ? ColorManager.darkGrey : ColorManager.mainWhite,
               BlendMode.srcIn));
+    case 5:
+      return SvgPicture.asset('assets/svgs/billnet_icon.svg',
+          width: size.w,
+          height: size.h,
+          colorFilter: ColorFilter.mode(
+              !isSelected ? ColorManager.darkGrey : ColorManager.mainWhite,
+              BlendMode.srcIn));
     default:
       return SvgPicture.asset('assets/svgs/billpay_icon.svg',
           width: size.w,
@@ -236,7 +274,9 @@ String _getPageName(int index) {
     case 2:
       return 'المندوبين';
     case 4:
-      return 'مستخلص الفاتورة';
+      return 'مستخــلـص التجـــار';
+    case 5:
+      return 'مستخـلص المندوبين';
     default:
       return 'الفاتورة و المدفوعات';
   }

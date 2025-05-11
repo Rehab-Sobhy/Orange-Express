@@ -163,7 +163,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 }
                               },
                               buttWidth: double.infinity.w,
-                              buttHeight: 50.h,
+                              buttHeight: 60.h,
                             ),
                             spacingVertical(8.0.w),
                             Center(

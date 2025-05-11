@@ -26,6 +26,7 @@ BillPaysPageData _$BillPaysPageDataFromJson(Map<String, dynamic> json) =>
       driver_name: json['driver_name'] as String?,
       status: json['status'] as String?,
       pay_type: (json['pay_type'] as num?)?.toInt(),
+      is_finished: (json['is_finished'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$BillPaysPageDataToJson(BillPaysPageData instance) =>
@@ -48,4 +49,5 @@ Map<String, dynamic> _$BillPaysPageDataToJson(BillPaysPageData instance) =>
       'driver_name': instance.driver_name,
       'status': instance.status,
       'pay_type': instance.pay_type,
+      'is_finished': instance.is_finished,
     };

@@ -92,18 +92,15 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
               children: [
                 InkWell(
                     onTap: () {
-                      MainClass.currPageIndex = 5;
+                      MainClass.currPageIndex = 6;
                       MainClass.pageController.jumpToPage(
                         MainClass.currPageIndex,
                       );
                     },
-                    child: AspectRatio(
-                      aspectRatio: 1,
-                      child: Icon(
-                        Icons.notifications,
-                        color: ColorManager.mainBlack,
-                        size: 18.w,
-                      ),
+                    child: Icon(
+                      Icons.notifications,
+                      color: ColorManager.mainBlack,
+                      size: 18.w,
                     )),
                 (isNotify)
                     ? Positioned(
@@ -120,31 +117,25 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
             spacingHorizontal(1.w),
             InkWell(
                 onTap: () {
-                  MainClass.currPageIndex = 7;
+                  MainClass.currPageIndex = 8;
                   MainClass.pageController.jumpToPage(
                     MainClass.currPageIndex,
                   );
                 },
-                child: AspectRatio(
-                  aspectRatio: 1,
-                  child: Icon(
-                    Icons.settings,
-                    color: ColorManager.mainBlack,
-                    size: 15.w,
-                  ),
+                child: Icon(
+                  Icons.settings,
+                  color: ColorManager.mainBlack,
+                  size: 15.w,
                 )),
             spacingHorizontal(1.w),
             InkWell(
                 onTap: () {
                   exit(0);
                 },
-                child: AspectRatio(
-                  aspectRatio: 1,
-                  child: Icon(
-                    Icons.close,
-                    color: ColorManager.mainBlack,
-                    size: 15.w,
-                  ),
+                child: Icon(
+                  Icons.close,
+                  color: ColorManager.mainBlack,
+                  size: 15.w,
                 ))
           ],
         ),

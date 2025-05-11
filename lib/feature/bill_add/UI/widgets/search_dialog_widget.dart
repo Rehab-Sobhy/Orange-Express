@@ -12,7 +12,7 @@ import '../../../traders/logic/states/traders_states.dart';
 import '../../logic/cubit/bill_add_cubit.dart';
 
 class SearchDialogWidget extends StatefulWidget {
-  final String searchIn;
+  final int searchIn;
 
   const SearchDialogWidget({super.key, required this.searchIn});
 
@@ -28,14 +28,14 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
   void initState() {
     super.initState();
     switch (widget.searchIn) {
-      case 'التجار':
+      case 0:
         context.read<TradersCubit>().getTraders(context, 0, '').then((value) {
           setState(() {
             searchList = value.data!.data!;
           });
         });
         break;
-      case 'المندوبين':
+      case 1:
         context.read<DriversCubit>().getDrivers(context, 0, '').then((value) {
           setState(() {
             searchList = value.data!.data!;
@@ -60,7 +60,7 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
   @override
   Widget build(BuildContext context) {
     switch (widget.searchIn) {
-      case 'التجار':
+      case 0:
         return Column(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.start,
@@ -75,7 +75,7 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
                     color: ColorManager.subTitleColor, size: 35),
               ),
               validator: (value) {},
-              hintText: 'ابحث فى ${widget.searchIn}',
+              hintText: 'ابحث فى التجار',
               onChanged: (value) {
                 context
                     .read<TradersCubit>()
@@ -146,7 +146,7 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
           ],
         );
 
-      case 'المندوبين':
+      case 1:
         return Column(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.start,
@@ -161,7 +161,7 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
                     color: ColorManager.subTitleColor, size: 35),
               ),
               validator: (value) {},
-              hintText: 'ابحث فى ${widget.searchIn}',
+              hintText: 'ابحث فى المندوبين',
               onChanged: (value) {
                 context
                     .read<DriversCubit>()
@@ -242,7 +242,7 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
                     color: ColorManager.subTitleColor, size: 35),
               ),
               validator: (value) {},
-              hintText: 'ابحث فى ${widget.searchIn}',
+              hintText: 'ابحث فى الإمارات',
               onChanged: (value) {
                 setState(() {
                   foundList = searchList

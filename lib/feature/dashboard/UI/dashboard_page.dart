@@ -52,134 +52,123 @@ class _DashboardPageState extends State<DashboardPage> {
                   const EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
               child: Column(
                 children: [
-                  SizedBox(
-                      height: 176.h,
-                      width: double.infinity,
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        physics: const BouncingScrollPhysics(),
-                        child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: List.generate(
-                                3,
-                                (index) => Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 8.0,
-                                      ),
-                                      child: Card(
-                                        shape: RoundedRectangleBorder(
-                                          side: const BorderSide(
-                                            color: ColorManager.lightGrey,
-                                          ),
-                                          borderRadius:
-                                              BorderRadius.circular(10.r),
+                  Expanded(
+                    flex: 1,
+                    child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: List.generate(
+                            3,
+                            (index) => Expanded(
+                                  flex: 1,
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8.0,
+                                    ),
+                                    child: Card(
+                                      color: ColorManager.mainWhite,
+                                      shape: RoundedRectangleBorder(
+                                        side: const BorderSide(
+                                          color: ColorManager.lightGrey,
                                         ),
-                                        elevation: 4.5,
-                                        child: Container(
-                                          width: 310,
-                                          height: 167.h,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(10.r),
-                                            color: ColorManager.mainWhite,
-                                          ),
-                                          child: Padding(
-                                            padding: const EdgeInsets.all(8.0),
-                                            child: Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.start,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Padding(
-                                                  padding:
-                                                      const EdgeInsets.all(8.0),
-                                                  child: Container(
-                                                    width: 64,
-                                                    height: 64,
-                                                    decoration: BoxDecoration(
-                                                      color: ColorManager
-                                                          .lightOrange,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              10.r),
-                                                    ),
-                                                    child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              6.0),
-                                                      child: SvgPicture.asset(
-                                                        _getCardImage(index),
-                                                        width: 25.w,
-                                                        height: 25.h,
-                                                        colorFilter:
-                                                            ColorFilter.mode(
-                                                                ColorManager
-                                                                    .darkGrey,
-                                                                BlendMode
-                                                                    .srcIn),
-                                                      ),
+                                        borderRadius:
+                                            BorderRadius.circular(10.r),
+                                      ),
+                                      elevation: 4.5,
+                                      child: IntrinsicHeight(
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Padding(
+                                                padding:
+                                                    const EdgeInsets.all(8.0),
+                                                child: Container(
+                                                  width: 50,
+                                                  height: 50,
+                                                  decoration: BoxDecoration(
+                                                    color: ColorManager
+                                                        .lightOrange,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            10.r),
+                                                  ),
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                            6.0),
+                                                    child: SvgPicture.asset(
+                                                      _getCardImage(index),
+                                                      width: 25.w,
+                                                      height: 25.h,
+                                                      colorFilter:
+                                                          ColorFilter.mode(
+                                                              ColorManager
+                                                                  .darkGrey,
+                                                              BlendMode.srcIn),
                                                     ),
                                                   ),
                                                 ),
-                                                Expanded(
-                                                    child: Column(
-                                                        mainAxisSize:
-                                                            MainAxisSize.min,
-                                                        mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .spaceEvenly,
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .start,
-                                                        children: [
-                                                      Text(
-                                                        _getCardTitle(index),
-                                                        style: TextStyles
-                                                                .headlineSmallDark(
-                                                                    context)
-                                                            .copyWith(
-                                                          color: ColorManager
-                                                              .mainBlack,
-                                                          fontWeight:
-                                                              FontWeight.w700,
-                                                        ),
+                                              ),
+                                              Expanded(
+                                                  child: Column(
+                                                      mainAxisSize:
+                                                          MainAxisSize.min,
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceEvenly,
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                    Text(
+                                                      _getCardTitle(index),
+                                                      style: TextStyles
+                                                              .headlineSmallDark(
+                                                                  context)
+                                                          .copyWith(
+                                                        color: ColorManager
+                                                            .mainBlack,
+                                                        fontWeight:
+                                                            FontWeight.w700,
                                                       ),
-                                                      _getCardSubTitle(
-                                                          index,
-                                                          context,
-                                                          index > 1
-                                                              ? true
-                                                              : false,
-                                                          cubit
-                                                              .dashboardResponse!),
-                                                    ]))
-                                              ],
-                                            ),
+                                                    ),
+                                                    _getCardSubTitle(
+                                                        index,
+                                                        context,
+                                                        index > 1
+                                                            ? true
+                                                            : false,
+                                                        cubit
+                                                            .dashboardResponse!),
+                                                  ]))
+                                            ],
                                           ),
                                         ),
                                       ),
-                                    ))),
-                      )),
+                                    ),
+                                  ),
+                                ))),
+                  ),
                   DateRowWidget(minYear: minYear),
                   Expanded(
-                    child: SizedBox(
-                      height: double.infinity.h,
-                      width: double.infinity.w,
-                      child: Card(
-                        color: ColorManager.mainWhite,
-                        shape: RoundedRectangleBorder(
-                          side: const BorderSide(
-                            color: ColorManager.lightGrey,
-                          ),
-                          borderRadius: BorderRadius.circular(10.r),
+                    flex: 2,
+                    child: Card(
+                      color: ColorManager.mainWhite,
+                      shape: RoundedRectangleBorder(
+                        side: const BorderSide(
+                          color: ColorManager.lightGrey,
                         ),
-                        elevation: 0,
-                        child: ChartSectionWidget(
-                            year: MainClass.currYear,
-                            momth: MainClass.currMonth,
-                            week: MainClass.currWeek),
+                        borderRadius: BorderRadius.circular(10.r),
                       ),
+                      elevation: 0,
+                      child: ChartSectionWidget(
+                          year: MainClass.currYear,
+                          momth: MainClass.currMonth,
+                          week: MainClass.currWeek),
                     ),
                   ),
                 ],
@@ -236,7 +225,7 @@ class _DashboardPageState extends State<DashboardPage> {
       case 1:
         return 'المندوبين';
       default:
-        return 'إجمالي الإيردات';
+        return 'إجمالي الإيرادات';
     }
   }
 

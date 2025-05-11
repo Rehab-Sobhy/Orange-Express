@@ -35,11 +35,11 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
               defaultVerticalAlignment: TableCellVerticalAlignment.middle,
               columnWidths: const <int, TableColumnWidth>{
                 0: FixedColumnWidth(50),
-                1: FixedColumnWidth(160),
+                1: FixedColumnWidth(180),
                 2: FlexColumnWidth(),
-                3: FixedColumnWidth(135), //FlexColumnWidth(),
+                3: FixedColumnWidth(180), //FlexColumnWidth(),
                 4: FixedColumnWidth(135),
-                5: FixedColumnWidth(120),
+                5: FixedColumnWidth(150),
                 6: FixedColumnWidth(120),
               },
               border: TableBorder.all(
@@ -112,11 +112,11 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                 defaultVerticalAlignment: TableCellVerticalAlignment.middle,
                 columnWidths: const <int, TableColumnWidth>{
                   0: FixedColumnWidth(50),
-                  1: FixedColumnWidth(160),
+                  1: FixedColumnWidth(180),
                   2: FlexColumnWidth(),
-                  3: FixedColumnWidth(135), //FlexColumnWidth(),
+                  3: FixedColumnWidth(180), //FlexColumnWidth(),
                   4: FixedColumnWidth(135),
-                  5: FixedColumnWidth(120),
+                  5: FixedColumnWidth(150),
                   6: FixedColumnWidth(120),
                 },
                 border: TableBorder.all(
@@ -203,15 +203,20 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                               child: Padding(
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 4.0),
-                                child: FittedBox(
-                                  child: SizedBox(
-                                    width: 25.w,
+                                child: SizedBox(
+                                  width: 25.w,
+                                  height: 50.h,
+                                  child: FittedBox(
                                     child: Text(
                                       widget.billPaysResponse.data![index]
                                               .cobon_number ??
                                           '',
                                       textAlign: TextAlign.center,
-                                      style: TextStyles.tableHeader(context),
+                                      style: TextStyles.titleMediumDark(context)
+                                          .copyWith(
+                                              fontSize: 6.sp,
+                                              color:
+                                                  ColorManager.subTitleColor),
                                     ),
                                   ),
                                 ),
@@ -224,9 +229,11 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                               child: Padding(
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 4.0),
-                                child: Text(
-                                  widget.billPaysResponse.data![index].date!,
-                                  style: TextStyles.tableHeader(context),
+                                child: FittedBox(
+                                  child: Text(
+                                    widget.billPaysResponse.data![index].date!,
+                                    style: TextStyles.tableHeader(context),
+                                  ),
                                 ),
                               ),
                             )),
@@ -245,7 +252,7 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                                                     context,
                                                     widget.billPaysResponse
                                                         .data![index].status!),
-                                            radius: 6.r,
+                                            radius: 8.r,
                                           ),
                                           Expanded(
                                               child: Padding(
@@ -253,6 +260,7 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                                                 horizontal: 8.0),
                                             child: SizedBox(
                                               width: 25.w,
+                                              height: 40.h,
                                               child: FittedBox(
                                                 child: Text(
                                                   context
@@ -267,7 +275,6 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                                                           .titleMediumDark(
                                                               context)
                                                       .copyWith(
-                                                          fontSize: 6.sp,
                                                           color: context
                                                               .read<
                                                                   BillPaysCubit>()
@@ -291,7 +298,7 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                                   const EdgeInsets.symmetric(horizontal: 8.0),
                               child: InkWell(
                                 onTap: () {
-                                  MainClass.currPageIndex = 6;
+                                  MainClass.currPageIndex = 7;
                                   MainClass.xNewBill = false;
                                   MainClass.currBillId =
                                       widget.billPaysResponse.data![index].id!;

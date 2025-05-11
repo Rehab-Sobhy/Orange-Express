@@ -22,14 +22,19 @@ class MainClass {
   static String currCategory = '';
   static bool fromCategories = false;
   static final List<Widget> pages = [
-    DashboardPage(),
-    TradersPage(),
-    DriversPage(),
-    BillPaysPage(),
-    BillNetPage(),
-    NotificationsPage(),
-    BillAddPage(),
-    SettingsPage(),
+    DashboardPage(), //0
+    TradersPage(), //1
+    DriversPage(), //2
+    BillPaysPage(), //3
+    BillNetPage(
+      isDriver: false,
+    ), //4
+    BillNetPage(
+      isDriver: true,
+    ), //5
+    NotificationsPage(), //6
+    BillAddPage(), //7
+    SettingsPage(), //8
   ];
   static List<dynamic> currItemImages = [];
 
@@ -92,6 +97,10 @@ class MainClass {
 
   static String FCM_TOKEN =
       "dyDL1z_PQV-AyDF6VnPXXq:APA91bFFfTzLVWMBTP-AFnM6PLwImJL7pkzuiYQMT746qB8duwmuO21Kh5nJEEbJ9W2YZIeWIoKE0i7XdCzOu42ITjXtmLOBW9NXbYa2qeUK7uMs5T6EBmQjj";
+
+  static int currGettingpage = 1;
+
+  static List<int> currFinished = [];
 
   //static String defaultImageLink = 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png';
 
@@ -211,38 +220,42 @@ class MainClass {
                   ),
                   actions: (yesNoButtons)
                       ? [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              AppTextButton(
-                                  borderColor: Colors.red,
-                                  borderRadius: 8,
-                                  buttWidth: 80.w,
-                                  buttHeight: 40.h,
-                                  backgroundColor: ColorManager.mainWhite,
-                                  onPressed: () {
-                                    Navigator.pop(context, true);
-                                  },
-                                  buttonText: Text('نعم',
-                                      style: TextStyles.titleLargeLight(context)
-                                          .copyWith(
-                                        color: Colors.red,
-                                      ))),
-                              AppTextButton(
-                                  borderRadius: 8,
-                                  buttWidth: 80.w,
-                                  buttHeight: 40.h,
-                                  backgroundColor: ColorManager.mainGreen,
-                                  onPressed: () {
-                                    Navigator.pop(context, false);
-                                  },
-                                  buttonText: Text('لا',
-                                      style: TextStyles.titleLargeLight(context)
-                                          .copyWith(
-                                        color: ColorManager.mainWhite,
-                                      )))
-                            ],
+                          IntrinsicHeight(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                AppTextButton(
+                                    borderColor: Colors.red,
+                                    borderRadius: 8,
+                                    buttWidth: 80.w,
+                                    buttHeight: 60.h,
+                                    backgroundColor: ColorManager.mainWhite,
+                                    onPressed: () {
+                                      Navigator.pop(context, true);
+                                    },
+                                    buttonText: Text('نعم',
+                                        style:
+                                            TextStyles.titleLargeLight(context)
+                                                .copyWith(
+                                          color: Colors.red,
+                                        ))),
+                                AppTextButton(
+                                    borderRadius: 8,
+                                    buttWidth: 80.w,
+                                    buttHeight: 60.h,
+                                    backgroundColor: ColorManager.mainGreen,
+                                    onPressed: () {
+                                      Navigator.pop(context, false);
+                                    },
+                                    buttonText: Text('لا',
+                                        style:
+                                            TextStyles.titleLargeLight(context)
+                                                .copyWith(
+                                          color: ColorManager.mainWhite,
+                                        )))
+                              ],
+                            ),
                           ),
                         ]
                       : [

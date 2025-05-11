@@ -45,7 +45,6 @@ class TradersCubit extends Cubit<TradersStates> {
         emit(TradersStates.error(error: 'Error: $e'));
         return tradersResponse!;
       }
-
       return tradersResponse!;
     }
   }

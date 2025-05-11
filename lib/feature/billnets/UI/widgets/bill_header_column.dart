@@ -61,29 +61,10 @@ class BillHeaderColumn extends StatelessWidget {
                         style: TextStyles.tableHeader(context)),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16.0),
-                      child: Row(
-                        children: [
-                          Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 4.0),
-                            child: SizedBox(
-                              height: 20.h,
-                              child: SizedBox(),
-                            ),
-                          ),
-                          Expanded(
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 8.0),
-                              child: Text(
-                                  '${cubitPay.billpaysResponse!.data![index!].order_fees} ${MainClass.currency}',
-                                  style: TextStyles.titleLargeDark(context)
-                                      .copyWith(
-                                          color: ColorManager.subTitleColor)),
-                            ),
-                          ),
-                        ],
-                      ),
+                      child: Text(
+                          '${cubitPay.billpaysResponse!.data![index!].order_fees} ${MainClass.currency}',
+                          style: TextStyles.titleLargeDark(context)
+                              .copyWith(color: ColorManager.subTitleColor)),
                     ),
                   ],
                 ),
@@ -98,29 +79,10 @@ class BillHeaderColumn extends StatelessWidget {
                         style: TextStyles.tableHeader(context)),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16.0),
-                      child: Row(
-                        children: [
-                          Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 4.0),
-                            child: SizedBox(
-                              height: 20.h,
-                              child: SizedBox(),
-                            ),
-                          ),
-                          Expanded(
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 8.0),
-                              child: Text(
-                                  '${cubitPay.billpaysResponse!.data![index!].delivery_fees} ${MainClass.currency}',
-                                  style: TextStyles.titleLargeDark(context)
-                                      .copyWith(
-                                          color: ColorManager.subTitleColor)),
-                            ),
-                          ),
-                        ],
-                      ),
+                      child: Text(
+                          '${cubitPay.billpaysResponse!.data![index!].delivery_fees} ${MainClass.currency}',
+                          style: TextStyles.titleLargeDark(context)
+                              .copyWith(color: ColorManager.subTitleColor)),
                     ),
                   ],
                 ),
@@ -134,29 +96,10 @@ class BillHeaderColumn extends StatelessWidget {
                     Text('الاجمالي', style: TextStyles.tableHeader(context)),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16.0),
-                      child: Row(
-                        children: [
-                          Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 4.0),
-                            child: SizedBox(
-                              height: 20.h,
-                              child: SizedBox(),
-                            ),
-                          ),
-                          Expanded(
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 8.0),
-                              child: Text(
-                                  '${cubitPay.billpaysResponse!.data![index!].total} ${MainClass.currency}',
-                                  style: TextStyles.titleLargeDark(context)
-                                      .copyWith(
-                                          color: ColorManager.subTitleColor)),
-                            ),
-                          ),
-                        ],
-                      ),
+                      child: Text(
+                          '${cubitPay.billpaysResponse!.data![index!].total} ${MainClass.currency}',
+                          style: TextStyles.titleLargeDark(context)
+                              .copyWith(color: ColorManager.subTitleColor)),
                     ),
                   ],
                 ),
@@ -172,52 +115,33 @@ class BillHeaderColumn extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16.0),
                       child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Padding(
                             padding:
                                 const EdgeInsets.symmetric(horizontal: 4.0),
-                            child: SizedBox(
-                              height: 20.h,
-                              child: SizedBox(),
+                            child: CircleAvatar(
+                              backgroundColor: cubitPay.getStatusColor(
+                                  context,
+                                  cubitPay
+                                      .billpaysResponse!.data![index!].status!),
+                              radius: 7.r,
                             ),
                           ),
                           Expanded(
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 8.0),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 4.0),
-                                    child: CircleAvatar(
-                                      backgroundColor: cubitPay.getStatusColor(
-                                          context,
-                                          cubitPay.billpaysResponse!
-                                              .data![index!].status!),
-                                      radius: 6.r,
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                        cubitPay.getStatusText(
-                                          context,
-                                          cubitPay.billpaysResponse!
-                                              .data![index!].status!,
-                                        ),
-                                        style: TextStyles.tableHeader(context)
-                                            .copyWith(
-                                                color: cubitPay.getStatusColor(
-                                          context,
-                                          cubitPay.billpaysResponse!
-                                              .data![index!].status!,
-                                        ))),
-                                  ),
-                                ],
-                              ),
-                            ),
+                            child: Text(
+                                cubitPay.getStatusText(
+                                  context,
+                                  cubitPay
+                                      .billpaysResponse!.data![index!].status!,
+                                ),
+                                style: TextStyles.tableHeader(context).copyWith(
+                                    color: cubitPay.getStatusColor(
+                                  context,
+                                  cubitPay
+                                      .billpaysResponse!.data![index!].status!,
+                                ))),
                           ),
                         ],
                       ),

@@ -190,7 +190,7 @@ class _PersonEditDialogState extends State<PersonEditDialog> {
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 8.0),
                               child: AppTextButton(
-                                  buttHeight: 52.h,
+                                  buttHeight: 60.h,
                                   borderRadius: 8,
                                   buttonText: (widget.isTrader)
                                       ? BlocBuilder<TradersCubit,
@@ -339,7 +339,7 @@ class _PersonEditDialogState extends State<PersonEditDialog> {
                                   const EdgeInsets.symmetric(horizontal: 8.0),
                               child: AppTextButton(
                                   backgroundColor: ColorManager.mainWhite,
-                                  buttHeight: 52.h,
+                                  buttHeight: 60.h,
                                   borderRadius: 8,
                                   buttonText: Text(
                                     'إلغاء',

@@ -63,7 +63,7 @@ class DriversearchWidget extends StatelessWidget {
                 child: AppTextButton(
                     borderRadius: 8,
                     borderWidth: 2.0,
-                    buttHeight: 50.h,
+                    buttHeight: 60.h,
                     backgroundColor: ColorManager.mainWhite,
                     buttonText: Text('إضافة مندوب',
                         style: TextStyles.titleLargeDark(context)),

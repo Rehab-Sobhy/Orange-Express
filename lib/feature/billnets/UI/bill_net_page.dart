@@ -1,7 +1,9 @@
 import 'package:Orange_Express/core/helpers/main_class.dart';
+import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
 import 'package:Orange_Express/core/wedgits/app_form_text_field.dart';
 import 'package:Orange_Express/feature/bill_pays/logic/cubit/bill_pays_cubit.dart';
 import 'package:Orange_Express/feature/billnets/UI/widgets/bill_net_table_widget.dart';
+import 'package:Orange_Express/feature/drivers/logic/cubit/drivers_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -15,8 +17,8 @@ import '../../bill_pays/logic/states/bill_pays_states.dart';
 import '../../traders/logic/cubit/traders_cubit.dart';
 
 class BillNetPage extends StatefulWidget {
-  const BillNetPage({super.key});
-
+  bool? isDriver;
+  BillNetPage({super.key, required this.isDriver});
   @override
   State<BillNetPage> createState() => _BillNetPageState();
 }
@@ -33,16 +35,17 @@ class _BillNetPageState extends State<BillNetPage> {
     super.initState();
     setState(() {
       MainClass.perPage = 10;
+      MainClass.currGettingpage = 1;
+
       cubit.clearFilters(context);
-      cubit.getBillPays(context, 0);
+      cubit.fromNet = true;
+
+      cubit.getBillPays(context);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    var cubitPay = context.read<BillPaysCubit>();
-    var cubitAdd = context.read<BillAddCubit>();
-
     return BlocBuilder<BillPaysCubit, BillPaysStates>(
       builder: (context, state) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
@@ -66,7 +69,10 @@ class _BillNetPageState extends State<BillNetPage> {
                               child: Padding(
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 8.0),
-                                child: Text('مستخلص الفاتورة',
+                                child: Text(
+                                    (widget.isDriver!)
+                                        ? 'مستخـــلص المندوبين'
+                                        : 'مستخـــلص التجــــار',
                                     style: TextStyles.tableHeader(context)),
                               ),
                             ),
@@ -93,22 +99,169 @@ class _BillNetPageState extends State<BillNetPage> {
                               child: Row(
                                 children: [
                                   Switch(
-                                      value: cubitPay.isNotToday,
-                                      onChanged: (value) =>
-                                          cubitPay.changeIsToday(value)),
+                                      value: context
+                                          .read<BillPaysCubit>()
+                                          .isNotToday,
+                                      onChanged: (value) => context
+                                          .read<BillPaysCubit>()
+                                          .changeIsToday(value)),
                                   SizedBox(
                                     width: 50.w,
                                     child: Text(
-                                        (cubitPay.isNotToday)
+                                        (context
+                                                .read<BillPaysCubit>()
+                                                .isNotToday)
                                             ? 'فترة'
                                             : 'اليوم',
                                         style: TextStyles.tableHeader(context)),
                                   ),
                                 ],
                               ),
+                            ),
+                            const Spacer(),
+                            Visibility(
+                              visible: !widget.isDriver!,
+                              child: Expanded(
+                                flex: 3,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 16.0, vertical: 4.0),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(8.0),
+                                    border: Border.all(
+                                        color: ColorManager.mainGreen),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      InkWell(
+                                        onTap: () => context
+                                            .read<BillPaysCubit>()
+                                            .changeIsFinishedFilter(
+                                                context, -1),
+                                        child: Row(
+                                          children: [
+                                            Radio(
+                                                activeColor: context
+                                                            .read<
+                                                                BillPaysCubit>()
+                                                            .isFinishedFilter ==
+                                                        -1
+                                                    ? ColorManager.mainGreen
+                                                    : ColorManager.mainBlack,
+                                                value: -1,
+                                                groupValue: context
+                                                    .read<BillPaysCubit>()
+                                                    .isFinishedFilter,
+                                                onChanged: (value) => context
+                                                    .read<BillPaysCubit>()
+                                                    .changeIsFinishedFilter(
+                                                        context,
+                                                        value as int?)),
+                                            Text('الكل',
+                                                style: TextStyles.tableHeader(
+                                                        context)
+                                                    .copyWith(
+                                                  fontWeight: FontWeight.w700,
+                                                  color: context
+                                                              .read<
+                                                                  BillPaysCubit>()
+                                                              .isFinishedFilter ==
+                                                          -1
+                                                      ? ColorManager.mainGreen
+                                                      : ColorManager.mainBlack,
+                                                )),
+                                          ],
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 8.0),
+                                        child: InkWell(
+                                          onTap: () => context
+                                              .read<BillPaysCubit>()
+                                              .changeIsFinishedFilter(
+                                                  context, 1),
+                                          child: Row(children: [
+                                            Radio(
+                                                activeColor: context
+                                                            .read<
+                                                                BillPaysCubit>()
+                                                            .isFinishedFilter ==
+                                                        1
+                                                    ? ColorManager.mainGreen
+                                                    : ColorManager.mainBlack,
+                                                value: 1,
+                                                groupValue: context
+                                                    .read<BillPaysCubit>()
+                                                    .isFinishedFilter,
+                                                onChanged: (value) => context
+                                                    .read<BillPaysCubit>()
+                                                    .changeIsFinishedFilter(
+                                                        context,
+                                                        value as int?)),
+                                            Text('خالص',
+                                                style: TextStyles.tableHeader(
+                                                        context)
+                                                    .copyWith(
+                                                  fontWeight: FontWeight.w700,
+                                                  color: context
+                                                              .read<
+                                                                  BillPaysCubit>()
+                                                              .isFinishedFilter ==
+                                                          1
+                                                      ? ColorManager.mainGreen
+                                                      : ColorManager.mainBlack,
+                                                )),
+                                          ]),
+                                        ),
+                                      ),
+                                      InkWell(
+                                        onTap: () => context
+                                            .read<BillPaysCubit>()
+                                            .changeIsFinishedFilter(context, 0),
+                                        child: Row(children: [
+                                          Radio(
+                                              activeColor: context
+                                                          .read<BillPaysCubit>()
+                                                          .isFinishedFilter ==
+                                                      0
+                                                  ? ColorManager.mainGreen
+                                                  : ColorManager.mainBlack,
+                                              value: 0,
+                                              groupValue: context
+                                                  .read<BillPaysCubit>()
+                                                  .isFinishedFilter,
+                                              onChanged: (value) => context
+                                                  .read<BillPaysCubit>()
+                                                  .changeIsFinishedFilter(
+                                                      context, value as int?)),
+                                          Text('غير خالص',
+                                              style: TextStyles.tableHeader(
+                                                      context)
+                                                  .copyWith(
+                                                fontWeight: FontWeight.w700,
+                                                color: context
+                                                            .read<
+                                                                BillPaysCubit>()
+                                                            .isFinishedFilter ==
+                                                        0
+                                                    ? ColorManager.mainGreen
+                                                    : ColorManager.mainBlack,
+                                              )),
+                                        ]),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             )
                           ],
                         )),
+                        _traderSelected
+                            ? spacingHorizontal(2.w)
+                            : SizedBox.shrink(),
                         Visibility(
                           visible: _traderSelected,
                           child: TextButton.icon(
@@ -119,7 +272,11 @@ class _BillNetPageState extends State<BillNetPage> {
                                   : SvgPicture.asset('assets/svgs/export.svg',
                                       width: 25.w, height: 25.h),
                             ),
-                            label: const Text('إصدار'),
+                            label: FittedBox(
+                                child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text('إصدار'),
+                            )),
                             style: TextButton.styleFrom(
                               textStyle: TextStyles.titleLargeLight(context),
                               minimumSize: Size(40.w, 40.h),
@@ -133,8 +290,21 @@ class _BillNetPageState extends State<BillNetPage> {
                               backgroundColor: ColorManager.mainGreen,
                             ),
                             onPressed: () {
-                              cubitPay.exportBillNets(context,
-                                  response: cubitPay.billpaysResponse ??
+                              if (widget.isDriver!) {
+                                context.read<BillPaysCubit>().exportDriverBills(
+                                    context,
+                                    response: context
+                                            .read<BillPaysCubit>()
+                                            .billpaysResponse ??
+                                        BillPaysResponse());
+                                return;
+                              }
+
+                              context.read<BillPaysCubit>().exportBillNets(
+                                  context,
+                                  response: context
+                                          .read<BillPaysCubit>()
+                                          .billpaysResponse ??
                                       BillPaysResponse());
                             },
                           ),
@@ -143,86 +313,131 @@ class _BillNetPageState extends State<BillNetPage> {
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8.0),
-                      child: SizedBox(
-                        height: 40.h,
+                      child: IntrinsicHeight(
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Expanded(
                               child: Row(
                                 children: [
-                                  Visibility(
-                                    visible: !cubitPay.isTrader,
-                                    child: Expanded(
-                                        flex: 2,
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 8.0),
-                                          child: InkWell(
-                                              onTap: () {
-                                                context
-                                                    .read<TradersCubit>()
-                                                    .getTraders(context, 0, '')
+                                  Expanded(
+                                      flex: 2,
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 8.0),
+                                        child: InkWell(
+                                            onTap: () async {
+                                              var cubitPays =
+                                                  context.read<BillPaysCubit>();
+                                              var cubitDrivers =
+                                                  context.read<DriversCubit>();
+                                              var cubitBillAdd =
+                                                  context.read<BillAddCubit>();
+                                              var cubitTraders =
+                                                  context.read<TradersCubit>();
+
+                                              if (widget.isDriver!) {
+                                                await cubitDrivers
+                                                    .getDrivers(context, 0, '')
                                                     .then((value) async {
-                                                  await cubitAdd
+                                                  await cubitBillAdd
                                                       .showSearchDialog(
                                                     context,
-                                                    'التجار',
+                                                    1,
                                                     value.data!.data!,
                                                   )
                                                       .then((value) {
                                                     setState(() {
                                                       _traderSelected =
-                                                          cubitAdd.vendorId! >
+                                                          cubitBillAdd
+                                                                  .driverId! >
                                                               0;
-                                                      cubitPay.currentVendorId =
-                                                          cubitAdd.vendorId!;
+                                                      cubitPays
+                                                              .currentDriverId =
+                                                          cubitBillAdd
+                                                              .driverId!;
                                                     });
-                                                    MainClass.perPage = 0;
-                                                    cubitPay.getBillPays(
-                                                        context, 0);
                                                   });
                                                 });
-                                              },
-                                              child: AppFormTextField(
-                                                  controller: context
-                                                      .read<BillAddCubit>()
-                                                      .vendorTextController,
-                                                  enabled: false,
-                                                  onChanged: (value) {},
-                                                  validator: (value) =>
-                                                      value!.isEmpty
-                                                          ? 'حدد التاجر'
-                                                          : null,
-                                                  contentPadding:
-                                                      EdgeInsets.symmetric(
-                                                          horizontal: 4.w,
-                                                          vertical: 16.h),
-                                                  hintStyle:
-                                                      TextStyles.titleLargeDark(
-                                                              context)
-                                                          .copyWith(
-                                                    color: ColorManager
-                                                        .subTitleColor,
-                                                  ),
-                                                  hintText: 'حدد التاجر',
-                                                  inputStyle:
-                                                      TextStyles.titleLargeDark(
-                                                              context)
-                                                          .copyWith(
-                                                    color:
-                                                        ColorManager.mainBlack,
-                                                  ),
-                                                  suffixIcon: Icon(
-                                                    Icons.keyboard_arrow_down,
-                                                    color: ColorManager
-                                                        .subTitleColor,
-                                                    size: 12.sp,
-                                                  ))),
-                                        )),
-                                  ),
+                                              } else {
+                                                await cubitTraders
+                                                    .getTraders(context, 0, '')
+                                                    .then((value) async {
+                                                  await cubitBillAdd
+                                                      .showSearchDialog(
+                                                    context,
+                                                    (widget.isDriver!) ? 1 : 0,
+                                                    value.data!.data!,
+                                                  )
+                                                      .then((value) {
+                                                    setState(() {
+                                                      _traderSelected =
+                                                          cubitBillAdd
+                                                                  .vendorId! >
+                                                              0;
+                                                      cubitPays
+                                                              .currentVendorId =
+                                                          cubitBillAdd
+                                                              .vendorId!;
+                                                    });
+                                                  });
+                                                });
+                                              }
+                                              MainClass.perPage = 0;
+                                              MainClass.currGettingpage = 0;
+                                              cubitPays.isTrader =
+                                                  !widget.isDriver!;
+                                              cubitPays.getBillPays(
+                                                context,
+                                              );
+                                            },
+                                            child: AppFormTextField(
+                                                controller: (widget.isDriver!)
+                                                    ? context
+                                                        .read<BillAddCubit>()
+                                                        .driverNameTextController
+                                                    : context
+                                                        .read<BillAddCubit>()
+                                                        .vendorTextController,
+                                                enabled: false,
+                                                onChanged: (value) {},
+                                                validator: (value) => widget
+                                                        .isDriver!
+                                                    ? 'حدد المندوب'
+                                                    : 'حدد التاجر',
+                                                contentPadding: EdgeInsets
+                                                    .symmetric(
+                                                        horizontal: 4.w,
+                                                        vertical: 16.h),
+                                                hintStyle:
+                                                    TextStyles
+                                                            .titleLargeDark(
+                                                                context)
+                                                        .copyWith(
+                                                  color: ColorManager
+                                                      .subTitleColor,
+                                                ),
+                                                hintText: widget.isDriver!
+                                                    ? 'حدد المندوب'
+                                                    : 'حدد التاجر',
+                                                inputStyle:
+                                                    TextStyles.titleLargeDark(
+                                                            context)
+                                                        .copyWith(
+                                                  color: ColorManager.mainBlack,
+                                                ),
+                                                suffixIcon: Icon(
+                                                  Icons.keyboard_arrow_down,
+                                                  color: ColorManager
+                                                      .subTitleColor,
+                                                  size: 12.sp,
+                                                ))),
+                                      )),
+                                  // تواريخ الفلترة
                                   Visibility(
-                                    visible: cubitPay.isNotToday,
+                                    visible: context
+                                        .read<BillPaysCubit>()
+                                        .isNotToday,
                                     child: Expanded(
                                         child: Padding(
                                       padding: const EdgeInsets.symmetric(
@@ -243,32 +458,36 @@ class _BillNetPageState extends State<BillNetPage> {
                                                     lastDate: DateTime(2300),
                                                     initialDate: DateTime.now())
                                                 .then((value) {
-                                              cubitPay.currentFromDateController
+                                              context
+                                                      .read<BillPaysCubit>()
+                                                      .currentNetFromDateController
                                                       .text =
                                                   value
                                                       .toString()
                                                       .substring(0, 10);
-                                              cubitPay.currentToDateController
+                                              context
+                                                      .read<BillPaysCubit>()
+                                                      .currentNetToDateController
                                                       .text =
                                                   value
                                                       .toString()
                                                       .substring(0, 10);
-                                              cubitPay.fromDate =
-                                                  DateTime.parse(cubitPay
-                                                      .currentFromDateController
-                                                      .text);
-                                              cubitPay.toDate = DateTime.parse(
-                                                  cubitPay
-                                                      .currentToDateController
-                                                      .text);
+
                                               MainClass.perPage = 0;
-                                              cubitPay.getBillPays(context, 0);
+                                              MainClass.currGettingpage = 1;
+
+                                              context
+                                                  .read<BillPaysCubit>()
+                                                  .getBillPays(
+                                                    context,
+                                                  );
                                             });
                                           },
                                           child: AppFormTextField(
                                               onChanged: (value) {},
-                                              controller: cubitPay
-                                                  .currentFromDateController,
+                                              controller: context
+                                                  .read<BillPaysCubit>()
+                                                  .currentNetFromDateController,
                                               enabled: false,
                                               validator: (value) =>
                                                   value!.isEmpty
@@ -295,7 +514,9 @@ class _BillNetPageState extends State<BillNetPage> {
                                     )),
                                   ),
                                   Visibility(
-                                    visible: cubitPay.isNotToday,
+                                    visible: context
+                                        .read<BillPaysCubit>()
+                                        .isNotToday,
                                     child: Expanded(
                                         child: Padding(
                                       padding: const EdgeInsets.symmetric(
@@ -316,23 +537,29 @@ class _BillNetPageState extends State<BillNetPage> {
                                                     lastDate: DateTime(2300),
                                                     initialDate: DateTime.now())
                                                 .then((value) {
-                                              cubitPay.currentToDateController
+                                              context
+                                                      .read<BillPaysCubit>()
+                                                      .currentNetToDateController
                                                       .text =
                                                   value
                                                       .toString()
                                                       .substring(0, 10);
-                                              cubitPay.toDate = DateTime.parse(
-                                                  cubitPay
-                                                      .currentToDateController
-                                                      .text);
+
                                               MainClass.perPage = 0;
-                                              cubitPay.getBillPays(context, 0);
+                                              MainClass.currGettingpage = 1;
+
+                                              context
+                                                  .read<BillPaysCubit>()
+                                                  .getBillPays(
+                                                    context,
+                                                  );
                                             });
                                           },
                                           child: AppFormTextField(
                                               onChanged: (value) {},
-                                              controller: cubitPay
-                                                  .currentToDateController,
+                                              controller: context
+                                                  .read<BillPaysCubit>()
+                                                  .currentNetToDateController,
                                               enabled: false,
                                               validator: (value) =>
                                                   value!.isEmpty
@@ -369,11 +596,17 @@ class _BillNetPageState extends State<BillNetPage> {
                               ),
                               initialSelection: 'الحالة : الكل',
                               onSelected: (value) => setState(() {
+                                MainClass.currGettingpage = 1;
                                 _status = 'الحالة : $value';
-                                cubitPay.currStatus = _status!.contains("ALL")
-                                    ? ''
-                                    : cubitPay.getStatusVal(value);
-                                cubitPay.getBillPays(context, 0);
+                                context.read<BillPaysCubit>().currStatus =
+                                    _status!.contains("ALL")
+                                        ? ''
+                                        : context
+                                            .read<BillPaysCubit>()
+                                            .getStatusVal(value);
+                                context
+                                    .read<BillPaysCubit>()
+                                    .getBillPays(context);
                               }),
                               width: 40.w,
                               enableSearch: true,
@@ -465,6 +698,7 @@ class _BillNetPageState extends State<BillNetPage> {
                   ],
                 ),
               ),
+              spacingVertical(4.0.h),
               Expanded(
                 child: BlocBuilder<BillPaysCubit, BillPaysStates>(
                   builder: (context, state) => state is BillPaysStatesLoading
@@ -475,13 +709,19 @@ class _BillNetPageState extends State<BillNetPage> {
                               child: ListView.builder(
                                 physics: const BouncingScrollPhysics(),
                                 shrinkWrap: true,
-                                itemCount:
-                                    cubitPay.billpaysResponse!.data!.length,
+                                itemCount: context
+                                    .read<BillPaysCubit>()
+                                    .billpaysResponse!
+                                    .data!
+                                    .length,
                                 itemBuilder: ((context, index) =>
                                     IntrinsicHeight(
                                         child: BillNetTableWidget(
+                                            isTrader: widget.isDriver!,
                                             index: index,
-                                            item: cubitPay.billpaysResponse!
+                                            item: context
+                                                .read<BillPaysCubit>()
+                                                .billpaysResponse!
                                                 .data![index]))),
                               ),
                             ),

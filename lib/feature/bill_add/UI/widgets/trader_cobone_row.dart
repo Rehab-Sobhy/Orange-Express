@@ -49,7 +49,7 @@ class TraderCoboneRow extends StatelessWidget {
                                         .read<BillAddCubit>()
                                         .showSearchDialog(
                                           context,
-                                          'التجار',
+                                          0,
                                           value.data!.data!,
                                         ),
                                   );

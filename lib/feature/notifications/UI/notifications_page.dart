@@ -159,7 +159,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                                       ? SizedBox.shrink()
                                       : Container(
                                           width: 45.w,
-                                          height: 35.h,
+                                          height: 60.h,
                                           decoration: BoxDecoration(
                                               color: ColorManager.mainGreen,
                                               borderRadius:

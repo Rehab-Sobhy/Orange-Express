@@ -20,7 +20,7 @@ class DriverFooterWidget extends StatelessWidget {
     var cubit = context.read<DriversCubit>();
     if ((cubit.driversResponse!.data!.data!.isNotEmpty)) {
       return SizedBox(
-        height: 50.h,
+        height: 70.h,
         child: Row(children: [
           Expanded(
             child: Text(
@@ -33,7 +33,7 @@ class DriverFooterWidget extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8.0),
                 child: CircleAvatar(
                     backgroundColor: ColorManager.lightGrey,
-                    radius: 16.r,
+                    radius: 22.r,
                     child: Padding(
                         padding: const EdgeInsets.only(right: 8.0),
                         child: InkWell(
@@ -50,9 +50,7 @@ class DriverFooterWidget extends StatelessWidget {
             Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(
-                    (cubit.driversResponse!.data!.current_page! -
-                            cubit.driversResponse!.data!.last_page!) +
-                        1,
+                    cubit.driversResponse!.data!.last_page!,
                     (index) => Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 8.0),
                           child: InkWell(
@@ -68,7 +66,7 @@ class DriverFooterWidget extends StatelessWidget {
                                           index + 1)
                                       ? ColorManager.mainGreen
                                       : ColorManager.mainWhite,
-                              radius: 16.r,
+                              radius: 22.r,
                               child: Padding(
                                   padding: const EdgeInsets.all(8.0),
                                   child: Text((index + 1).toString(),
@@ -87,7 +85,7 @@ class DriverFooterWidget extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8.0),
                 child: CircleAvatar(
                     backgroundColor: ColorManager.lightGrey,
-                    radius: 16.r,
+                    radius: 22.r,
                     child: InkWell(
                       onTap: () {
                         MainClass.showMessageSnack(

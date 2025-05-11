@@ -181,22 +181,31 @@ class _DriversTableWidgetState extends State<DriversTableWidget> {
                       padding: const EdgeInsets.symmetric(horizontal: 4.0),
                       child: InkWell(
                         onTap: () {
-                          var cubit = context.read<BillPaysCubit>();
-                          cubit.currentDriverId =
-                              widget.driversResponse!.data!.data![index].id!;
-                          cubit.currentDriverName =
-                              widget.driversResponse!.data!.data![index].name!;
-                          cubit.currentToDateController.text =
-                              DateTime.now().toString().substring(0, 10);
-                          cubit.currentFromDateController.text =
-                              DateTime.now().toString().substring(0, 10);
-                          cubit.toDate = DateTime.parse(
-                              cubit.currentToDateController.text);
-                          cubit.fromDate = DateTime.parse(
-                              cubit.currentFromDateController.text);
-                          cubit.getDriverBills(
-                            context,
-                          );
+                          showDialog(
+                              context: context,
+                              builder: (context) => DatePickerDialog(
+                                    cancelText: 'اغلاق',
+                                    confirmText: 'تاكيد',
+                                    initialDate: DateTime.now(),
+                                    firstDate: DateTime(1900),
+                                    lastDate: DateTime(3000),
+                                  )).then((value) {
+                            if (value != null) {
+                              var cubit = context.read<BillPaysCubit>();
+                              cubit.currentDriverId = widget
+                                  .driversResponse!.data!.data![index].id!;
+                              cubit.currentDriverName = widget
+                                  .driversResponse!.data!.data![index].name!;
+                              cubit.currentToDateController.text =
+                                  value.toString().substring(0, 10);
+
+                              cubit.currentFromDateController.text =
+                                  value.toString().substring(0, 10);
+                              cubit.getDriverBills(
+                                context,
+                              );
+                            }
+                          });
                         },
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),

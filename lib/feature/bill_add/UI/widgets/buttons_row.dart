@@ -27,7 +27,7 @@ class ButtonsRow extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8.0),
                 child: AppTextButton(
-                    buttHeight: 52.h,
+                    buttHeight: 60.h,
                     borderRadius: 8,
                     buttonText: BlocBuilder<BillAddCubit, BillAddStates>(
                       builder: (context, state) => state is BillAddStatesLoading
@@ -36,7 +36,7 @@ class ButtonsRow extends StatelessWidget {
                               (MainClass.xNewBill)
                                   ? 'إرسال الطلبيه'
                                   : 'تحديث الطلبية',
-                              style: TextStyles.headlineLargeLight(context)),
+                              style: TextStyles.titleLargeLight(context)),
                     ),
                     onPressed: () {
                       if ((cubit.vendorId ?? 0) <= 0) {
@@ -119,12 +119,12 @@ class ButtonsRow extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8.0),
                 child: AppTextButton(
-                    buttHeight: 52.h,
+                    buttHeight: 60.h,
                     backgroundColor: ColorManager.mainWhite,
                     borderColor: ColorManager.mainGreen,
                     borderRadius: 8,
                     buttonText: Text('تراجع',
-                        style: TextStyles.headlineLargeDark(context)),
+                        style: TextStyles.titleLargeDark(context)),
                     onPressed: () {
                       cubit.clearForm(context);
                       MainClass.currPageIndex = 3;

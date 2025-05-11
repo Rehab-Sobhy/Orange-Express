@@ -18,13 +18,7 @@ class BillPayssearchWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var cubit = context.read<BillPaysCubit>();
-    cubit.currentFromDateController.text =
-        DateTime.now().toString().substring(0, 10);
-    cubit.fromDate = DateTime.parse(cubit.currentFromDateController.text);
-    cubit.currentToDateController.text =
-        DateTime.now().toString().substring(0, 10);
-    cubit.toDate = DateTime.parse(cubit.currentToDateController.text);
-    cubit.getBillPays(context, 0);
+
     return BlocBuilder<BillPaysCubit, BillPaysStates>(
       builder: (context, state) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -43,16 +37,18 @@ class BillPayssearchWidget extends StatelessWidget {
                           onTap: () {
                             cubit.changeIsToday(!cubit.isNotToday);
                             if (!cubit.isNotToday) {
+                              MainClass.currGettingpage = 1;
+
                               cubit.currentToDateController.text =
                                   DateTime.now().toString().substring(0, 10);
                               cubit.currentToDateController.text =
                                   DateTime.now().toString().substring(0, 10);
-                              cubit.getBillPays(context, 0);
-                              cubit.fromDate = DateTime.parse(
-                                  cubit.currentFromDateController.text);
-                              cubit.toDate = DateTime.parse(
-                                  cubit.currentToDateController.text);
-                              cubit.getBillPays(context, 0);
+                              cubit.getBillPays(
+                                context,
+                              );
+                              cubit.getBillPays(
+                                context,
+                              );
                             }
                           },
                           child: IntrinsicWidth(
@@ -102,12 +98,11 @@ class BillPayssearchWidget extends StatelessWidget {
                                                   value
                                                       .toString()
                                                       .substring(0, 10);
-                                              cubit.fromDate = DateTime.parse(
-                                                  cubit
-                                                      .currentFromDateController
-                                                      .text);
+                                              MainClass.currGettingpage = 1;
 
-                                              cubit.getBillPays(context, 0);
+                                              cubit.getBillPays(
+                                                context,
+                                              );
                                             });
                                           },
                                           child: AppFormTextField(
@@ -165,11 +160,11 @@ class BillPayssearchWidget extends StatelessWidget {
                                                   value
                                                       .toString()
                                                       .substring(0, 10);
-                                              cubit.toDate = DateTime.parse(
-                                                  cubit.currentToDateController
-                                                      .text);
+                                              MainClass.currGettingpage = 1;
 
-                                              cubit.getBillPays(context, 0);
+                                              cubit.getBillPays(
+                                                context,
+                                              );
                                             });
                                           },
                                           child: AppFormTextField(
@@ -218,7 +213,11 @@ class BillPayssearchWidget extends StatelessWidget {
                               validator: (value) {},
                               onChanged: (value) {
                                 cubit.searchController.text = value!;
-                                cubit.getBillPays(context, 0);
+                                MainClass.currGettingpage = 1;
+
+                                cubit.getBillPays(
+                                  context,
+                                );
                               }),
                         ),
                       ]))),
@@ -229,7 +228,7 @@ class BillPayssearchWidget extends StatelessWidget {
                   child: AppTextButton(
                       borderRadius: 8,
                       borderWidth: 2.0,
-                      buttHeight: 55.h,
+                      buttHeight: 60.h,
                       backgroundColor: ColorManager.mainWhite,
                       buttonText: Text('إضافة فاتورة',
                           style: TextStyles.titleLargeDark(context)),
@@ -244,7 +243,7 @@ class BillPayssearchWidget extends StatelessWidget {
                       ),
                       onPressed: () {
                         MainClass.xNewBill = true;
-                        MainClass.currPageIndex = 6;
+                        MainClass.currPageIndex = 7;
                         MainClass.pageController.jumpToPage(
                           MainClass.currPageIndex,
                         );

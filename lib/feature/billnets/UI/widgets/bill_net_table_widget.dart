@@ -11,10 +11,12 @@ import 'bill_header_column.dart';
 class BillNetTableWidget extends StatefulWidget {
   final int? index;
   final BillPaysPageData? item;
+  final bool? isTrader;
   const BillNetTableWidget({
     super.key,
     required this.index,
     required this.item,
+    required this.isTrader,
   });
 
   @override
@@ -38,6 +40,7 @@ class _BillNetTableWidgetState extends State<BillNetTableWidget> {
             children: [
               CustDetailsColumn(
                 index: widget.index,
+                isTrader: widget.isTrader!,
               ),
               BillHeaderColumn(
                 index: widget.index,

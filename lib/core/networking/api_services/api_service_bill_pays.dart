@@ -22,10 +22,8 @@ class ApiServiceBillPays {
 
   Future<BillPaysResponse> getBillPays(
     BuildContext context,
-    int perPage,
-    int page,
   ) async {
-    var cubit = context.read<BillPaysCubit>();
+    var cubitPays = context.read<BillPaysCubit>();
     final extra = <String, dynamic>{};
     final headers = <String, dynamic>{
       'Content-Type': 'application/json',
@@ -33,14 +31,20 @@ class ApiServiceBillPays {
       'Authorization': 'Bearer ${MainClass.currUserToken}'
     };
     final params = <String, dynamic>{
-      'perPage': (cubit.currentDriverId == 0) ? perPage : 0,
-      'page': page,
-      'status': cubit.currStatus,
-      'vendor': cubit.currentVendorId,
-      'driver': cubit.currentDriverId,
-      'from_date': cubit.fromDate,
-      'to_date': cubit.toDate,
-      'cobon_number': cubit.searchController.text
+      'perPage': (cubitPays.fromNet == false) ? MainClass.perPage : 1000,
+      'page': MainClass.currGettingpage < 1 ? 1 : MainClass.currGettingpage,
+      'status': cubitPays.fromNet ? cubitPays.currStatus : null,
+      'vendor': cubitPays.isTrader ? cubitPays.currentVendorId : null,
+      'driver': !cubitPays.isTrader ? cubitPays.currentDriverId : null,
+      'from_date': cubitPays.fromNet
+          ? cubitPays.currentNetFromDateController.text
+          : cubitPays.currentFromDateController.text,
+      'to_date': cubitPays.fromNet
+          ? DateTime.parse(cubitPays.currentNetToDateController.text)
+          : DateTime.parse(cubitPays.currentToDateController.text),
+      'cobon_number': cubitPays.searchController.text,
+      'is_finished':
+          cubitPays.isFinishedFilter >= 0 ? cubitPays.isFinishedFilter : null,
     };
     return await _dio
         .get(
@@ -69,8 +73,10 @@ class ApiServiceBillPays {
     };
     final params = <String, dynamic>{
       'driver_id': cubit.currentDriverId,
-      'from_date': cubit.fromDate,
-      'to_date': cubit.toDate
+      'from_date': cubit.currentFromDateController.text,
+      'to_date': DateTime.parse(cubit.currentToDateController.text)
+          .toString()
+          .substring(0, 10),
     };
     return await _dio
         .get(

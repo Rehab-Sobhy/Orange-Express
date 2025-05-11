@@ -42,7 +42,7 @@ class ChartSectionWidget extends StatelessWidget {
         ),
         BarChartRodData(
           fromY: pilates + betweenSpace,
-          toY: pilates + betweenSpace + quickWorkout + 0.50,
+          toY: pilates + betweenSpace + quickWorkout + 0.6,
           color: quickWorkoutColor,
           width: groupWidth,
           borderRadius: BorderRadius.only(
@@ -50,7 +50,7 @@ class ChartSectionWidget extends StatelessWidget {
         ),
         BarChartRodData(
           fromY: 0,
-          toY: pilates + 0.5,
+          toY: pilates + 0.6,
           color: pilateColor,
           width: groupWidth,
           borderRadius: BorderRadius.only(
@@ -60,6 +60,16 @@ class ChartSectionWidget extends StatelessWidget {
     );
   }
 
+  /// Creates a widget that displays a month abbreviation for the given [value].
+  ///
+  /// The [value] is interpreted as an integer and used to select a month
+  /// abbreviation from a list of 12. The selected abbreviation is then used
+  /// to create a [Text] widget, which is styled with a font size of 14,
+  /// a black color, and a bold weight.
+  ///
+  /// The [meta] parameter is not used in this method.
+  ///
+  /// Returns a [SideTitleWidget] containing the created [Text] widget.
   Widget bottomTitles(double value, TitleMeta meta) {
     const style = TextStyle(
         fontSize: 14, color: Colors.black, fontWeight: FontWeight.bold);
@@ -123,15 +133,15 @@ class ChartSectionWidget extends StatelessWidget {
             children: [
               Text(
                 'الطلبات',
-                style: TextStyles.headlineLargeDark(context).copyWith(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16.sp,
+                style: TextStyles.headlineSmallDark(context).copyWith(
+                  fontWeight: FontWeight.w900,
+                  fontSize: 8.sp,
                   color: ColorManager.mainBlack,
                 ),
               ),
               LegendsListWidget(
-                width: 20.w,
-                height: 20.h,
+                width: 15.w,
+                height: 35.h,
                 legends: [
                   Legend('إنتظار', pilateColor),
                   Legend('مؤجلة', quickWorkoutColor),
@@ -140,9 +150,8 @@ class ChartSectionWidget extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          AspectRatio(
-            aspectRatio: (MediaQuery.of(context).size.width >= 1633) ? 4 : 3,
+          Expanded(
+            flex: 8,
             child: BarChart(
               BarChartData(
                 alignment: BarChartAlignment.spaceBetween,
@@ -163,7 +172,7 @@ class ChartSectionWidget extends StatelessWidget {
                 gridData: const FlGridData(show: false),
                 barGroups: List.generate(
                   12,
-                  (index) => generateGroupData(0, 2, 3, 2, 20),
+                  (index) => generateGroupData(0, 2, 3, 2, 10),
                 ),
                 maxY: 11 + (betweenSpace * 3),
                 extraLinesData: ExtraLinesData(),

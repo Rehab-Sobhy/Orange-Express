@@ -1,5 +1,6 @@
 import 'package:Orange_Express/feature/bill_add/UI/widgets/search_dialog_widget.dart';
 import 'package:Orange_Express/feature/bill_add/data/models/bill_add_data.dart';
+import 'package:Orange_Express/feature/bill_pays/logic/cubit/bill_pays_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -34,6 +35,7 @@ class BillAddCubit extends Cubit<BillAddStates> {
   var driverNameTextController = TextEditingController();
 
   int currPayType = 0;
+  int currIsFinished = 0;
 
   Future<bool> addBillPay(
     BuildContext context,
@@ -83,7 +85,7 @@ class BillAddCubit extends Cubit<BillAddStates> {
   }
 
   dynamic showSearchDialog(
-      BuildContext context, String searchIn, List<dynamic> searchList) async {
+      BuildContext context, int searchIn, List<dynamic> searchList) async {
     List emaratSearchList = [
       'عجمان',
       'رأس الخيمة',
@@ -98,7 +100,8 @@ class BillAddCubit extends Cubit<BillAddStates> {
         builder: (context) => Directionality(
             textDirection: TextDirection.rtl,
             child: AlertDialog(
-              title: Text('قائمة $searchIn',
+              title: Text(
+                  'قائمة ${(searchIn == 0) ? 'التجار' : (searchIn == 1) ? 'المندوبين' : 'الإمارات'}',
                   style: TextStyles.headlineLargeDark(context)),
               content: Padding(
                 padding: const EdgeInsets.all(8.0),
@@ -113,15 +116,16 @@ class BillAddCubit extends Cubit<BillAddStates> {
             ))).then((value) {
       if (value != null) {
         switch (searchIn) {
-          case 'التجار':
+          case 0:
             vendorId = value.id ?? 0;
             vendorTextController.text = value.name ?? '';
             break;
-          case 'المندوبين':
+          case 1:
             driverId = value.id;
             driverNameTextController.text = value.name;
+            context.read<BillPaysCubit>().currentDriverName = value.name;
             break;
-          case 'الإمارات':
+          default:
             emaraTextController.text = value;
             break;
         }

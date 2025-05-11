@@ -11,11 +11,9 @@ class BillPaysRepo {
   BillPaysRepo(this._apiService);
   Future<ApiResult<BillPaysResponse>> getBillpays(
     BuildContext context,
-    int perPage,
-    int page,
   ) async {
     try {
-      final response = await _apiService.getBillPays(context, perPage, page);
+      final response = await _apiService.getBillPays(context);
       return ApiResult.success(response);
     } catch (e) {
       print(e);

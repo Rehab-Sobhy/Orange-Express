@@ -100,6 +100,7 @@ class ApiServiceBillAdd {
             "driver_id": cubit.driverId,
             "driver_name": cubit.driverNameTextController.text,
             "status": MainClass.currBillState,
+            "is_finished": cubit.currIsFinished
           },
         ).copyWith(
             baseUrl: _combineBaseUrls(

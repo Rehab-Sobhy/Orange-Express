@@ -31,35 +31,34 @@ class _SettingsPageState extends State<SettingsPage> {
     var cubit = context.read<SettingsCubit>();
 
     return BlocBuilder<SettingsCubit, SettingsStates>(
-      builder: (context, state) => Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-              child: Text(
-            'إعدادات الشركة',
-            style: TextStyles.headlineLargeDark(context)
-                .copyWith(color: Colors.grey, fontSize: 10.sp),
-          )),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8.0),
-            child: Divider(
-              color: Colors.grey,
-              thickness: 1,
+      builder: (context, state) => SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+                child: Text(
+              'إعدادات الشركة',
+              style: TextStyles.headlineLargeDark(context)
+                  .copyWith(color: Colors.grey, fontSize: 10.sp),
+            )),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8.0),
+              child: Divider(
+                color: Colors.grey,
+                thickness: 1,
+              ),
             ),
-          ),
-          Form(
-            key: context.read<SettingsCubit>().formKey,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: 2,
-                    child: SingleChildScrollView(
-                      physics: const BouncingScrollPhysics(),
+            Form(
+              key: context.read<SettingsCubit>().formKey,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 2,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -277,6 +276,7 @@ class _SettingsPageState extends State<SettingsPage> {
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 16.0),
                                 child: AppTextButton(
+                                  buttHeight: 60.h,
                                   buttonText: (state is SettingsStatesLoading)
                                       ? CircularProgressIndicator()
                                       : Text('حفظ البيانات',
@@ -315,47 +315,49 @@ class _SettingsPageState extends State<SettingsPage> {
                               ),
                             ),
                           ),
+                          SizedBox(height: 50.h)
                         ],
                       ),
                     ),
-                  ),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text('اللوجو',
-                          style: TextStyles.headlineLargeDark(context).copyWith(
-                            color: ColorManager.subTitleColor,
-                          )),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: InkWell(
-                          onTap: () => cubit.pickLogoImage(),
-                          child: Container(
-                              width: 80.w,
-                              height: 150.h,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.rectangle,
-                                borderRadius: BorderRadius.circular(12.r),
-                              ),
-                              child: (cubit.image != null)
-                                  ? Image.file(
-                                      cubit.image ?? File(''),
-                                      fit: BoxFit.fill,
-                                    )
-                                  : Image.network(
-                                      cubit.logoLink!,
-                                      fit: BoxFit.fill,
-                                    )),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text('اللوجو',
+                            style:
+                                TextStyles.headlineLargeDark(context).copyWith(
+                              color: ColorManager.subTitleColor,
+                            )),
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: InkWell(
+                            onTap: () => cubit.pickLogoImage(),
+                            child: Container(
+                                width: 80.w,
+                                height: 150.h,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.rectangle,
+                                  borderRadius: BorderRadius.circular(12.r),
+                                ),
+                                child: (cubit.image != null)
+                                    ? Image.file(
+                                        cubit.image ?? File(''),
+                                        fit: BoxFit.fill,
+                                      )
+                                    : Image.network(
+                                        cubit.logoLink!,
+                                        fit: BoxFit.fill,
+                                      )),
+                          ),
                         ),
-                      ),
-                    ],
-                  )
-                ],
+                      ],
+                    )
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

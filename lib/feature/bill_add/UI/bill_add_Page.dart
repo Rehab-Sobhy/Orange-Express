@@ -52,19 +52,23 @@ class _BillAddPageState extends State<BillAddPage> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              height: 40.h,
+            IntrinsicHeight(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Expanded(
                     flex: 1,
-                    child: Text(
-                      'تسجيل فاتورة',
-                      style: TextStyles.headlineSmallDark(context).copyWith(
-                          color: ColorManager.mainBlack,
-                          fontWeight: FontWeight.w500),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4.0),
+                      child: FittedBox(
+                        child: Text(
+                          'تسجيل فاتورة',
+                          style: TextStyles.headlineSmallDark(context).copyWith(
+                              color: ColorManager.mainBlack,
+                              fontWeight: FontWeight.w700),
+                        ),
+                      ),
                     ),
                   ),
                   BlocBuilder<BillAddCubit, BillAddStates>(
@@ -73,7 +77,7 @@ class _BillAddPageState extends State<BillAddPage> {
                       children: [
                         Container(
                           padding: const EdgeInsets.all(6.0),
-                          height: 100.h,
+                          height: 55.h,
                           width: 120.w,
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(8.r),
@@ -83,150 +87,175 @@ class _BillAddPageState extends State<BillAddPage> {
                               )),
                           child: Row(
                             children: [
-                              InkWell(
-                                onTap: () {
-                                  setState(() {
-                                    cubit.totalTextController.text = '';
-                                    cubit.orderFeeTextController.text = '';
-                                    cubit.deliveryTextController.text = '';
+                              Expanded(
+                                flex: 1,
+                                child: FittedBox(
+                                  child: InkWell(
+                                    onTap: () {
+                                      setState(() {
+                                        cubit.totalTextController.text = '0';
+                                        cubit.orderFeeTextController.text = '0';
+                                        cubit.deliveryTextController.text = '';
 
-                                    cubit.currPayType = 0;
-                                  });
-                                },
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Radio(
-                                        toggleable: true,
-                                        activeColor: ColorManager.statusGreen,
-                                        fillColor:
-                                            WidgetStatePropertyAll<Color>(
-                                          cubit.currPayType == 0
-                                              ? ColorManager.statusGreen
-                                              : ColorManager.mainBlack,
-                                        ),
-                                        value: 0,
-                                        groupValue: cubit.currPayType,
-                                        onChanged: (value) {
-                                          setState(() {
-                                            cubit.totalTextController.text = '';
-                                            cubit.orderFeeTextController.text =
-                                                '';
-                                            cubit.deliveryTextController.text =
-                                                '';
+                                        cubit.currPayType = 0;
+                                      });
+                                    },
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Radio(
+                                            toggleable: true,
+                                            activeColor:
+                                                ColorManager.statusGreen,
+                                            fillColor:
+                                                WidgetStatePropertyAll<Color>(
+                                              cubit.currPayType == 0
+                                                  ? ColorManager.statusGreen
+                                                  : ColorManager.mainBlack,
+                                            ),
+                                            value: 0,
+                                            groupValue: cubit.currPayType,
+                                            onChanged: (value) {
+                                              setState(() {
+                                                cubit.totalTextController.text =
+                                                    '0';
+                                                cubit.orderFeeTextController
+                                                    .text = '0';
+                                                cubit.deliveryTextController
+                                                    .text = '';
 
-                                            cubit.currPayType = value;
-                                          });
-                                        }),
-                                    Text('تحصيل',
-                                        style:
-                                            TextStyles.titleLargeDark(context)
+                                                cubit.currPayType = value;
+                                              });
+                                            }),
+                                        Text('تحصيل',
+                                            style: TextStyles.titleLargeDark(
+                                                    context)
                                                 .copyWith(
-                                          fontSize: 6.sp,
-                                          fontWeight: FontWeight.bold,
-                                          color: cubit.currPayType == 0
-                                              ? ColorManager.statusGreen
-                                              : ColorManager.mainBlack,
-                                        )),
-                                  ],
+                                              fontWeight: FontWeight.bold,
+                                              color: cubit.currPayType == 0
+                                                  ? ColorManager.statusGreen
+                                                  : ColorManager.mainBlack,
+                                            )),
+                                      ],
+                                    ),
+                                  ),
                                 ),
                               ),
-                              InkWell(
-                                onTap: () {
-                                  setState(() {
-                                    cubit.totalTextController.text = '0';
-                                    cubit.orderFeeTextController.text = '0';
-                                    cubit.deliveryTextController.text = '';
+                              Expanded(
+                                flex: 2,
+                                child: FittedBox(
+                                  child: InkWell(
+                                    onTap: () {
+                                      setState(() {
+                                        cubit.totalTextController.text = '0';
+                                        cubit.orderFeeTextController.text = '0';
+                                        cubit.deliveryTextController.text = '';
 
-                                    cubit.currPayType = 1;
-                                  });
-                                },
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Radio(
-                                        toggleable: true,
-                                        activeColor: ColorManager.statusGreen,
-                                        fillColor:
-                                            WidgetStatePropertyAll<Color>(
-                                          cubit.currPayType == 1
-                                              ? ColorManager.statusGreen
-                                              : ColorManager.mainBlack,
-                                        ),
-                                        value: 1,
-                                        groupValue: cubit.currPayType,
-                                        onChanged: (value) {
-                                          setState(() {
-                                            cubit.totalTextController.text =
-                                                '0';
-                                            cubit.orderFeeTextController.text =
-                                                '0';
-                                            cubit.deliveryTextController.text =
-                                                '';
+                                        cubit.currPayType = 1;
+                                      });
+                                    },
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Radio(
+                                            toggleable: true,
+                                            activeColor:
+                                                ColorManager.statusGreen,
+                                            fillColor:
+                                                WidgetStatePropertyAll<Color>(
+                                              cubit.currPayType == 1
+                                                  ? ColorManager.statusGreen
+                                                  : ColorManager.mainBlack,
+                                            ),
+                                            value: 1,
+                                            groupValue: cubit.currPayType,
+                                            onChanged: (value) {
+                                              setState(() {
+                                                cubit.totalTextController.text =
+                                                    '0';
+                                                cubit.orderFeeTextController
+                                                    .text = '0';
+                                                cubit.deliveryTextController
+                                                    .text = '';
 
-                                            cubit.cubit.currPayType = value;
-                                          });
-                                        }),
-                                    Text('توصيل ع التاجر',
-                                        style:
-                                            TextStyles.titleLargeDark(context)
+                                                cubit.currPayType = value;
+                                              });
+                                            }),
+                                        Text('توصيل ع التاجر',
+                                            style: TextStyles.titleLargeDark(
+                                                    context)
                                                 .copyWith(
-                                          fontSize: 6.sp,
-                                          fontWeight: FontWeight.bold,
-                                          color: cubit.currPayType == 1
-                                              ? ColorManager.statusGreen
-                                              : ColorManager.mainBlack,
-                                        )),
-                                  ],
+                                              fontWeight: FontWeight.bold,
+                                              color: cubit.currPayType == 1
+                                                  ? ColorManager.statusGreen
+                                                  : ColorManager.mainBlack,
+                                            )),
+                                      ],
+                                    ),
+                                  ),
                                 ),
                               ),
-                              InkWell(
-                                onTap: () {
-                                  setState(() {
-                                    cubit.totalTextController.text = '0';
-                                    cubit.orderFeeTextController.text = '0';
-                                    cubit.deliveryTextController.text = '';
+                              Expanded(
+                                flex: 2,
+                                child: FittedBox(
+                                  child: InkWell(
+                                    onTap: () {
+                                      setState(() {
+                                        cubit.totalTextController.text = '0';
+                                        cubit.orderFeeTextController.text = '0';
+                                        cubit.deliveryTextController.text = '';
 
-                                    cubit.currPayType = 2;
-                                  });
-                                },
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Radio(
-                                        toggleable: true,
-                                        activeColor: ColorManager.statusGreen,
-                                        fillColor:
-                                            WidgetStatePropertyAll<Color>(
-                                          cubit.currPayType == 2
-                                              ? ColorManager.statusGreen
-                                              : ColorManager.mainBlack,
-                                        ),
-                                        value: 2,
-                                        groupValue: cubit.currPayType,
-                                        onChanged: (value) {
-                                          setState(() {
-                                            cubit.totalTextController.text =
-                                                '0';
-                                            cubit.orderFeeTextController.text =
-                                                '0';
-                                            cubit.deliveryTextController.text =
-                                                '';
+                                        cubit.currPayType = 2;
+                                      });
+                                    },
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Radio(
+                                            toggleable: true,
+                                            activeColor:
+                                                ColorManager.statusGreen,
+                                            fillColor:
+                                                WidgetStatePropertyAll<Color>(
+                                              cubit.currPayType == 2
+                                                  ? ColorManager.statusGreen
+                                                  : ColorManager.mainBlack,
+                                            ),
+                                            value: 2,
+                                            groupValue: cubit.currPayType,
+                                            onChanged: (value) {
+                                              setState(() {
+                                                cubit.totalTextController.text =
+                                                    '0';
+                                                cubit.orderFeeTextController
+                                                    .text = '0';
+                                                cubit.deliveryTextController
+                                                    .text = '';
 
-                                            cubit.currPayType = value;
-                                          });
-                                        }),
-                                    Text('توصيل ع العميل',
-                                        style:
-                                            TextStyles.titleLargeDark(context)
+                                                cubit.currPayType = value;
+                                              });
+                                            }),
+                                        Text('توصيل ع العميل',
+                                            style: TextStyles.titleLargeDark(
+                                                    context)
                                                 .copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: cubit.currPayType == 2
-                                              ? ColorManager.statusGreen
-                                              : ColorManager.mainBlack,
-                                        )),
-                                  ],
+                                              fontWeight: FontWeight.bold,
+                                              color: cubit.currPayType == 2
+                                                  ? ColorManager.statusGreen
+                                                  : ColorManager.mainBlack,
+                                            )),
+                                      ],
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],
@@ -239,7 +268,7 @@ class _BillAddPageState extends State<BillAddPage> {
                               backgroundColor: ColorManager.mainWhite,
                               borderRadius: 8,
                               buttWidth: 60.w,
-                              buttHeight: 70.h,
+                              buttHeight: 55.h,
                               buttonText: Row(
                                 children: [
                                   SvgPicture.asset(
