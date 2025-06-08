@@ -13,7 +13,7 @@ class ApiServiceSettings {
     this._dio, {
     this.baseUrl,
   }) {
-    baseUrl ??= ApiConstants.apiBaseUrl;
+    baseUrl ??= ApiConstants.orangeexpress_BaseUrl;
   }
 
   final Dio _dio;
@@ -76,7 +76,7 @@ class ApiServiceSettings {
                   "address": address,
                   "icon": icon == null
                       ? null
-                      : await MultipartFile.fromFile(icon!.path),
+                      : await MultipartFile.fromFile(icon.path),
                 }),
               )
               .copyWith(

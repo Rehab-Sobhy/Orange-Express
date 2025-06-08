@@ -27,6 +27,7 @@ BillPaysPageData _$BillPaysPageDataFromJson(Map<String, dynamic> json) =>
       status: json['status'] as String?,
       pay_type: (json['pay_type'] as num?)?.toInt(),
       is_finished: (json['is_finished'] as num?)?.toInt(),
+      delay_counter: (json['delay_counter'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$BillPaysPageDataToJson(BillPaysPageData instance) =>
@@ -50,4 +51,5 @@ Map<String, dynamic> _$BillPaysPageDataToJson(BillPaysPageData instance) =>
       'status': instance.status,
       'pay_type': instance.pay_type,
       'is_finished': instance.is_finished,
+      'delay_counter': instance.delay_counter,
     };

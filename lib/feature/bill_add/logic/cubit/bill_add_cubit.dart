@@ -106,8 +106,8 @@ class BillAddCubit extends Cubit<BillAddStates> {
               content: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.15.w,
-                    height: MediaQuery.of(context).size.height * 0.5.h,
+                    width: MediaQuery.of(context).size.width * 0.10.w,
+                    height: MediaQuery.of(context).size.height * 0.80.h,
                     child: SearchDialogWidget(
                       searchIn: searchIn,
                     )),
@@ -166,6 +166,7 @@ class BillAddCubit extends Cubit<BillAddStates> {
     recieverPhoneTextController.clear();
     cobonNumberTextController.clear();
     driverNameTextController.clear();
+    currIsFinished = 0;
   }
 
   changeBillState(BuildContext context) async {

@@ -12,7 +12,7 @@ class ApiServiceBillPays {
     this._dio, {
     this.baseUrl,
   }) {
-    baseUrl ??= ApiConstants.apiBaseUrl;
+    baseUrl ??= ApiConstants.orangeexpress_BaseUrl;
   }
 
   final Dio _dio;
@@ -36,12 +36,16 @@ class ApiServiceBillPays {
       'status': cubitPays.fromNet ? cubitPays.currStatus : null,
       'vendor': cubitPays.isTrader ? cubitPays.currentVendorId : null,
       'driver': !cubitPays.isTrader ? cubitPays.currentDriverId : null,
-      'from_date': cubitPays.fromNet
-          ? cubitPays.currentNetFromDateController.text
-          : cubitPays.currentFromDateController.text,
-      'to_date': cubitPays.fromNet
-          ? DateTime.parse(cubitPays.currentNetToDateController.text)
-          : DateTime.parse(cubitPays.currentToDateController.text),
+      'from_date': cubitPays.searchController.text.isNotEmpty
+          ? null
+          : cubitPays.fromNet
+              ? cubitPays.currentNetFromDateController.text
+              : cubitPays.currentFromDateController.text,
+      'to_date': cubitPays.searchController.text.isNotEmpty
+          ? null
+          : cubitPays.fromNet
+              ? DateTime.parse(cubitPays.currentNetToDateController.text)
+              : DateTime.parse(cubitPays.currentToDateController.text),
       'cobon_number': cubitPays.searchController.text,
       'is_finished':
           cubitPays.isFinishedFilter >= 0 ? cubitPays.isFinishedFilter : null,
@@ -61,6 +65,32 @@ class ApiServiceBillPays {
         .then((result) => BillPaysResponse.fromJson(result.data!));
   }
 
+  Future<bool> finishMultiBills(BuildContext context) async {
+    final extra = <String, dynamic>{};
+    final headers = <String, dynamic>{
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'Authorization': 'Bearer ${MainClass.currUserToken}'
+    };
+
+    final params = <String, dynamic>{
+      'invoice_id[]': context.read<BillPaysCubit>().checkedItems,
+    };
+    return await _dio
+        .post(
+          ApiConstants.apiFinishMultiBills,
+          queryParameters: params,
+          options: Options(
+            method: 'POST',
+            headers: headers,
+            extra: extra,
+            sendTimeout: const Duration(seconds: 60),
+            receiveTimeout: const Duration(seconds: 60),
+          ),
+        )
+        .then((result) => result.statusCode == 200 || result.statusCode == 201);
+  }
+
   Future<BillPaysResponse> getDriverBills(
     BuildContext context,
   ) async {
@@ -74,9 +104,7 @@ class ApiServiceBillPays {
     final params = <String, dynamic>{
       'driver_id': cubit.currentDriverId,
       'from_date': cubit.currentFromDateController.text,
-      'to_date': DateTime.parse(cubit.currentToDateController.text)
-          .toString()
-          .substring(0, 10),
+      'to_date': cubit.currentToDateController.text
     };
     return await _dio
         .get(

@@ -2,7 +2,6 @@ import 'package:Orange_Express/feature/bill_pays/UI/widgets/billpays_search_widg
 import 'package:Orange_Express/feature/bill_pays/UI/widgets/billpays_table_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/Theming/colors.dart';
 import '../../../core/helpers/main_class.dart';

@@ -1,4 +1,5 @@
 import 'package:Orange_Express/core/Theming/styles.dart';
+import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:Orange_Express/feature/traders/UI/widgets/trader_footer_widget.dart';
 import 'package:Orange_Express/feature/traders/UI/widgets/trader_search_widget.dart';
 import 'package:Orange_Express/feature/traders/UI/widgets/traders_table_widget.dart';
@@ -19,6 +20,7 @@ class TradersPage extends StatefulWidget {
 class _TradersPageState extends State<TradersPage> {
   @override
   void initState() {
+    MainClass.perPage = 10;
     super.initState();
     setState(() {
       context.read<TradersCubit>().getTraders(context, 0, '');

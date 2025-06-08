@@ -99,6 +99,7 @@ class _PersonEditDialogState extends State<PersonEditDialog> {
                                 color: ColorManager.mainBlack,
                                 fontWeight: FontWeight.w500)),
                         AppFormTextField(
+                            onSubmit: (value) {},
                             hintStyle:
                                 TextStyles.titleLargeDark(context).copyWith(
                               color: ColorManager.subTitleColor,
@@ -128,6 +129,7 @@ class _PersonEditDialogState extends State<PersonEditDialog> {
                                 color: ColorManager.mainBlack,
                                 fontWeight: FontWeight.w500)),
                         AppFormTextField(
+                            onSubmit: (value) {},
                             hintStyle:
                                 TextStyles.titleLargeDark(context).copyWith(
                               color: ColorManager.subTitleColor,
@@ -158,6 +160,7 @@ class _PersonEditDialogState extends State<PersonEditDialog> {
                                 fontWeight: FontWeight.w500)),
                         spacingVertical(8.0.w),
                         AppFormTextField(
+                            onSubmit: (value) {},
                             controller: (widget.isTrader)
                                 ? cubitTrader.passController
                                 : cubitDriver.passController,

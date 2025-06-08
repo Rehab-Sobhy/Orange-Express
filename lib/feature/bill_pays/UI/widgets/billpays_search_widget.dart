@@ -106,6 +106,7 @@ class BillPayssearchWidget extends StatelessWidget {
                                             });
                                           },
                                           child: AppFormTextField(
+                                              onSubmit: (value) {},
                                               onChanged: (value) {},
                                               controller: context
                                                   .read<BillPaysCubit>()
@@ -168,6 +169,7 @@ class BillPayssearchWidget extends StatelessWidget {
                                             });
                                           },
                                           child: AppFormTextField(
+                                              onSubmit: (value) {},
                                               onChanged: (value) {},
                                               controller: context
                                                   .read<BillPaysCubit>()
@@ -203,7 +205,8 @@ class BillPayssearchWidget extends StatelessWidget {
                         Expanded(
                           flex: 1,
                           child: AppFormTextField(
-                              hintText: 'إبحث برقم الكوبون',
+                              onSubmit: (value) {},
+                              hintText: 'إبحث هنا',
                               hintStyle:
                                   TextStyles.titleLargeDark(context).copyWith(
                                 color: ColorManager.subTitleColor,

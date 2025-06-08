@@ -80,6 +80,7 @@ class _SettingsPageState extends State<SettingsPage> {
                                 ),
                                 Expanded(
                                     child: AppFormTextField(
+                                        onSubmit: (value) {},
                                         controller: cubit.nameController,
                                         hintText: 'اسم الشركة',
                                         validator: (value) {
@@ -122,6 +123,7 @@ class _SettingsPageState extends State<SettingsPage> {
                                 ),
                                 Expanded(
                                     child: AppFormTextField(
+                                        onSubmit: (value) {},
                                         controller: cubit.phoneController,
                                         hintText: 'رقم الدخـول',
                                         validator: (value) {
@@ -164,6 +166,7 @@ class _SettingsPageState extends State<SettingsPage> {
                                 ),
                                 Expanded(
                                     child: AppFormTextField(
+                                        onSubmit: (value) {},
                                         controller: cubit.passController,
                                         isObscureText: true,
                                         hintText: 'كلمة السر',
@@ -207,6 +210,7 @@ class _SettingsPageState extends State<SettingsPage> {
                                 ),
                                 Expanded(
                                     child: AppFormTextField(
+                                        onSubmit: (value) {},
                                         controller:
                                             cubit.phoneNumbersController,
                                         hintText: 'أرقام الموبايل',
@@ -249,6 +253,7 @@ class _SettingsPageState extends State<SettingsPage> {
                                   ),
                                 ),
                                 AppFormTextField(
+                                    onSubmit: (value) {},
                                     controller: cubit.addressController,
                                     hintText: 'العنـــوان',
                                     validator: (value) {

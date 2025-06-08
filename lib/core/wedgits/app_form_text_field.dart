@@ -6,6 +6,7 @@ import '../Theming/colors.dart';
 import '../Theming/styles.dart';
 
 class AppFormTextField extends StatelessWidget {
+  final TextInputAction? textInputAction;
   final EdgeInsetsGeometry? contentPadding;
   final double? borderRadius;
   final InputBorder? focusedBorder;
@@ -21,9 +22,12 @@ class AppFormTextField extends StatelessWidget {
   final TextEditingController? controller;
   final Function(String?) validator;
   final Function(String?) onChanged;
+  final Function(String?) onSubmit;
+
   final TextInputType? keyboardType;
   final bool? enabled;
   final List<TextInputFormatter>? inputFormatters;
+  final FocusNode? focus;
 
   const AppFormTextField({
     super.key,
@@ -45,11 +49,16 @@ class AppFormTextField extends StatelessWidget {
     this.inputFormatters,
     required this.onChanged,
     this.maxLines,
+    this.focus,
+    required this.onSubmit,
+    this.textInputAction,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onFieldSubmitted: (value) => onSubmit(value),
+      focusNode: focus,
       enabled: enabled ?? true,
       maxLines: maxLines ?? 1,
       onChanged: (value) => onChanged(value),

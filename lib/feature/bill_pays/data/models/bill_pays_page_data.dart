@@ -23,6 +23,7 @@ class BillPaysPageData {
   final String? status;
   final int? pay_type;
   final int? is_finished;
+  final int? delay_counter;
   BillPaysPageData({
     this.id,
     this.vedor_id,
@@ -43,6 +44,7 @@ class BillPaysPageData {
     this.status,
     this.pay_type,
     this.is_finished,
+    this.delay_counter,
   });
 
   factory BillPaysPageData.fromJson(Map<String, dynamic> json) =>

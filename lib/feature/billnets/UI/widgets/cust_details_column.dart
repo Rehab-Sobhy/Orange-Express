@@ -10,7 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../bill_pays/logic/cubit/bill_pays_cubit.dart';
 import '../../../bill_pays/logic/states/bill_pays_states.dart';
 
-class CustDetailsColumn extends StatelessWidget {
+class CustDetailsColumn extends StatefulWidget {
   final int? index;
   final bool isTrader;
   const CustDetailsColumn({
@@ -20,9 +20,35 @@ class CustDetailsColumn extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  State<CustDetailsColumn> createState() => _CustDetailsColumnState();
+}
+
+class _CustDetailsColumnState extends State<CustDetailsColumn> {
+  bool isChecked = false;
+  @override
+  void initState() {
     var cubit = context.read<BillPaysCubit>();
     var data = cubit.billpaysResponse!.data!;
+
+    super.initState();
+    if (!cubit.checkedItems.contains(data[widget.index!].id!)) {
+      if (cubit.selectAll) {
+        if (!cubit.checkedItems.contains(data[widget.index!].id!)) {
+          cubit.checkedItems.add(data[widget.index!].id!);
+        }
+      }
+      isChecked = cubit.selectAll;
+    } else {
+      isChecked = !isChecked;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    var cubit = context.read<BillPaysCubit>();
+
+    var data = cubit.billpaysResponse!.data!;
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -33,13 +59,57 @@ class CustDetailsColumn extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text('بيان الطلبية',
-                  style: TextStyles.headlineSmallDark(context).copyWith(
-                      color: ColorManager.darkOrange,
-                      fontWeight: FontWeight.w500)),
+              BlocBuilder<BillPaysCubit, BillPaysStates>(
+                builder: (context, state) => Visibility(
+                  visible: context.read<BillPaysCubit>().isFinishedFilter != 2,
+                  child: InkWell(
+                    onTap: () {
+                      isChecked = !isChecked;
+                      if (isChecked == true) {
+                        context
+                            .read<BillPaysCubit>()
+                            .checkedItems
+                            .add(data[widget.index!].id!);
+                      } else {
+                        context
+                            .read<BillPaysCubit>()
+                            .checkedItems
+                            .remove(data[widget.index!].id!);
+                      }
+                      setState(() {});
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Visibility(
+                          visible:
+                              context.read<BillPaysCubit>().isFinishedFilter !=
+                                  -1,
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 8.0),
+                            child: Checkbox(
+                                activeColor: ColorManager.darkOrange,
+                                value: isChecked,
+                                onChanged: (value) {}),
+                          ),
+                        ),
+                        Text(
+                            '${context.read<BillPaysCubit>().isFinishedFilter != -1 ? 'تحديد' : 'بيـــان'} الطلبية',
+                            style: TextStyles.headlineSmallDark(context)
+                                .copyWith(
+                                    color: isChecked
+                                        ? ColorManager.darkOrange
+                                        : ColorManager.mediumGrey,
+                                    fontWeight: FontWeight.w500)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
               Spacer(),
               Visibility(
-                visible: !isTrader,
+                visible: !widget.isTrader,
                 child: BlocBuilder<BillPaysCubit, BillPaysStates>(
                   builder: (context, state) => state is BillPaysStatesLoading
                       ? const CircularProgressIndicator()
@@ -49,10 +119,12 @@ class CustDetailsColumn extends StatelessWidget {
                           ),
                           child: InkWell(
                             onTap: () {
-                              if (cubit.exportList.contains(data[index!].id!)) {
-                                cubit.removeFromExportList(data[index!].id!);
+                              if (cubit.exportList
+                                  .contains(data[widget.index!].id!)) {
+                                cubit.removeFromExportList(
+                                    data[widget.index!].id!);
                               } else {
-                                cubit.addToExportList(data[index!].id!);
+                                cubit.addToExportList(data[widget.index!].id!);
                               }
                             },
                             child: Padding(
@@ -61,13 +133,13 @@ class CustDetailsColumn extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     Icon(
-                                      (cubit.exportList
-                                              .contains(data[index!].id!))
+                                      (cubit.exportList.contains(
+                                              data[widget.index!].id!))
                                           ? Icons.check_box
                                           : Icons.check_box_outline_blank,
                                       size: 7.sp,
-                                      color: (cubit.exportList
-                                              .contains(data[index!].id!))
+                                      color: (cubit.exportList.contains(
+                                              data[widget.index!].id!))
                                           ? ColorManager.darkOrange
                                           : ColorManager.mediumGrey,
                                     ),
@@ -76,7 +148,7 @@ class CustDetailsColumn extends StatelessWidget {
                                       style: TextStyles.titleLargeDark(context)
                                           .copyWith(
                                               color: (cubit.exportList.contains(
-                                                      data[index!].id!))
+                                                      data[widget.index!].id!))
                                                   ? ColorManager.darkOrange
                                                   : ColorManager.mediumGrey),
                                     ),
@@ -87,7 +159,7 @@ class CustDetailsColumn extends StatelessWidget {
                 ),
               ),
               Visibility(
-                visible: !isTrader,
+                visible: !widget.isTrader,
                 child: InkWell(
                   onTap: () async {
                     await MainClass.showDeleteMessageDialog(
@@ -98,43 +170,45 @@ class CustDetailsColumn extends StatelessWidget {
                         .then((value) async {
                       if (value == true) {
                         var cubit = context.read<BillAddCubit>();
-                        cubit.vendorId = data[index!].vedor_id ?? 0;
-                        cubit.currPayType = data[index!].pay_type ?? 0;
+                        cubit.vendorId = data[widget.index!].vedor_id ?? 0;
+                        cubit.currPayType = data[widget.index!].pay_type ?? 0;
                         cubit.vendorTextController.text =
-                            data[index!].vendor_name ?? '';
+                            data[widget.index!].vendor_name ?? '';
                         cubit.cobonNumberTextController.text =
-                            data[index!].cobon_number ?? '';
+                            data[widget.index!].cobon_number ?? '';
                         cubit.recieverTextController.text =
-                            data[index!].receiver ?? '';
+                            data[widget.index!].receiver ?? '';
                         cubit.recieverPhoneTextController.text =
-                            data[index!].receiver_phone ?? '';
+                            data[widget.index!].receiver_phone ?? '';
                         cubit.emaraTextController.text =
-                            data[index!].emira ?? '';
-                        cubit.areaTextController.text = data[index!].area ?? '';
+                            data[widget.index!].emira ?? '';
+                        cubit.areaTextController.text =
+                            data[widget.index!].area ?? '';
                         cubit.orderFeeTextController.text =
-                            '${data[index!].order_fees ?? 0}';
+                            '${data[widget.index!].order_fees ?? 0}';
                         cubit.deliveryTextController.text =
-                            '${data[index!].delivery_fees ?? 0}';
+                            '${data[widget.index!].delivery_fees ?? 0}';
                         cubit.totalTextController.text =
-                            '${data[index!].total ?? 0}';
+                            '${data[widget.index!].total ?? 0}';
                         cubit.notesTextController.text =
-                            data[index!].notes ?? '';
+                            data[widget.index!].notes ?? '';
                         cubit.billDateTextController.text =
-                            data[index!].date ?? '';
-                        cubit.driverId = data[index!].driver_id ?? 0;
+                            data[widget.index!].date ?? '';
+                        cubit.driverId = data[widget.index!].driver_id ?? 0;
                         cubit.driverNameTextController.text =
-                            data[index!].driver_name ?? '';
+                            data[widget.index!].driver_name ?? '';
 
-                        MainClass.currBillId = data[index!].id ?? 0;
+                        MainClass.currBillId = data[widget.index!].id ?? 0;
                         MainClass.currBillState =
-                            data[index!].status ?? 'Pending';
+                            data[widget.index!].status ?? 'Pending';
                         cubit.currIsFinished =
-                            data[index!].is_finished == 0 ? 1 : 0;
+                            data[widget.index!].is_finished == 0 ? 1 : 0;
                         await cubit.updateBillPay(context).then((value) {
                           //
                           if (value) {
                             context.read<BillPaysCubit>().getBillPays(context);
-                            //MainClass.currGettingpage = 1;
+                            cubit.currIsFinished = 0;
+
                             //context.read<BillPaysCubit>().getBillPays(context);
                             MainClass.showMessageSnack(
                                 context,
@@ -152,18 +226,20 @@ class CustDetailsColumn extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Icon(
-                            data[index!].is_finished == 0
+                            data[widget.index!].is_finished == 0
                                 ? Icons.check_box_outline_blank
                                 : Icons.check_box,
                             size: 7.sp,
-                            color: data[index!].is_finished == 0
+                            color: data[widget.index!].is_finished == 0
                                 ? ColorManager.mediumGrey
                                 : ColorManager.darkOrange,
                           ),
                           Text(
-                            data[index!].is_finished == 0 ? 'غير خالص' : 'خالص',
+                            data[widget.index!].is_finished == 0
+                                ? 'غير خالص'
+                                : 'خالص',
                             style: TextStyles.titleLargeDark(context).copyWith(
-                                color: data[index!].is_finished == 0
+                                color: data[widget.index!].is_finished == 0
                                     ? ColorManager.mediumGrey
                                     : ColorManager.darkOrange),
                           ),
@@ -183,7 +259,7 @@ class CustDetailsColumn extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
-                    flex: 2,
+                    flex: 1,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -209,9 +285,10 @@ class CustDetailsColumn extends StatelessWidget {
                                     padding: const EdgeInsets.all(4.0),
                                     child: FittedBox(
                                       child: Text(
-                                          data[index!].receiver == null
+                                          data[widget.index!].receiver == null
                                               ? ''
-                                              : data[index!].receiver![0],
+                                              : data[widget.index!]
+                                                  .receiver![0],
                                           style:
                                               TextStyles.titleLargeDark(context)
                                                   .copyWith(
@@ -222,7 +299,7 @@ class CustDetailsColumn extends StatelessWidget {
                                 ),
                               ),
                               Expanded(
-                                child: Text(data[index!].receiver ?? '',
+                                child: Text(data[widget.index!].receiver ?? '',
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyles.titleLargeDark(context)
                                         .copyWith(
@@ -244,7 +321,7 @@ class CustDetailsColumn extends StatelessWidget {
                             style: TextStyles.tableHeader(context)),
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 16.0),
-                          child: Text(data[index!].receiver_phone ?? '',
+                          child: Text(data[widget.index!].receiver_phone ?? '',
                               style: TextStyles.titleLargeDark(context)
                                   .copyWith(color: ColorManager.subTitleColor)),
                         ),
@@ -264,7 +341,7 @@ class CustDetailsColumn extends StatelessWidget {
                               context
                                       .read<BillPaysCubit>()
                                       .billpaysResponse!
-                                      .data![index!]
+                                      .data![widget.index!]
                                       .emira ??
                                   '',
                               style: TextStyles.titleLargeDark(context)
@@ -286,7 +363,7 @@ class CustDetailsColumn extends StatelessWidget {
                               context
                                       .read<BillPaysCubit>()
                                       .billpaysResponse!
-                                      .data![index!]
+                                      .data![widget.index!]
                                       .area ??
                                   '',
                               style: TextStyles.titleLargeDark(context)
@@ -314,29 +391,9 @@ class CustDetailsColumn extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              // Padding(
-                              //   padding:
-                              //       const EdgeInsets.symmetric(horizontal: 8.0),
-                              //   child: Container(
-                              //     decoration: BoxDecoration(
-                              //       shape: BoxShape.circle,
-                              //       color: ColorManager.accountBackColor,
-                              //     ),
-                              //     height: 45.h,
-                              //     width: 15.w,
-                              //     child: Center(
-                              //       child: Text(
-                              //           data[index!].vendor_name == null
-                              //               ? ''
-                              //               : data[index!].receiver![0],
-                              //           style: TextStyles.headlineSmallLight(
-                              //               context)),
-                              //     ),
-                              //   ),
-                              // ),
-
                               Expanded(
-                                child: Text(data[index!].vendor_name ?? '',
+                                child: Text(
+                                    data[widget.index!].vendor_name ?? '',
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyles.titleLargeDark(context)
                                         .copyWith(
@@ -358,14 +415,48 @@ class CustDetailsColumn extends StatelessWidget {
                             style: TextStyles.tableHeader(context)),
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 16.0),
-                          child: Text(data[index!].driver_name ?? '',
+                          child: Text(data[widget.index!].driver_name ?? '',
                               style: TextStyles.titleLargeDark(context)
                                   .copyWith(color: ColorManager.subTitleColor)),
                         ),
                       ],
                     ),
                   ),
-                  Spacer(),
+                  Expanded(
+                    flex: 2,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('تاريخ التسجيل',
+                            style: TextStyles.tableHeader(context)),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 16.0),
+                          child: Text(data[widget.index!].date ?? '',
+                              style: TextStyles.titleLargeDark(context)
+                                  .copyWith(color: ColorManager.subTitleColor)),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('مرات التأجيل',
+                            style: TextStyles.tableHeader(context)),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 16.0),
+                          child: Text(
+                              '${data[widget.index!].delay_counter ?? '0'}',
+                              style: TextStyles.titleLargeDark(context)
+                                  .copyWith(color: ColorManager.subTitleColor)),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ],

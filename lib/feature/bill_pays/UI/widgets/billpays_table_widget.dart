@@ -387,6 +387,10 @@ class _BillPayssTableWidgetState extends State<BillPayssTableWidget> {
                                   cubit.currPayType = widget.billPaysResponse
                                           .data![index].pay_type ??
                                       0;
+                                  cubit.currIsFinished = widget.billPaysResponse
+                                          .data![index].is_finished ??
+                                      0;
+                                  cubit.countCost();
                                   MainClass.pageController
                                       .jumpToPage(MainClass.currPageIndex);
                                 },

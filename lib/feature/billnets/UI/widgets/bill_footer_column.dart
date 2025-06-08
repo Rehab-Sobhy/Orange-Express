@@ -1,7 +1,6 @@
 import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/Theming/styles.dart';
 import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
-import 'package:Orange_Express/core/networking/api_constants.dart';
 import 'package:Orange_Express/core/wedgits/app_form_text_field.dart';
 import 'package:Orange_Express/feature/bill_add/logic/cubit/bill_add_cubit.dart';
 import 'package:flutter/material.dart';
@@ -33,6 +32,7 @@ class BillFooterColumn extends StatelessWidget {
               spacingVertical(8.0.h),
               Expanded(
                 child: AppFormTextField(
+                  onSubmit: (value) {},
                   enabled: false,
                   controller: context.read<BillAddCubit>().notesTextController,
                   focusedBorder: OutlineInputBorder(

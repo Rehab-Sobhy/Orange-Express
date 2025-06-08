@@ -33,10 +33,7 @@ class AppTextButton extends StatelessWidget {
       height: buttHeight ?? MediaQuery.of(context).size.height * 0.05.h,
       child: TextButton.icon(
         icon: icon ?? const SizedBox(),
-        label: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: buttonText ?? SizedBox(),
-        ),
+        label: buttonText ?? SizedBox(),
         style: ButtonStyle(
           elevation: WidgetStateProperty.all(5.0),
           side: WidgetStateProperty.all(BorderSide(

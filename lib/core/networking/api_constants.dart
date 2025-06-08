@@ -1,7 +1,7 @@
 class ApiConstants {
   //static const String apiBaseUrlApi = "http://127.0.0.1:8000/";
 
-  static const String apiBaseUrl = "https://orangeexpress.site/";
+  static const String orangeexpress_BaseUrl = "https://orangeexpress.site/";
   static const String apiUserLogin = "api/login";
   static const String apiHomeDate = "api/home?date";
   static const String apiGetTradres = "api/vendors";
@@ -16,6 +16,7 @@ class ApiConstants {
   static const String apiGetNotifications = "api/notifications";
   static const String apiNotificationsIsRead = "api/notifications/is-read";
   static const String apiGetDriverBills = "api/driver/invoice";
+  static const String apiFinishMultiBills = "api/invoices/is_finished";
 }
 
 class ApiErrors {
@@ -34,4 +35,11 @@ class ApiErrors {
   static const String loadingMessage = "loading_message";
   static const String retryAgainMessage = "retry_again_message";
   static const String ok = "Ok";
+}
+
+class imageLinks {
+  static List<String> orangeexpress_Login_LogoLink = [
+    "assets/images/login_logo.png"
+  ];
+  static List<String> orangeexpress_App_LogoLink = ["assets/svgs/app_logo.svg"];
 }

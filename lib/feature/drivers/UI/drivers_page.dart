@@ -1,3 +1,4 @@
+import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:Orange_Express/feature/drivers/UI/widgets/driver_footer_widget.dart';
 import 'package:Orange_Express/feature/drivers/UI/widgets/driver_search_widget.dart';
 import 'package:Orange_Express/feature/drivers/UI/widgets/drivers_table_widget.dart';
@@ -19,6 +20,7 @@ class DriversPage extends StatefulWidget {
 class _DriversPageState extends State<DriversPage> {
   @override
   void initState() {
+    MainClass.perPage = 10;
     setState(() {
       context.read<DriversCubit>().getDrivers(context, 0, '');
     });

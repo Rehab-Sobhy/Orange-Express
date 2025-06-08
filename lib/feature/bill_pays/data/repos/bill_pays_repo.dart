@@ -31,4 +31,15 @@ class BillPaysRepo {
       return ApiResult.failure(ErrorHandler.handle(e));
     }
   }
+
+  Future<ApiResult<bool>> finishMultiBills(BuildContext context) async {
+    try {
+      final response = await _apiService.finishMultiBills(context);
+
+      return ApiResult.success(response);
+    } catch (e) {
+      print(e);
+      return ApiResult.failure(ErrorHandler.handle(e));
+    }
+  }
 }

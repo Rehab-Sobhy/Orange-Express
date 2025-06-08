@@ -4,6 +4,7 @@ import 'package:Orange_Express/core/Theming/colors.dart';
 import 'package:Orange_Express/core/helpers/extensions.dart';
 import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
+import 'package:Orange_Express/core/networking/api_constants.dart';
 import 'package:Orange_Express/core/wedgits/app_form_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -59,11 +60,13 @@ class _LoginScreenState extends State<LoginScreen> {
                                     child: Container(
                                       width: 50.w,
                                       height: 40.h,
-                                      decoration: const BoxDecoration(
+                                      decoration: BoxDecoration(
                                           color: ColorManager.mainGreen,
                                           image: DecorationImage(
                                               image: AssetImage(
-                                                'assets/images/login_logo.png',
+                                                imageLinks
+                                                        .orangeexpress_Login_LogoLink[
+                                                    MainClass.custIndex],
                                               ),
                                               fit: BoxFit.fill)),
                                     ),
@@ -82,6 +85,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                               color: ColorManager.mainBlack)),
                                   spacingVertical(2.0.w),
                                   AppFormTextField(
+                                      onSubmit: (_) {},
                                       inputStyle:
                                           TextStyles.titleLargeDark(context)
                                               .copyWith(
@@ -107,6 +111,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                               color: ColorManager.mainBlack)),
                                   spacingVertical(2.0.w),
                                   AppFormTextField(
+                                      onSubmit: (_) {},
                                       inputStyle:
                                           TextStyles.titleLargeDark(context)
                                               .copyWith(
@@ -202,27 +207,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ),
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(
-                                    bottom: 45.0, left: 45.0),
-                                child: SvgPicture.asset(
-                                  'assets/svgs/app_logo.svg',
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.3.w,
-                                  height: MediaQuery.of(context).size.height *
-                                      0.1.h,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
+                      Positioned(
+                        bottom: 20.h,
+                        left: 20.w,
+                        child: SvgPicture.asset(
+                          imageLinks
+                              .orangeexpress_App_LogoLink[MainClass.custIndex],
+                          width: MediaQuery.of(context).size.width * 0.3.w,
+                          height: MediaQuery.of(context).size.height * 0.2.h,
+                        ),
                       )
                     ],
                   ),

@@ -1,5 +1,6 @@
 import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
+import 'package:Orange_Express/core/networking/api_constants.dart';
 import 'package:Orange_Express/feature/bill_pays/logic/cubit/bill_pays_cubit.dart';
 import 'package:Orange_Express/feature/home/UI/widgets/home_header_widget.dart';
 import 'package:Orange_Express/feature/notifications/logic/notify_cubit.dart';
@@ -56,12 +57,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   width: 300,
                   child: Column(
                     children: [
-                      Container(
+                      SvgPicture.asset(
+                        imageLinks
+                            .orangeexpress_App_LogoLink[MainClass.custIndex],
+                        width: MediaQuery.of(context).size.width * 0.3.w,
                         height: MediaQuery.of(context).size.height * 0.12.h,
-                        decoration: BoxDecoration(
-                            image: DecorationImage(
-                          image: AssetImage('assets/images/app_logo.png'),
-                        )),
+                        colorFilter: ColorFilter.mode(
+                          ColorManager.mainGreen,
+                          BlendMode.srcIn,
+                        ),
                       ),
                       spacingVertical(
                           MediaQuery.of(context).size.height * 0.005.h),
@@ -181,7 +185,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   _getToPage(int index) async {
-    var cubit;
+    BillPaysCubit cubit;
     switch (index) {
       case 0:
         MainClass.isDataLoaded = false;

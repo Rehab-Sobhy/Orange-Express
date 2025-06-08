@@ -29,6 +29,7 @@ class TraderSearchWidget extends StatelessWidget {
                 horizontal: 16.0,
               ),
               child: AppFormTextField(
+                  onSubmit: (value) {},
                   suffixIcon: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: const Icon(

@@ -1,7 +1,7 @@
+import 'package:Orange_Express/core/networking/api_constants.dart';
 import 'package:Orange_Express/core/wedgits/app_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import '../../feature/bill_add/UI/bill_add_Page.dart';
 import '../../feature/bill_pays/UI/billpays_page.dart';
 import '../../feature/billnets/UI/bill_net_page.dart';
@@ -101,6 +101,8 @@ class MainClass {
   static int currGettingpage = 1;
 
   static List<int> currFinished = [];
+
+  static int custIndex = 0; //0 for Orange Express, 1
 
   //static String defaultImageLink = 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png';
 

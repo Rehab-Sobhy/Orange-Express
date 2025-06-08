@@ -57,6 +57,10 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
 
   bool fromNet = false;
 
+  List<int> checkedItems = [];
+
+  bool selectAll = true;
+
   Future<BillPaysResponse> getBillPays(
     BuildContext context,
   ) async {
@@ -74,6 +78,16 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
       emit(BillPaysStates.error(error: 'Error: $e'));
     }
     return billpaysResponse ?? BillPaysResponse();
+  }
+
+  Future<bool?> finishMultiBills(BuildContext context) async {
+    try {
+      return await _billpaysRepo.finishMultiBills(context).then((value) {
+        return value.whenOrNull(success: (data) => data);
+      });
+    } catch (e) {
+      emit(BillPaysStates.error(error: 'Error: $e'));
+    }
   }
 
   void getDriverBills(BuildContext context) {
@@ -198,14 +212,15 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                         pw.SizedBox(height: 10),
                         pw.Table(
                             columnWidths: const <int, pw.TableColumnWidth>{
-                              0: pw.FixedColumnWidth(100.0),
+                              0: pw.FixedColumnWidth(120),
                               1: pw.FixedColumnWidth(55),
                               2: pw.FixedColumnWidth(55),
                               3: pw.FixedColumnWidth(55),
-                              4: pw.FixedColumnWidth(150),
+                              4: pw.FixedColumnWidth(55),
                               5: pw.FixedColumnWidth(100),
-                              6: pw.FixedColumnWidth(100),
+                              6: pw.FixedColumnWidth(60),
                               7: pw.FixedColumnWidth(60),
+                              8: pw.FixedColumnWidth(60),
                             },
                             border: pw.TableBorder.all(
                               color: PdfColors.black,
@@ -250,6 +265,16 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                   padding: pw.EdgeInsets.symmetric(
                                       horizontal: 4, vertical: 4),
                                   child: pw.Text('قيمة\nالطلبية',
+                                      textAlign: pw.TextAlign.center,
+                                      style: pw.TextStyle(
+                                          font: font,
+                                          fontSize: 12,
+                                          fontWeight: pw.FontWeight.bold)),
+                                ),
+                                pw.Padding(
+                                  padding: pw.EdgeInsets.symmetric(
+                                      horizontal: 4, vertical: 4),
+                                  child: pw.Text('مرات التأجيل',
                                       textAlign: pw.TextAlign.center,
                                       style: pw.TextStyle(
                                           font: font,
@@ -304,7 +329,7 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                         textAlign: pw.TextAlign.center,
                                         style: pw.TextStyle(
                                             font: font,
-                                            fontSize: 12,
+                                            fontSize: 11,
                                             fontWeight: pw.FontWeight.bold)))
                               ]),
                               ...List.generate(16, (index) {
@@ -383,8 +408,20 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                                     pw.FontWeight.normal)),
                                       ),
                                       pw.Padding(
+                                        padding: pw.EdgeInsets.symmetric(
+                                            horizontal: 4, vertical: 4),
+                                        child: pw.Text(
+                                            '${response.data![index].delay_counter ?? 0}',
+                                            textAlign: pw.TextAlign.center,
+                                            style: pw.TextStyle(
+                                                font: font,
+                                                fontSize: 10,
+                                                fontWeight:
+                                                    pw.FontWeight.normal)),
+                                      ),
+                                      pw.Padding(
                                           padding: pw.EdgeInsets.symmetric(
-                                              horizontal: 4, vertical: 4),
+                                              vertical: 4),
                                           child: pw.Column(
                                               mainAxisAlignment: pw
                                                   .MainAxisAlignment
@@ -392,32 +429,41 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                               crossAxisAlignment:
                                                   pw.CrossAxisAlignment.start,
                                               children: [
-                                                pw.Text(
-                                                    response.data![index]
-                                                            .receiver ??
-                                                        '',
-                                                    style: pw.TextStyle(
-                                                        font: font,
-                                                        fontSize: 10,
-                                                        fontWeight: pw
-                                                            .FontWeight.normal),
-                                                    overflow:
-                                                        pw.TextOverflow.clip,
-                                                    maxLines: 1),
-                                                pw.Text(
-                                                    response.data![index]
-                                                            .receiver_phone ??
-                                                        '',
-                                                    style: pw.TextStyle(
-                                                        font: font,
-                                                        fontSize: 10,
-                                                        fontWeight: pw
-                                                            .FontWeight
-                                                            .normal)),
+                                                pw.Padding(
+                                                    padding:
+                                                        pw.EdgeInsets.symmetric(
+                                                            horizontal: 4),
+                                                    child: pw.Text(
+                                                        response.data![index]
+                                                                .receiver ??
+                                                            '',
+                                                        style: pw.TextStyle(
+                                                            font: font,
+                                                            fontSize: 10,
+                                                            fontWeight: pw
+                                                                .FontWeight
+                                                                .normal),
+                                                        overflow: pw
+                                                            .TextOverflow.clip,
+                                                        maxLines: 1)),
+                                                pw.Padding(
+                                                    padding:
+                                                        pw.EdgeInsets.symmetric(
+                                                            horizontal: 4),
+                                                    child: pw.Text(
+                                                        response.data![index]
+                                                                .receiver_phone ??
+                                                            '',
+                                                        style: pw.TextStyle(
+                                                            font: font,
+                                                            fontSize: 10,
+                                                            fontWeight: pw
+                                                                .FontWeight
+                                                                .normal))),
                                               ])),
                                       pw.Padding(
                                           padding: pw.EdgeInsets.symmetric(
-                                              horizontal: 4, vertical: 4),
+                                              vertical: 4),
                                           child: pw.Column(
                                               mainAxisAlignment: pw
                                                   .MainAxisAlignment
@@ -425,28 +471,38 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                               crossAxisAlignment:
                                                   pw.CrossAxisAlignment.start,
                                               children: [
-                                                pw.Text(
-                                                    response.data![index]
-                                                            .emira ??
-                                                        '',
-                                                    style: pw.TextStyle(
-                                                        font: font,
-                                                        fontSize: 10,
-                                                        fontWeight: pw
-                                                            .FontWeight
-                                                            .normal)),
-                                                pw.Text(
-                                                    response.data![index]
-                                                            .area ??
-                                                        '',
-                                                    style: pw.TextStyle(
-                                                        font: font,
-                                                        fontSize: 10,
-                                                        fontWeight: pw
-                                                            .FontWeight.normal),
-                                                    overflow:
-                                                        pw.TextOverflow.clip,
-                                                    maxLines: 1),
+                                                pw.Padding(
+                                                    padding:
+                                                        pw.EdgeInsets.symmetric(
+                                                            horizontal: 4),
+                                                    child: pw.Text(
+                                                        response.data![index]
+                                                                .emira ??
+                                                            '',
+                                                        style: pw.TextStyle(
+                                                            font: font,
+                                                            fontSize: 10,
+                                                            fontWeight: pw
+                                                                .FontWeight
+                                                                .normal))),
+                                                pw.Padding(
+                                                  padding:
+                                                      pw.EdgeInsets.symmetric(
+                                                          horizontal: 4),
+                                                  child: pw.Text(
+                                                      response.data![index]
+                                                              .area ??
+                                                          '',
+                                                      style: pw.TextStyle(
+                                                          font: font,
+                                                          fontSize: 10,
+                                                          fontWeight: pw
+                                                              .FontWeight
+                                                              .normal),
+                                                      overflow:
+                                                          pw.TextOverflow.clip,
+                                                      maxLines: 1),
+                                                )
                                               ])),
                                       pw.Padding(
                                         padding: pw.EdgeInsets.symmetric(
@@ -475,7 +531,7 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                       )
                                     ]);
                               }),
-                              (page == pageCount)
+                              (page != pageCount - 1)
                                   ? pw.TableRow(children: [])
                                   : pw.TableRow(children: [
                                       pw.Padding(
@@ -534,7 +590,18 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                                 fontSize: 10,
                                                 fontWeight:
                                                     pw.FontWeight.normal)),
-                                      )
+                                      ),
+                                      pw.Padding(
+                                        padding: pw.EdgeInsets.symmetric(
+                                            horizontal: 4, vertical: 4),
+                                        child: pw.Text('',
+                                            textAlign: pw.TextAlign.center,
+                                            style: pw.TextStyle(
+                                                font: font,
+                                                fontSize: 10,
+                                                fontWeight:
+                                                    pw.FontWeight.normal)),
+                                      ),
                                     ])
                             ]),
                       ]));
@@ -639,7 +706,7 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                 text: pw.TextSpan(
                                     children: [
                               pw.TextSpan(
-                                  text: 'كشف حساب السيد / ',
+                                  text: 'كشف حركة مندوب للسيد / ',
                                   style: pw.TextStyle(
                                       font: font,
                                       fontSize: 12,
@@ -658,7 +725,7 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                       fontWeight: pw.FontWeight.bold)),
                               pw.TextSpan(
                                   text: billsCubit
-                                      .currentNetFromDateController.text
+                                      .currentFromDateController.text
                                       .substring(0, 10),
                                   style: pw.TextStyle(
                                       font: font,
@@ -671,8 +738,7 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                       fontSize: 12,
                                       fontWeight: pw.FontWeight.bold)),
                               pw.TextSpan(
-                                  text: billsCubit
-                                      .currentNetToDateController.text
+                                  text: billsCubit.currentToDateController.text
                                       .substring(0, 10),
                                   style: pw.TextStyle(
                                       font: font,
@@ -688,11 +754,12 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                             columnWidths: const <int, pw.TableColumnWidth>{
                               0: pw.FixedColumnWidth(100.0),
                               1: pw.FixedColumnWidth(55),
-                              2: pw.FixedColumnWidth(100),
-                              3: pw.FixedColumnWidth(65),
+                              2: pw.FixedColumnWidth(60),
+                              3: pw.FixedColumnWidth(100),
                               4: pw.FixedColumnWidth(100),
-                              5: pw.FixedColumnWidth(60),
-                              6: pw.FixedColumnWidth(60),
+                              5: pw.FixedColumnWidth(100),
+                              6: pw.FixedColumnWidth(80),
+                              7: pw.FixedColumnWidth(60),
                             },
                             border: pw.TableBorder.all(
                               color: PdfColors.black,
@@ -713,30 +780,20 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                               fontSize: 12,
                                               fontWeight: pw.FontWeight.bold))
                                     ]),
-                                // pw.Padding(
-                                //   padding: pw.EdgeInsets.symmetric(
-                                //       horizontal: 4, vertical: 4),
-                                //   child: pw.Text('باقى\nالقيمة',
-                                //       textAlign: pw.TextAlign.center,
-                                //       style: pw.TextStyle(
-                                //           font: font,
-                                //           fontSize: 12,
-                                //           fontWeight: pw.FontWeight.bold)),
-                                // ),
-                                // pw.Padding(
-                                //   padding: pw.EdgeInsets.symmetric(
-                                //       horizontal: 4, vertical: 4),
-                                //   child: pw.Text('قيمة\nالتوصيل',
-                                //       textAlign: pw.TextAlign.center,
-                                //       style: pw.TextStyle(
-                                //           font: font,
-                                //           fontSize: 12,
-                                //           fontWeight: pw.FontWeight.bold)),
-                                // ),
                                 pw.Padding(
                                   padding: pw.EdgeInsets.symmetric(
                                       horizontal: 4, vertical: 4),
                                   child: pw.Text('قيمة\nالطلبية',
+                                      textAlign: pw.TextAlign.center,
+                                      style: pw.TextStyle(
+                                          font: font,
+                                          fontSize: 12,
+                                          fontWeight: pw.FontWeight.bold)),
+                                ),
+                                pw.Padding(
+                                  padding: pw.EdgeInsets.symmetric(
+                                      horizontal: 4, vertical: 4),
+                                  child: pw.Text('مرات التأجيل',
                                       textAlign: pw.TextAlign.center,
                                       style: pw.TextStyle(
                                           font: font,
@@ -827,6 +884,17 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                     padding: pw.EdgeInsets.symmetric(
                                         horizontal: 4, vertical: 4),
                                     child: pw.Text(rowTotal.toString(),
+                                        textAlign: pw.TextAlign.center,
+                                        style: pw.TextStyle(
+                                            font: font,
+                                            fontSize: 10,
+                                            fontWeight: pw.FontWeight.normal)),
+                                  ),
+                                  pw.Padding(
+                                    padding: pw.EdgeInsets.symmetric(
+                                        horizontal: 4, vertical: 4),
+                                    child: pw.Text(
+                                        '${response.data![index].delay_counter ?? 0}',
                                         textAlign: pw.TextAlign.center,
                                         style: pw.TextStyle(
                                             font: font,
@@ -925,17 +993,6 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                   )
                                 ]);
                               }),
-                            ]),
-                        pw.Table(
-                            columnWidths: const <int, pw.TableColumnWidth>{
-                              0: pw.FixedColumnWidth(159.5),
-                              1: pw.FlexColumnWidth(),
-                            },
-                            border: pw.TableBorder.all(
-                                color: PdfColors.black,
-                                width: 1.5,
-                                style: pw.BorderStyle.solid),
-                            children: [
                               (page < pageCount - 1)
                                   ? pw.TableRow(children: [])
                                   : pw.TableRow(children: [
@@ -974,6 +1031,16 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                       pw.Padding(
                                         padding: pw.EdgeInsets.symmetric(
                                             horizontal: 4, vertical: 4),
+                                        child: pw.Text('',
+                                            style: pw.TextStyle(
+                                                font: font,
+                                                fontSize: 10,
+                                                fontWeight:
+                                                    pw.FontWeight.normal)),
+                                      ),
+                                      pw.Padding(
+                                        padding: pw.EdgeInsets.symmetric(
+                                            horizontal: 4, vertical: 4),
                                         child: pw.Text(
                                             (_countFinalDeliveryTotal(response))
                                                 .toString(),
@@ -995,7 +1062,18 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
                                                     pw.FontWeight.normal)),
                                       )
                                     ])
-                            ])
+                            ]),
+                        // pw.Table(
+                        //     columnWidths: const <int, pw.TableColumnWidth>{
+                        //       0: pw.FixedColumnWidth(165.5),
+                        //       1: pw.FlexColumnWidth(),
+                        //     },
+                        //     border: pw.TableBorder.all(
+                        //         color: PdfColors.black,
+                        //         width: 1.5,
+                        //         style: pw.BorderStyle.solid),
+                        //     children: [
+                        //        ])
                       ]));
               // Center
             }));

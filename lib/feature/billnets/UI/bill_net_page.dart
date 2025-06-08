@@ -1,6 +1,7 @@
 import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:Orange_Express/core/helpers/sizes_and_spaces.dart';
 import 'package:Orange_Express/core/wedgits/app_form_text_field.dart';
+import 'package:Orange_Express/core/wedgits/app_text_button.dart';
 import 'package:Orange_Express/feature/bill_pays/logic/cubit/bill_pays_cubit.dart';
 import 'package:Orange_Express/feature/billnets/UI/widgets/bill_net_table_widget.dart';
 import 'package:Orange_Express/feature/drivers/logic/cubit/drivers_cubit.dart';
@@ -154,11 +155,13 @@ class _BillNetPageState extends State<BillNetPage> {
                                                 groupValue: context
                                                     .read<BillPaysCubit>()
                                                     .isFinishedFilter,
-                                                onChanged: (value) => context
-                                                    .read<BillPaysCubit>()
-                                                    .changeIsFinishedFilter(
-                                                        context,
-                                                        value as int?)),
+                                                onChanged: (value) {
+                                                  var cubit = context
+                                                      .read<BillPaysCubit>();
+                                                  cubit.selectAll = false;
+                                                  cubit.changeIsFinishedFilter(
+                                                      context, value as int?);
+                                                }),
                                             Text('الكل',
                                                 style: TextStyles.tableHeader(
                                                         context)
@@ -179,10 +182,14 @@ class _BillNetPageState extends State<BillNetPage> {
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 8.0),
                                         child: InkWell(
-                                          onTap: () => context
-                                              .read<BillPaysCubit>()
-                                              .changeIsFinishedFilter(
-                                                  context, 1),
+                                          onTap: () {
+                                            var cubit =
+                                                context.read<BillPaysCubit>();
+                                            cubit.selectAll = false;
+
+                                            cubit.changeIsFinishedFilter(
+                                                context, 1);
+                                          },
                                           child: Row(children: [
                                             Radio(
                                                 activeColor: context
@@ -218,9 +225,14 @@ class _BillNetPageState extends State<BillNetPage> {
                                         ),
                                       ),
                                       InkWell(
-                                        onTap: () => context
-                                            .read<BillPaysCubit>()
-                                            .changeIsFinishedFilter(context, 0),
+                                        onTap: () {
+                                          var cubit =
+                                              context.read<BillPaysCubit>();
+                                          cubit.selectAll = false;
+
+                                          cubit.changeIsFinishedFilter(
+                                              context, 0);
+                                        },
                                         child: Row(children: [
                                           Radio(
                                               activeColor: context
@@ -299,7 +311,6 @@ class _BillNetPageState extends State<BillNetPage> {
                                         BillPaysResponse());
                                 return;
                               }
-
                               context.read<BillPaysCubit>().exportBillNets(
                                   context,
                                   response: context
@@ -392,6 +403,7 @@ class _BillNetPageState extends State<BillNetPage> {
                                               );
                                             },
                                             child: AppFormTextField(
+                                                onSubmit: (value) {},
                                                 controller: (widget.isDriver!)
                                                     ? context
                                                         .read<BillAddCubit>()
@@ -484,6 +496,7 @@ class _BillNetPageState extends State<BillNetPage> {
                                             });
                                           },
                                           child: AppFormTextField(
+                                              onSubmit: (value) {},
                                               onChanged: (value) {},
                                               controller: context
                                                   .read<BillPaysCubit>()
@@ -556,6 +569,7 @@ class _BillNetPageState extends State<BillNetPage> {
                                             });
                                           },
                                           child: AppFormTextField(
+                                              onSubmit: (value) {},
                                               onChanged: (value) {},
                                               controller: context
                                                   .read<BillPaysCubit>()
@@ -584,7 +598,7 @@ class _BillNetPageState extends State<BillNetPage> {
                                                 color: ColorManager.mainBlack,
                                               ))),
                                     )),
-                                  )
+                                  ),
                                 ],
                               ),
                             ),
@@ -697,6 +711,64 @@ class _BillNetPageState extends State<BillNetPage> {
                     ),
                   ],
                 ),
+              ),
+              Visibility(
+                visible: context.read<BillPaysCubit>().isFinishedFilter != -1,
+                child: Row(children: [
+                  InkWell(
+                    onTap: () {
+                      context.read<BillPaysCubit>().selectAll =
+                          !context.read<BillPaysCubit>().selectAll;
+                      setState(() {
+                        var cubit = context.read<BillPaysCubit>();
+                        cubit.checkedItems = [];
+                        cubit.getBillPays(context).then((value) {});
+                      });
+                    },
+                    child: Row(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8.0),
+                          child: Checkbox(
+                            activeColor: ColorManager.darkOrange,
+                            value: context.read<BillPaysCubit>().selectAll,
+                            onChanged: (value) {},
+                          ),
+                        ),
+                        Text('تحديد الكل',
+                            style: TextStyles.tableHeader(context).copyWith(
+                                color: context.read<BillPaysCubit>().selectAll
+                                    ? ColorManager.darkOrange
+                                    : ColorManager.mainBlack,
+                                fontWeight: FontWeight.w500)),
+                      ],
+                    ),
+                  ),
+                  Spacer(),
+                  AppTextButton(
+                      borderRadius: 8,
+                      buttHeight: 40.h,
+                      buttWidth: 50.w,
+                      buttonText: FittedBox(
+                        child: Text(
+                          context.read<BillPaysCubit>().isFinishedFilter == 0
+                              ? 'نقل إلى الخالص'
+                              : 'نقل إلى الغير خالص',
+                          style: TextStyles.tableHeader(context).copyWith(
+                            color: ColorManager.mainWhite,
+                          ),
+                        ),
+                      ),
+                      onPressed: () async {
+                        await context
+                            .read<BillPaysCubit>()
+                            .finishMultiBills(context)
+                            .then((value) {
+                          context.read<BillPaysCubit>().getBillPays(context);
+                        });
+                      }),
+                  spacingHorizontal(1.w),
+                ]),
               ),
               spacingVertical(4.0.h),
               Expanded(

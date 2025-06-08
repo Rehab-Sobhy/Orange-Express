@@ -134,7 +134,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                                                     context
                                                         .read<NotifyCubit>()
                                                         .notificationsList[
-                                                            index]!
+                                                            index]
                                                         .message!,
                                                     style: TextStyles
                                                             .headlineSmallDark(

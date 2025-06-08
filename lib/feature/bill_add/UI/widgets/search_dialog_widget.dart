@@ -1,3 +1,4 @@
+import 'package:Orange_Express/core/helpers/main_class.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,6 +28,7 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
   @override
   void initState() {
     super.initState();
+    MainClass.perPage = 100;
     switch (widget.searchIn) {
       case 0:
         context.read<TradersCubit>().getTraders(context, 0, '').then((value) {
@@ -66,6 +68,7 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             AppFormTextField(
+              onSubmit: (p0) => {},
               contentPadding:
                   EdgeInsets.symmetric(horizontal: 4.w, vertical: 15.h),
               borderRadius: 8,
@@ -77,9 +80,10 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
               validator: (value) {},
               hintText: 'ابحث فى التجار',
               onChanged: (value) {
+                MainClass.perPage = 100;
                 context
                     .read<TradersCubit>()
-                    .getTraders(context, 0, value!)
+                    .getTraders(context, 1, value!)
                     .then((value) {
                   setState(() {
                     searchList = context
@@ -152,6 +156,7 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             AppFormTextField(
+              onSubmit: (p0) => {},
               contentPadding:
                   EdgeInsets.symmetric(horizontal: 4.w, vertical: 15.h),
               borderRadius: 8,
@@ -233,6 +238,7 @@ class _SearchDialogWidgetState extends State<SearchDialogWidget> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             AppFormTextField(
+              onSubmit: (p0) => {},
               contentPadding:
                   EdgeInsets.symmetric(horizontal: 4.w, vertical: 15.h),
               borderRadius: 8,

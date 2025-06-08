@@ -14,7 +14,7 @@ class ApiServiceBillAdd {
     this._dio, {
     this.baseUrl,
   }) {
-    baseUrl ??= ApiConstants.apiBaseUrl;
+    baseUrl ??= ApiConstants.orangeexpress_BaseUrl;
   }
 
   final Dio _dio;
