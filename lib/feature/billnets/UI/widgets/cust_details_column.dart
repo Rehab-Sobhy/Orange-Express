@@ -64,17 +64,18 @@ class _CustDetailsColumnState extends State<CustDetailsColumn> {
                   visible: context.read<BillPaysCubit>().isFinishedFilter != 2,
                   child: InkWell(
                     onTap: () {
+                      var cubit = context.read<BillPaysCubit>();
                       isChecked = !isChecked;
                       if (isChecked == true) {
-                        context
-                            .read<BillPaysCubit>()
-                            .checkedItems
-                            .add(data[widget.index!].id!);
+                        if (!cubit.checkedItems
+                            .contains(data[widget.index!].id!)) {
+                          cubit.checkedItems.add(data[widget.index!].id!);
+                        }
                       } else {
-                        context
-                            .read<BillPaysCubit>()
-                            .checkedItems
-                            .remove(data[widget.index!].id!);
+                        if (cubit.checkedItems
+                            .contains(data[widget.index!].id!)) {
+                          cubit.checkedItems.remove(data[widget.index!].id!);
+                        }
                       }
                       setState(() {});
                     },
@@ -169,53 +170,18 @@ class _CustDetailsColumnState extends State<CustDetailsColumn> {
                             'هل تريد بالفعل تغيير حالة إنتهاء الطلبية؟')
                         .then((value) async {
                       if (value == true) {
-                        var cubit = context.read<BillAddCubit>();
-                        cubit.vendorId = data[widget.index!].vedor_id ?? 0;
-                        cubit.currPayType = data[widget.index!].pay_type ?? 0;
-                        cubit.vendorTextController.text =
-                            data[widget.index!].vendor_name ?? '';
-                        cubit.cobonNumberTextController.text =
-                            data[widget.index!].cobon_number ?? '';
-                        cubit.recieverTextController.text =
-                            data[widget.index!].receiver ?? '';
-                        cubit.recieverPhoneTextController.text =
-                            data[widget.index!].receiver_phone ?? '';
-                        cubit.emaraTextController.text =
-                            data[widget.index!].emira ?? '';
-                        cubit.areaTextController.text =
-                            data[widget.index!].area ?? '';
-                        cubit.orderFeeTextController.text =
-                            '${data[widget.index!].order_fees ?? 0}';
-                        cubit.deliveryTextController.text =
-                            '${data[widget.index!].delivery_fees ?? 0}';
-                        cubit.totalTextController.text =
-                            '${data[widget.index!].total ?? 0}';
-                        cubit.notesTextController.text =
-                            data[widget.index!].notes ?? '';
-                        cubit.billDateTextController.text =
-                            data[widget.index!].date ?? '';
-                        cubit.driverId = data[widget.index!].driver_id ?? 0;
-                        cubit.driverNameTextController.text =
-                            data[widget.index!].driver_name ?? '';
-
-                        MainClass.currBillId = data[widget.index!].id ?? 0;
-                        MainClass.currBillState =
-                            data[widget.index!].status ?? 'Pending';
-                        cubit.currIsFinished =
-                            data[widget.index!].is_finished == 0 ? 1 : 0;
-                        await cubit.updateBillPay(context).then((value) {
-                          //
-                          if (value) {
-                            context.read<BillPaysCubit>().getBillPays(context);
-                            cubit.currIsFinished = 0;
-
-                            //context.read<BillPaysCubit>().getBillPays(context);
+                        var cubitPays = context.read<BillPaysCubit>();
+                        cubitPays.checkedItems = [];
+                        cubitPays.checkedItems.add(data[widget.index!].id!);
+                        cubitPays.finishMultiBills(context).then((value) {
+                          if (value!) {
                             MainClass.showMessageSnack(
                                 context,
                                 'تم التعديل بنجاح',
                                 ColorManager.mainGreen,
                                 ColorManager.mainWhite);
                           }
+                          cubitPays.getBillPays(context);
                         });
                       }
                     });
@@ -264,7 +230,7 @@ class _CustDetailsColumnState extends State<CustDetailsColumn> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('اسم العميل',
+                        Text('إسم العميل',
                             style: TextStyles.tableHeader(context)),
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 16.0),

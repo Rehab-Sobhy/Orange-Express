@@ -66,6 +66,7 @@ class ApiServiceBillPays {
   }
 
   Future<bool> finishMultiBills(BuildContext context) async {
+    var cubit = context.read<BillPaysCubit>();
     final extra = <String, dynamic>{};
     final headers = <String, dynamic>{
       'Content-Type': 'application/json',
@@ -74,21 +75,27 @@ class ApiServiceBillPays {
     };
 
     final params = <String, dynamic>{
-      'invoice_id[]': context.read<BillPaysCubit>().checkedItems,
+      'invoice_id[]': cubit.checkedItems,
     };
     return await _dio
         .post(
-          ApiConstants.apiFinishMultiBills,
-          queryParameters: params,
-          options: Options(
-            method: 'POST',
-            headers: headers,
-            extra: extra,
-            sendTimeout: const Duration(seconds: 60),
-            receiveTimeout: const Duration(seconds: 60),
-          ),
-        )
-        .then((result) => result.statusCode == 200 || result.statusCode == 201);
+      ApiConstants.apiFinishMultiBills,
+      queryParameters: params,
+      options: Options(
+        method: 'POST',
+        headers: headers,
+        extra: extra,
+        sendTimeout: const Duration(seconds: 60),
+        receiveTimeout: const Duration(seconds: 60),
+      ),
+    )
+        .then((result) {
+      if (result.statusCode == 200 || result.statusCode == 201) {
+        cubit.checkedItems = [];
+        return true;
+      }
+      return false;
+    });
   }
 
   Future<BillPaysResponse> getDriverBills(

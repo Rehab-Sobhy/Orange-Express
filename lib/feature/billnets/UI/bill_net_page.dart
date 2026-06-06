@@ -477,13 +477,13 @@ class _BillNetPageState extends State<BillNetPage> {
                                                   value
                                                       .toString()
                                                       .substring(0, 10);
-                                              context
-                                                      .read<BillPaysCubit>()
-                                                      .currentNetToDateController
-                                                      .text =
-                                                  value
-                                                      .toString()
-                                                      .substring(0, 10);
+                                              // context
+                                              //         .read<BillPaysCubit>()
+                                              //         .currentNetToDateController
+                                              //         .text =
+                                              //     value
+                                              //         .toString()
+                                              //         .substring(0, 10);
 
                                               MainClass.perPage = 0;
                                               MainClass.currGettingpage = 1;
@@ -713,16 +713,29 @@ class _BillNetPageState extends State<BillNetPage> {
                 ),
               ),
               Visibility(
-                visible: context.read<BillPaysCubit>().isFinishedFilter != -1,
+                visible: context.read<BillPaysCubit>().isFinishedFilter != -1 &&
+                    _traderSelected &&
+                    context
+                        .read<BillPaysCubit>()
+                        .billpaysResponse!
+                        .data!
+                        .isNotEmpty,
                 child: Row(children: [
                   InkWell(
                     onTap: () {
-                      context.read<BillPaysCubit>().selectAll =
-                          !context.read<BillPaysCubit>().selectAll;
+                      var cubit = context.read<BillPaysCubit>();
+
+                      cubit.selectAll = !cubit.selectAll;
                       setState(() {
-                        var cubit = context.read<BillPaysCubit>();
                         cubit.checkedItems = [];
-                        cubit.getBillPays(context).then((value) {});
+                        cubit.getBillPays(context).then((value) {
+                          if (cubit.selectAll) {
+                            value.data!.forEach((element) {
+                              if (element.vedor_id == cubit.currentVendorId)
+                                cubit.checkedItems.add(element.id!);
+                            });
+                          }
+                        });
                       });
                     },
                     child: Row(
@@ -747,7 +760,7 @@ class _BillNetPageState extends State<BillNetPage> {
                   Spacer(),
                   AppTextButton(
                       borderRadius: 8,
-                      buttHeight: 40.h,
+                      buttHeight: 50.h,
                       buttWidth: 50.w,
                       buttonText: FittedBox(
                         child: Text(
@@ -760,14 +773,13 @@ class _BillNetPageState extends State<BillNetPage> {
                         ),
                       ),
                       onPressed: () async {
-                        await context
-                            .read<BillPaysCubit>()
-                            .finishMultiBills(context)
-                            .then((value) {
+                        var cubit = context.read<BillPaysCubit>();
+                        if (cubit.checkedItems.isEmpty) return;
+                        await cubit.finishMultiBills(context).then((value) {
                           context.read<BillPaysCubit>().getBillPays(context);
                         });
+                        cubit.checkedItems = [];
                       }),
-                  spacingHorizontal(1.w),
                 ]),
               ),
               spacingVertical(4.0.h),

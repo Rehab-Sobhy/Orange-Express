@@ -87,6 +87,7 @@ class BillPaysCubit extends Cubit<BillPaysStates> {
       });
     } catch (e) {
       emit(BillPaysStates.error(error: 'Error: $e'));
+      return false;
     }
   }
 
